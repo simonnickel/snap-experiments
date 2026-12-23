@@ -8,7 +8,7 @@ The working list of what to change after the experiment, from [report.md](../../
 - **E2 Leaked results**: Applied. The results are in `records/` of this repository, and `docs/experiments.md` in `snap` states why. The `core-readme` runs read the notes about `setup-test` in `docs/todo/ideas.md`.
 - **E3 Checks**: The checks of the inputs no longer separate good runs, and miss the crash in `scoped-override-3`. Applied in part, see I4.
 - **E4 Cost threshold**: Applied. `### Definition of an idea` of `inputs/README.md` states the measured ranges. With three runs per option, a cost difference below about 20% for the code inputs or 35% for `core-readme` says nothing.
-- **E5 Denied tool calls**: The result of a run can lack denied calls of its subagents.
+- **E5 Denied tool calls**: The result of a run can lack denied calls of its subagents. Needs no change, since `metrics.md` counts them as failed calls. What the sandbox denies within a successful command is part of the idea "Prepared judging" in the [TODO list](../ideas.md).
 
 ## Pipeline
 
