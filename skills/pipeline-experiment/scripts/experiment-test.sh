@@ -86,6 +86,8 @@ CLAUDE
     check "A run leaves out connectors and local settings" \
         grep -qF -- "--setting-sources user,project --strict-mcp-config" <<< "$(tr '\n' ' ' < "$ROOT/bin/arguments")"
     run "$clones/idea-1/run-xcodebuild.sh" "$CORE" -list
+    check "xcodebuild finds the temporary folder of its run" \
+        test "$(readlink "$clones/idea-1/tmp")" = "/private/tmp/snap-run-$(jq -r '.session[:8]' "$folder/runs.jsonl")"
     check "xcodebuild is limited to the folder of its run" has "is no folder of this run"
 
     check "A run gets the clone as its working folder" \

@@ -283,6 +283,13 @@ def temporary_folder(session):
     return f"/private/tmp/snap-run-{session[:8]}"
 
 
+def prepare_run_folder(run_folder, temporary):
+    """Adds what the session needs next to the clone, with a link that tells `run-xcodebuild.sh` the temporary folder."""
+    os.makedirs(temporary, exist_ok=True)
+    os.symlink(temporary, os.path.join(run_folder, "tmp"))
+    shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)), XCODEBUILD), run_folder)
+
+
 def access_settings(clone, worktree, snap_main, temporary):
     """The settings of a session that limit its access, as described at the top."""
     run_folder = os.path.dirname(clone)
@@ -309,7 +316,8 @@ def access_settings(clone, worktree, snap_main, temporary):
             "filesystem": {
                 "allowWrite": [*build_folders, temporary],
                 "denyWrite": [os.path.join(snap_main, ".git")],
-                "allowRead": [*build_folders, temporary, os.path.join(run_folder, "logs"), transcripts],
+                "allowRead": [*build_folders, temporary, os.path.join(run_folder, "logs"),
+                              os.path.join(run_folder, XCODEBUILD), transcripts],
                 "denyRead": others,
             },
             "network": {
@@ -334,7 +342,8 @@ def run_instructions(clone, commit, instructions):
             "`--disable-sandbox` to `swift build` and `swift test`. Write temporary files to `$TMPDIR`, not to `/tmp`. "
             f"Instead of `xcodebuild`, use `{os.path.join(os.path.dirname(clone), XCODEBUILD)} <folder> <arguments "
             "of xcodebuild>`, as a Bash call of its own without `cd`, pipe or redirection. It prints the errors, the "
-            "result and the path of the full log.")
+            "result and the path of the full log. Give it an absolute path without a variable, since `$TMPDIR` has another "
+            "value there.")
     return text + (f"\n\n{instructions}" if instructions else "")
 
 
@@ -417,10 +426,8 @@ def run(arguments):
                 print(f"experiment.py: {worktree} is not set up for run {name}", flush=True)
                 failed.append(name)
                 continue
-            run_folder = os.path.dirname(clone)
             temporary = temporary_folder(session)
-            os.makedirs(temporary, exist_ok=True)
-            shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)), XCODEBUILD), run_folder)
+            prepare_run_folder(os.path.dirname(clone), temporary)
             command = [claude, "-p", f"/snap-pipeline {arguments.input}",
                        "--append-system-prompt", run_instructions(clone, commit, option.get("instructions")),
                        "--add-dir", clone,
