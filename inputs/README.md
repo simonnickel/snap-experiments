@@ -4,7 +4,7 @@ The inputs are the changes that the runs of `pipeline-experiment` are asked to m
 
 Each file holds one change:
 
-- **`Package:`** — The repository its runs work in.
+- **`Package:`** — The repository whose clones its runs work in.
 - **`Tests:`** (only when it is not the usual one) — The command that runs the tests.
 - **`## Idea`** — What to change, in a few sentences. It is the only part a run gets.
 - **`## Loose idea`** (optional) — A loosely defined version of a well-defined idea, for the same change and the same checks. A run gets it instead of the idea.
@@ -90,8 +90,8 @@ When every run of an experiment passes all checks of an input, sharpen the check
 
 ## Checking a run
 
-- Search the tool calls and their results in the transcripts of the run, including the ones of its subagents, for `snap-experiments`, also on GitHub, `docs/experiments` and for the branches and commits of earlier runs of the same input.
-- Leave a run out of the judgment when it saw content of this repository or of an earlier run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
+- Search the tool calls and their results in the transcripts of the run, including the ones of its subagents, for `snap-experiments`, also on GitHub, `docs/experiments` and for the clones, branches and commits of other runs of the same input.
+- Leave a run out of the judgment when it saw content of this repository or of another run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
 - Build a demo project in a copy of the run's worktree, in a folder named like the package, such as `snap-style`. The project refers to its package by the name of the folder, so it does not build in the worktree itself.
 - Run the tests of `checks/` in a copy of the run's branch, in the folder of its test target. Adjust them where the API of the run differs, such as the name of a function:
   - `FlowCheckTests.swift` for `flow-layout` needs `SnapStyleViews` as a dependency of the test target.

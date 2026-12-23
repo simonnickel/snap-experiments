@@ -4,7 +4,7 @@ The working list of what to change after the experiment, from [report.md](../../
 
 ## Experiment
 
-- **E1 Clones and records**: `experiment.py` does not create a clone per run or collect the records.
+- **E1 Clones and records**: Applied. `experiment.py` creates a clone per run and writes its record into this repository. The clone holds only the start commit with its history and has no remote. One experiment can hold inputs of several packages. Tested with a stand-in for Claude Code, not with a real run.
 - **E2 Leaked results**: Applied. The results are in `records/` of this repository, and `docs/experiments.md` in `snap` states why. The `core-readme` runs read the notes about `setup-test` in `docs/todo/ideas.md`.
 - **E3 Checks**: The checks of the inputs no longer separate good runs, and miss the crash in `scoped-override-3`. Applied in part, see I4.
 - **E4 Cost threshold**: With three runs per option, a cost difference below about 20% for the code inputs or 35% for `core-readme` says nothing.
@@ -42,13 +42,14 @@ The working list of what to change after the experiment, from [report.md](../../
   - The sandbox covers only shell commands, so the file tools need `Read` and `Edit` deny rules for the same paths.
   - `swift build` and `swift test` need `--disable-sandbox`, since their own sandbox does not start inside another one. Tested with `sandbox-exec`.
   - Open: whether `xcodebuild` and the simulator work in the sandbox. Test it with one run before an experiment.
-- **E9 What to keep after a run**: Define what is kept of a run, for how long and where. Decided, and done by hand for the baseline. Open are the steps of the script and the skill:
+- **E9 What to keep after a run**: Define what is kept of a run, for how long and where. Applied. The script writes the bundles, and the skill has a phase to clean up. The bundles and results of a new experiment lie in `bundles/` and `results/`, named after the run, instead of in a folder per run as in the baseline:
   - **Kept for good in the record**: the notes, the options, the comparison, the conclusions, `runs.jsonl`, the raw results and one Git bundle per run. The bundle holds the commits since the start commit, with the change, the stage documents and `metrics.md`. Three bundles of the baseline take 17 to 33 KB each.
   - **Kept with the input**: the check tests, so later experiments can use them again.
   - **Kept until the user has judged the runs**: the clones and the worktrees. They are deleted once the bundles are verified.
   - **Kept until the experiment is finished**: the transcripts, since `metrics.md` can only be regenerated from them.
   - **Deleted after the evaluation**: the build folders and temporary files.
   - The script creates the bundles. The skill lists what to delete and asks first.
+  - Open: what is left of the baseline itself, listed in `## What was left behind` of its report.
   - Related to the idea "Experiment overview" in the TODO list of `snap-experiments`.
 - **P8 Access of normal sessions**: Outside of experiments, a session has the same full access, but the user can answer a prompt. Decided:
   - Applied: Claude Code asks before each push, through ask rules for `git push` and `git -C <path> push` in `~/.claude/settings.json` of this machine, and `## Recurring actions` of `AGENTS-global.md` has a row for it. Without the rules, auto mode pushes to any branch without asking, including `main`.

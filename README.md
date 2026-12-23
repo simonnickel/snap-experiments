@@ -6,9 +6,9 @@ The experiments of the skill [pipeline-experiment](skills/pipeline-experiment/SK
 
 The skill describes how to run an experiment. Experiments worth running are collected in [ideas.md](ideas.md). The changes its runs are asked to make are described in [inputs](inputs/README.md). The record of each experiment goes into `records/<date>-<name>/`.
 
-The branch of a run is kept in its record as a Git bundle, which holds the commits since the start commit. To look at it, fetch it in the repository of its input, such as `git fetch <path>/flow-layout-1.bundle pipeline/flow-layout-first-item:review/flow-layout-1`. `git bundle list-heads <bundle>` names the branch.
+Each run works in a clone of its own, outside of the workspace, which is deleted after the experiment. The branch of a run is kept in its record as a Git bundle, which holds the commits since the start commit. To look at it, fetch it in the repository of its input, such as `git fetch <path>/flow-layout-1.bundle pipeline/flow-layout-first-item:review/flow-layout-1`. `git bundle list-heads <bundle>` names the branch.
 
-An experiment is started in a session of this repository, which `/snap-setup-project` has to set up first. The script finds `snap/` through that setup. The runs work in the repository of their input.
+An experiment is started in a session of this repository, which `/snap-setup-project` has to set up first. The script finds `snap/` through that setup. The runs work in clones of the repository of their input.
 
 ## Types of experiments
 
@@ -29,7 +29,7 @@ The skill and its script should make these types possible. They are soft require
 
 - An option differs from the baseline in one thing, so a difference can be explained.
 - The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
-- A run can find the branches of earlier runs and with them their solution, see the idea "Clones for runs" in the [TODO list](docs/todo/ideas.md). Leave out a run that did, as described in [Checking a run](inputs/README.md#checking-a-run).
+- The clone of a run does not hold the solutions of other runs, but a run can still read them elsewhere, such as in `records/`. Leave out a run that did, as described in [Checking a run](inputs/README.md#checking-a-run).
 
 ## Judging a result
 

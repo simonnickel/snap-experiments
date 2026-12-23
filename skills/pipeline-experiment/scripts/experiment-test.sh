@@ -12,10 +12,10 @@ REPOSITORY="$WORKSPACE/snap-experiments"
 EXPERIMENT="$REPOSITORY/skills/pipeline-experiment/scripts/experiment.py"
 
 test_experiment() {
-    local folder="$REPOSITORY/records/test"
+    local folder="$REPOSITORY/records/test" clones="$WORKSPACE-experiments/test" solution
     mkdir -p "$ROOT/bin" "$folder" "$(dirname "$EXPERIMENT")"
     cp "$SCRIPTS/experiment.py" "$EXPERIMENT"
-    run_in "$SNAP" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$SNAP" python3 -B "$EXPERIMENT" run test idea some-idea
     check "A repository that is not set up is rejected" has "Run /snap-setup-project"
     mkdir "$REPOSITORY/.snap"
     ln -s "$SNAP/agents/AGENTS-global.md" "$REPOSITORY/.snap/AGENTS-global.md"
@@ -26,24 +26,44 @@ test_experiment() {
 [ -n "$REPORT" ] && { echo "$REPORT"; exit; }
 readlink .snap/AGENTS-global.md .claude/skills/snap-pipeline
 printf '%s\n' "$@" > "$(dirname "$0")/arguments"
+# Makes the change of a run in the clone, the folder after `--add-dir`.
+while [ "$1" != --add-dir ]; do shift; done
+[ -n "$NO_CHANGE" ] && exit
+git -C "$2" worktree add -q -b pipeline/item "$2/.worktrees/item"
+git -C "$2/.worktrees/item" commit -q --allow-empty -m "Change of the run"
 CLAUDE
     chmod +x "$ROOT/bin/claude"
 
     echo '[{"label": "baseline"}]' > "$folder/options.json"
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test idea some-idea
     check "An option without a model and an effort is rejected" has "has no model and no effort"
 
     echo '[{"label": "baseline", "model": "opus", "effort": "medium"}]' > "$folder/options.json"
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test idea some-idea
     check "An alias of a model is rejected" has "needs a full model id"
 
     echo '[{"label": "baseline", "model": "claude-opus-5-6", "effort": "hgih"}]' > "$folder/options.json"
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test idea some-idea
     check "An unknown effort is rejected" has "needs an effort of"
     check "A rejected option starts no run" test ! -e "$folder/runs.jsonl"
 
+    echo ".worktrees/" > "$CORE/.gitignore"
+    commit_all "$CORE" "Ignore the worktrees"
+    # The solution of an earlier run, which no run may find.
+    git -C "$CORE" checkout -q -b pipeline/earlier
+    commit_all "$CORE" "Earlier solution"
+    solution="$(git -C "$CORE" rev-parse HEAD)"
+    git -C "$CORE" checkout -q main
+    git -C "$CORE" tag earlier "$solution"
+
+    mkdir -p "$CORE/docs/todo/uncommitted"
+    touch "$CORE/docs/todo/uncommitted/1-task.md"
     echo '[{"label": "baseline", "model": "claude-opus-5-6", "effort": "medium"}]' > "$folder/options.json"
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test item uncommitted
+    check "An item that the start commit lacks is rejected" has "would hold no task"
+    rm -r "$CORE/docs"
+
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test idea some-idea
     check "A run succeeds" succeeds
     check "A run reads the instructions and the skills of its own worktree" \
         test "$(cat "$folder"/results/*.json | grep -c '/\.worktrees/experiments/test/.*/agents/')" = 2
@@ -55,10 +75,43 @@ CLAUDE
         grep -qF "Do not read or search the repository \`snap-experiments\`" "$ROOT/bin/arguments"
     check "A run starts without hooks" grep -qxF '{"disableAllHooks": true}' "$ROOT/bin/arguments"
 
+    check "A run gets the clone as its working folder" \
+        grep -qxF "$clones/idea-1/snap-core" "$ROOT/bin/arguments"
+    check "A clone holds the start commit as main" \
+        test "$(git -C "$clones/idea-1/snap-core" rev-parse main)" = "$(git -C "$CORE" rev-parse HEAD)"
+    check "A clone holds no branch or tag of an earlier run" \
+        test "$(git -C "$clones/idea-1/snap-core" for-each-ref --format='%(refname)' | tr '\n' ' ')" = \
+        "refs/heads/main refs/heads/pipeline/item "
+    check "A clone does not hold the commit of an earlier run" \
+        not git -C "$clones/idea-1/snap-core" cat-file -e "$solution"
+    check "A clone has no remote" test -z "$(git -C "$clones/idea-1/snap-core" remote)"
+    check "A run leaves the repository of its item unchanged" \
+        test "$(git -C "$CORE" branch --format='%(refname:short)' | tr '\n' ' ')" = "main pipeline/earlier "
+    check "The bundle of a run can be fetched in the repository of its item" \
+        git -C "$CORE" fetch -q "$folder/bundles/idea-1.bundle" pipeline/item:review/idea-1
+    check "The bundle holds the change of the run" \
+        test "$(git -C "$CORE" log -1 --format=%s review/idea-1)" = "Change of the run"
+
+    git -C "$clones/idea-1/snap-core/.worktrees/item" commit -q --allow-empty -m "Resumed"
+    run_in "$REPOSITORY" python3 -B "$EXPERIMENT" bundle test
+    check "The bundles can be written again" succeeds
+    git -C "$CORE" fetch -q "$folder/bundles/idea-1.bundle" pipeline/item:review/resumed
+    check "A bundle written again holds the later commits" \
+        test "$(git -C "$CORE" log -1 --format=%s review/resumed)" = "Resumed"
+    touch "$clones/idea-1/snap-core/.worktrees/item/new-file"
+    run_in "$REPOSITORY" python3 -B "$EXPERIMENT" bundle test
+    check "Uncommitted changes of a run are reported" has "has uncommitted changes"
+    check "Uncommitted changes of a run are a failure" fails
+
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" NO_CHANGE=1 python3 -B "$EXPERIMENT" run test idea some-idea
+    check "A run of a later call gets the next number" test -d "$clones/idea-2/snap-core"
+    check "A run without a change is reported" has "idea-2: no commits"
+
     rm "$folder"/results/*.json
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" \
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" \
         REPORT='{"result": "Done", "total_cost_usd": 1.5, "credential_expires_at": "2027-01-01"}' \
-        python3 -B "$EXPERIMENT" test some-idea
+        python3 -B "$EXPERIMENT" run test idea some-idea
+    check "The result is named after the run" test -e "$folder/results/idea-3.json"
     check "The result keeps the final message and the cost" \
         test "$(python3 -c 'import json, sys; print(json.load(sys.stdin))' < "$(ls "$folder"/results/*.json)")" = \
         "{'result': 'Done', 'total_cost_usd': 1.5}"
@@ -67,7 +120,7 @@ CLAUDE
     echo "# No import" > "$SNAP/.worktrees/without-import/AGENTS.md"
     commit_all "$SNAP/.worktrees/without-import" "Remove the import"
     echo '[{"label": "old", "model": "claude-opus-5-6", "effort": "medium", "commit": "without-import"}]' > "$folder/options.json"
-    run_in "$SNAP" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" test some-idea
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test idea some-idea
     check "A commit without the import is rejected" has "has no import of .snap/"
 }
 
