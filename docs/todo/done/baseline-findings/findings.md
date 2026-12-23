@@ -1,6 +1,6 @@
 # Findings: Baseline
 
-The working list of what to change after the experiment, from [report.md](../../../records/2026-12-23-baseline/report.md) and the discussion of it. The evidence and the proposed fixes of the first entries are in the report.
+The working list of what to change after the experiment, from [report.md](../../../../records/2026-12-23-baseline/report.md) and the discussion of it. The evidence and the proposed fixes of the first entries are in the report.
 
 ## Experiment
 
@@ -8,14 +8,14 @@ The working list of what to change after the experiment, from [report.md](../../
 - **E2 Leaked results**: Applied. The results are in `records/` of this repository, and `docs/experiments.md` in `snap` states why. The `core-readme` runs read the notes about `setup-test` in `docs/todo/ideas.md`.
 - **E3 Checks**: The checks of the inputs no longer separate good runs, and miss the crash in `scoped-override-3`. Applied in part, see I4.
 - **E4 Cost threshold**: Applied. `### Definition of an idea` of `inputs/README.md` states the measured ranges. With three runs per option, a cost difference below about 20% for the code inputs or 35% for `core-readme` says nothing.
-- **E5 Denied tool calls**: The result of a run can lack denied calls of its subagents. Needs no change, since `metrics.md` counts them as failed calls. What the sandbox denies within a successful command is part of the idea "Prepared judging" in the [TODO list](../ideas.md).
+- **E5 Denied tool calls**: The result of a run can lack denied calls of its subagents. Needs no change, since `metrics.md` counts them as failed calls. What the sandbox denies within a successful command is part of the idea "Prepared judging" in the [TODO list](../../ideas.md).
 
 ## Pipeline
 
 - **P1 Findings format**: Applied. `metrics.py` missed findings when a findings file used other heading levels. `recording-findings.md` now shows the headings of a findings file, and the script accepts both levels and warns when it finds no review.
 - **P2 Question the idea**: `captured-override-1` changed behavior that is documented on purpose, without saying so in its final message. Seen in one run. Applied. The summary of the handover names intended behavior that the change reverses, and the final message shows the summary. A run does not stop for it.
-- **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing. Covered by the idea "Item size triage" in the TODO list of `snap`, which the experiment "Without the Plan stage" in [ideas.md](../../../ideas.md) decides.
-- **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model. Covered by the idea "Models per step" in the TODO list of `snap`, which the experiment "Cheaper model for reviews" in [ideas.md](../../../ideas.md) decides.
+- **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing. Covered by the idea "Item size triage" in the TODO list of `snap`, which the experiment "Without the Plan stage" in [ideas.md](../../../../ideas.md) decides.
+- **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model. Covered by the idea "Models per step" in the TODO list of `snap`, which the experiment "Cheaper model for reviews" in [ideas.md](../../../../ideas.md) decides.
 - **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs. Applied. `documentation.md` asks to confirm how something behaves before documenting it.
 - **P6 Rejected findings**: None of the 118 findings was rejected, although 69 were marked as doubtful. Needs no change. The resolutions weigh the doubts, and four of the doubtful findings are about crashes or hangs, which a review that leaves out doubtful findings would have hidden.
 - **P7 Relative paths**: In three runs, the main session looked for skills in the wrong folder after moving to the worktree. Needs no change. It cost one failed call per run and comes from the clone of a run, which is not set up with SNAP.
@@ -38,7 +38,7 @@ The working list of what to change after the experiment, from [report.md](../../
   - Experiments start only in a session of `snap-experiments`. `snap` offers no skill for it, since its skills are offered to the runs as well. A short `docs/experiments.md` in `snap` names the repository, not `AGENTS.md`, which every run loads.
   - The skill can prepare the change to test. It writes the question and the deciding result first, makes the change on a branch `experiment/<label of its option>` in a worktree of `snap` and names the commit in the option. The branch is never merged, since an experiment is only for findings. A change that wins is taken over as a change of its own.
   - The record keeps a bundle of the tested change, so it survives when the branch is deleted.
-- **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Applied. The docstring of `experiment.py` describes the access of a run. Each limit was tested in short sessions with the settings of the script, and together with E1 and E9 in a full run, see [comparison.md](../../../records/2026-12-23-access-trial/comparison.md).
+- **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Applied. The docstring of `experiment.py` describes the access of a run. Each limit was tested in short sessions with the settings of the script, and together with E1 and E9 in a full run, see [comparison.md](../../../../records/2026-12-23-access-trial/comparison.md).
   - Instead of denying single paths, `blockReadsOutsideWorkingDirectories` closes the home folder except for the folders of the run, for the shell commands and the file tools.
   - The login of the keychain is out of reach, so a run cannot push over HTTPS.
   - The connectors and web tools are left out, which no run of the baseline used.
@@ -64,4 +64,4 @@ The working list of what to change after the experiment, from [report.md](../../
 - **I4 Checks from the runs**: Applied in part.
   - `scoped-override` checks the crash of `scoped-override-3`, and `core-readme` that claims about behavior hold when the code runs.
   - Rejected: a check that `scoped-override` documents what happens to other overrides. All three runs did, so it shows nothing.
-- **I5 No SwiftUI input was tested**: Open. `profile-form` and `configuration-screens` need the idea "Demo projects in a worktree" first, since no change to an input solves it.
+- **I5 No SwiftUI input was tested**: Covered by the idea "Demo projects in a worktree" in the TODO list of `snap`, which `profile-form` and `configuration-screens` need first. No change to an input solves it.

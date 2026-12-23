@@ -11,5 +11,5 @@ Every finding in [findings.md](findings.md) is applied, rejected with a reason o
 
 ## References
 
-- [report.md](../../../records/2026-12-23-baseline/report.md) and [comparison.md](../../../records/2026-12-23-baseline/comparison.md) — The evidence, from ten runs of the pipeline at `1ba90f5`. They were written before the discussion, so `findings.md` applies where they differ.
+- [report.md](../../../../records/2026-12-23-baseline/report.md) and [comparison.md](../../../../records/2026-12-23-baseline/comparison.md) — The evidence, from ten runs of the pipeline at `1ba90f5`. They were written before the discussion, so `findings.md` applies where they differ.
 - `claude-permissions` in the TODO list of `snap/` — Covers the permission rules of Claude Code, as `P8` does.
