@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "`StyleFlowLayout` now places its first item at the top edge, whatever the item's width, and the height it reports matches its content. The run finished all four stages with no open findings. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-access-trial/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Handover\n\n- **Cause**: `sizeThatFits` and `placeSubviews` could both start a new line before the first item, which added `spacingV` above it. They also used different conditions for that item, so the content could extend beyond the bottom.\n- **Fix**: in `StyleFlowLayout.swift`, only items after the first can start a new line. Line breaks between items, spacing and the public API are unchanged.\n- **Also covered**: a first item wider than the layout, or a layout without a proposed width. That left an empty gap above the item.\n- **Tests**: the new `StyleFlowLayoutTests.swift` has eight cases, and five of them fail without the fix. `SnapStyleTests` now depends on `SnapStyleViews` in `Package.swift` for this.\n- **Verification**: all 82 tests pass on macOS and in the iOS Simulator. The macOS build shows no new warnings. For the iOS Simulator, the warnings were not compared with the start commit.\n- **New idea in `ideas.md`**: \"Ideal size of `StyleFlowLayout`\". Without a proposed width, every item still goes on its own line.\n\nThe decisions to check are listed in `docs/todo/done/flow-layout-first-item/4-handover.md`.\n\n## Learnings for you to decide\n\n1. **Order the steps of a plan so its verification can run.** The plan put the fix before the tests, although its first check runs the tests without the fix. This would go into `snap/agents/workflow/pipeline/stages/2-plan.md`.\n2. **Add an example of a `Layout` test to `snap/code-reference/`.** This is of doubtful value until a second layout is tested, since the comments in the new test file already explain the pitfalls.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 1m 44s | 225k (15%) | 0 |\n| Plan | 7 | 2 (limit) | 2 | 5m 41s | 405k (27%) | 3 (Bash) |\n| Execution | 5 | 2 | 2 | 6m 25s | 367k (25%) | 1 (Bash) |\n| Handover | 2 | 1 | 0 | 1m 32s | 209k (14%) | 0 |\n| Main session | – | – | – | – | 289k (19%) | 0 |\n| **Total** | 18 | 6 | 6 | 17m 10s | 1.5M (100%) | 4 (Bash) |\n\n## Setup problem\n\nThe setup of the worktree reported that the import of the SNAP layers is not approved for this repository. A session started there has the skills without the instructions until you run `/snap-setup-project` and allow the import. I left that approval to you.",
+  "permission_denials": [],
+  "total_cost_usd": 6.5950224,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 274,
+      "outputTokens": 68016,
+      "cacheReadInputTokens": 7401492,
+      "cacheCreationInputTokens": 684733,
+      "webSearchRequests": 0,
+      "costUSD": 6.5950224,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12314,
+      "cacheCreationEphemeral5mInputTokens": 574852,
+      "cacheCreationEphemeral1hInputTokens": 109881,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
