@@ -16,7 +16,7 @@ The working list of what to change after the experiment, from [report.md](../../
 - **P2 Question the idea**: `captured-override-1` changed behavior that is documented on purpose, without saying so in its final message. Seen in one run. Applied. The summary of the handover names intended behavior that the change reverses, and the final message shows the summary. A run does not stop for it.
 - **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing.
 - **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model.
-- **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs.
+- **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs. Applied. `documentation.md` asks to confirm how something behaves before documenting it.
 - **P6 Rejected findings**: None of the 118 findings was rejected, although 69 were marked as doubtful.
 - **P7 Relative paths**: In three runs, the main session looked for skills in the wrong folder after moving to the worktree.
 
