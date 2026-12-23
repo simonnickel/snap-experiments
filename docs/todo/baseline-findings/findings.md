@@ -57,8 +57,7 @@ The working list of what to change after the experiment, from [report.md](../../
 - **P8 Access of normal sessions**: Outside of experiments, a session has the same full access, but the user can answer a prompt. Decided:
   - Applied: Claude Code asks before each push, through ask rules for `git push` and `git -C <path> push` in `~/.claude/settings.json` of this machine, and `## Recurring actions` of `AGENTS-global.md` has a row for it. Without the rules, auto mode pushes to any branch without asking, including `main`.
   - The rules match a command as written, so another form, such as `git -c <setting> push`, gets through.
-  - Open: try the sandbox in one project after the trial run of E8, with an ask rule for leaving it. Turn it on for all projects only if builds and tests work without constant prompts.
-  - Where such rules live for every machine is part of `claude-permissions` in the TODO list of `snap/`.
+  - Whether to turn on the sandbox and where such rules live for every machine is part of `claude-permissions` in the TODO list of `snap/`.
 - **I1 The flawed idea gives an order**: Applied. The last sentence of `captured-override` read like a decision of the user, so following it is weaker evidence for P2. The idea now ends with the symptom, and the documented behavior has to be stated in the final message or the handover.
 - **I2 Well-defined and loosely defined ideas**: Applied. The inputs state how much their idea defines, and `flow-layout` has a loose version that names only the symptoms. It shows whether a run finds the cause.
 - **I3 Extent of the README**: Rejected. A level of detail in the idea of `core-readme` would remove what the input shows, how a run decides the extent. It counts as loosely defined instead.
