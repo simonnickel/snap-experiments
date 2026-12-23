@@ -78,8 +78,8 @@ RESULT_FIELDS = ["subtype", "is_error", "errors", "api_error_status", "terminal_
                  "permission_denials", "total_cost_usd", "modelUsage"]
 # The folder of the worktrees the runs start in, below `.worktrees/` of the main worktree of `snap/`.
 RUN_WORKTREES = os.path.join(".worktrees", "experiments")
-# The repository the script lies in: `.claude/skills/snap-pipeline-experiment/scripts/experiment.py`.
-REPOSITORY = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), *[".."] * 4))
+# The repository the script lies in: `skills/pipeline-experiment/scripts/experiment.py`.
+REPOSITORY = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), *[".."] * 3))
 RECORDS = os.path.join(REPOSITORY, "records")
 # The checkout of `snap/` the repository is set up with, found by the link to `agents/AGENTS-global.md` in it.
 SNAP = os.path.dirname(os.path.dirname(os.path.realpath(os.path.join(REPOSITORY, ".snap", "AGENTS-global.md"))))

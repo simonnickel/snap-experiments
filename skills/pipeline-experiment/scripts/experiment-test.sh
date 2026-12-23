@@ -7,9 +7,9 @@ set -uo pipefail
 
 SCRIPTS="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The checkout of `snap/` this repository is set up with.
-source "$(dirname "$(readlink "$SCRIPTS/../../../../.snap/AGENTS-global.md")")/setup/test-fixture.sh"
+source "$(dirname "$(readlink "$SCRIPTS/../../../.snap/AGENTS-global.md")")/setup/test-fixture.sh"
 REPOSITORY="$WORKSPACE/snap-experiments"
-EXPERIMENT="$REPOSITORY/.claude/skills/snap-pipeline-experiment/scripts/experiment.py"
+EXPERIMENT="$REPOSITORY/skills/pipeline-experiment/scripts/experiment.py"
 
 test_experiment() {
     local folder="$REPOSITORY/records/test"

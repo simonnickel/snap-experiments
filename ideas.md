@@ -2,7 +2,7 @@
 
 Experiments worth running, one bullet each, starting with a bold name. An entry states the question and, if known, the options to compare and the inputs to use. It is removed once its question is answered, which can take several experiments, such as one per package of its inputs.
 
-Work on `snap-pipeline-experiment` or its script that an experiment needs first goes into the [TODO list](docs/todo/ideas.md).
+Work on `pipeline-experiment` or its script that an experiment needs first goes into the [TODO list](docs/todo/ideas.md).
 
 - **Without the Plan stage**: Does a run without the Plan stage reach the same quality at a lower cost? The stage made up 18% of the cost in the `pipeline-evals` run and 24% in the `agent-setup` run. Part of that can move to Execution, which then has to make the design decisions itself, so the cost of the whole run counts.
   - **Options**: the pipeline as it is, and a commit of `snap/` whose pipeline has no Plan stage, so Execution works from the task and decides itself how to verify the change.

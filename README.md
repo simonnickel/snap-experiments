@@ -1,6 +1,6 @@
 # Experiments
 
-The experiments of `snap-pipeline-experiment` compare changes to the agent setup of the suite, such as to the pipeline, the conventions or the models it uses. They show whether a change leads to better results and at what cost.
+The experiments of the skill [pipeline-experiment](skills/pipeline-experiment/SKILL.md) compare changes to the agent setup of the suite, such as to the pipeline, the conventions or the models it uses. They show whether a change leads to better results and at what cost.
 
 The skill describes how to run an experiment. Experiments worth running are collected in [ideas.md](ideas.md). The changes its runs are asked to make are described in [inputs](inputs/README.md). The record of each experiment goes into `records/<date>-<name>/`.
 

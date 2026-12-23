@@ -1,5 +1,5 @@
 ---
-name: snap-pipeline-experiment
+name: pipeline-experiment
 description: Run an experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its judgment. Use for requests to run, continue or compare a pipeline experiment, or to test a change to the pipeline by its runs.
 argument-hint: [experiment] [inputs] [--runs n]
 ---
