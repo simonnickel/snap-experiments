@@ -26,9 +26,10 @@ The working list of what to change after the experiment, from [report.md](../../
   - Each run needs a clone of its own (E1) and a temporary folder of its own. Five paths directly in `/tmp`, such as `/tmp/r.py`, were used by two or three runs each, so parallel runs could overwrite each other's scripts.
   - The time of a run is then only comparable between runs with the same load, so options are mixed within a batch.
   - Open: how many runs the usage limit, the memory and the simulator allow. The rule to stop after two failed runs has to count finished runs.
-- **E7 Repository for experiments**: Move the experiments out of `snap` into a private repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
+- **E7 Repository for experiments**: Move the experiments out of `snap` into a public repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
   - It holds the inputs, the ideas for experiments, the records and the skill with `experiment.py`. What a record keeps is decided in E9.
   - `snap` keeps the pipeline, `metrics.py` and the ideas for improving the pipeline. Results of runs, such as those of `setup-test`, move out of its `docs/todo/ideas.md` (E2).
+  - It is public, since its content was already public or holds nothing private, and a private repository needs extra handling. A run can reach it on GitHub, so its transcript is checked for that as well.
   - The clones of the runs stay outside of it, so a run does not find the records in a parent folder.
   - `experiment.py` finds `snap/` through the links of `snap-setup-project`.
   - The baseline is its first full record.

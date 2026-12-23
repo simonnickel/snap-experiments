@@ -53,7 +53,7 @@ argument-hint: [experiment] [inputs] [--runs n]
 - Propose a fix for a problem of the experiment or an input. Add any other problem to a new or existing idea in `docs/todo/ideas.md` of the repository it belongs to, with the runs that show it.
 - Recommend which of these ideas to work on first, and whether its change is worth an experiment.
 - If the experiment answers the question of an entry in `ideas.md`, remove the entry.
-- Check `results/` for private content, such as in the final message or a denied tool call, then commit the experiment's folder.
+- Check the experiment's folder for private content, such as in the final message or a denied tool call in `results/`, since the repository is public. Then commit it.
 - List what the runs left behind and recommend what to keep, such as ideas a run added to the TODO list on its branch.
 
 ## Constraints

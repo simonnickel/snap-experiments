@@ -1,3 +1,5 @@
+> This repository is part of the [SNAP](https://github.com/simonnickel/snap) suite.
+
 # Experiments
 
 The experiments of the skill [pipeline-experiment](skills/pipeline-experiment/SKILL.md) compare changes to the agent setup of the suite, such as to the pipeline, the conventions or the models it uses. They show whether a change leads to better results and at what cost.
