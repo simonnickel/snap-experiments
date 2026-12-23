@@ -25,7 +25,9 @@ Ideas of a real TODO list differ in how much they define, so the inputs do as we
 - **Well-defined** — Names the problem or the outcome precisely. It shows how a run designs and makes a change.
 - **Loosely defined** — Names only a symptom or an intent. It also shows how a run finds the cause or decides the extent.
 
-Use inputs of both kinds to test a change to the pipeline, so the change does not only fit precise instructions. The runs of a loosely defined idea can differ more, so a difference between options needs more runs.
+Use inputs of both kinds to test a change to the pipeline, so the change does not only fit precise instructions.
+
+The runs of a loosely defined idea can differ more, so a difference between options needs more runs. In the [baseline](../records/2026-12-23-baseline/report.md), the cheapest and the most expensive of three identical runs were 13% of the mean cost apart for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`. A difference between options within this range says nothing, and a larger one is not proof with so few runs.
 
 ### Regular categories
 
