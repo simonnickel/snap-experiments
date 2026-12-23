@@ -50,7 +50,7 @@ argument-hint: [experiment] [inputs] [--runs n]
   - **Experiment**: what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and costly steps without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
-- Present each finding with its evidence and the file it would change. If the runs show none, say so.
+- Present the findings as one table: the finding with its evidence, the file it would change, its status and a recommendation. If the runs show none, say so.
 - Propose a fix for a problem of the experiment or an input. Add any other problem to a new or existing idea in `docs/todo/ideas.md` of the repository it belongs to, with the runs that show it.
 - Recommend which of these ideas to work on first, and whether its change is worth an experiment.
 - If the experiment answers the question of an entry in `ideas.md`, remove the entry.
