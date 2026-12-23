@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+.netrc
+
+# Git
+.worktrees/
+
+# Claude Code
+.claude/settings.local.json
+
+# Python
+__pycache__/

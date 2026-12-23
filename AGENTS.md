@@ -1,0 +1,11 @@
+@.snap/AGENTS-global.md
+@.snap/AGENTS-suite.md
+
+# SNAP Experiments
+
+Experiments that compare changes to the agent setup of the SNAP suite, such as to its pipeline. [README.md](README.md) describes them.
+
+- It lies next to `snap/` in the workspace of the suite, but it is not a package. It is private, while `snap/` refers to it only by name.
+- `snap-pipeline-experiment` lives in `.claude/skills/` of this repository and not in `snap/agents/skills/`, since the runs are offered the skills of `snap/`.
+- The pipeline and `metrics.py` belong to `snap/`. A change to them is made and committed there.
+- `records/` is kept for reference. A record is not updated after its experiment is finished.
