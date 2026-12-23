@@ -17,6 +17,8 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
   - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
   - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
   - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional problems in the final change, at a lower cost".
+  - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
+  - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
 - For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `README.md`.
 - Recommend at least two inputs with two runs per option when the result decides about a change to the pipeline, since a single run shows only a large difference.
 
@@ -24,7 +26,6 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 - Present the question, the deciding result, the options, the inputs, the number of runs and the estimated cost from earlier runs of the same inputs with the same model and effort, or state that the cost is unknown.
 - Ask the user to confirm before starting, since every run is a full pipeline run.
-- For a change to the pipeline that the experiment tests, make sure it is committed and named in the `commit` of its option, as described in the docstring, and record it in `notes.md`.
 - For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `inputs/README.md`.
 - Start the script in the background, with one call per input, one after the other. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load. Then report when the last one ends, with the runs that have a problem.
 
@@ -54,6 +55,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Propose a fix for a problem of the experiment or an input. Add any other problem to a new or existing idea in `docs/todo/ideas.md` of the repository it belongs to, with the runs that show it.
 - Recommend which of these ideas to work on first, and whether its change is worth an experiment.
 - If the experiment answers the question of an entry in `ideas.md`, remove the entry.
+- Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder. Recommend whether to take it over, as described in `## Comparing options` of `README.md`.
 - Check the experiment's folder for private content, such as in the final message or a denied tool call in `results/`, since the repository is public. Then commit it.
 - Recommend what to take over from the branches of the runs, such as ideas a run added to the TODO list.
 
@@ -62,7 +64,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Start only once the user has judged the runs, or has skipped the judgment, and the experiment's folder is committed.
 - Write the bundles again with the `bundle` command of the script, and commit the ones that changed. Keep the clone of a run it reports a problem for, and present the problem.
 - List what the runs left behind, with its path and size, and what is lost with it:
-  - The folders of the runs, with their clones and builds, and the worktrees of `snap/` their sessions started in.
+  - The folders of the runs, with their clones and builds, the worktrees of `snap/` their sessions started in, and the branch and the worktree of a tested change.
   - The temporary folders of the runs, `/private/tmp/snap-run-*`, and other files outside of these folders, such as derived data in the default folder of Xcode. Name a file that cannot be assigned to a run for certain as such.
   - The transcripts of the runs, since `metrics.md` can only be regenerated from them. Recommend to keep them while a question about the runs is open.
 - Ask the user what to delete, and delete only that.

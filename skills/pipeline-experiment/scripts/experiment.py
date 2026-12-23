@@ -20,7 +20,7 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
         {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium"},
         {"label": "sonnet-reviews", "model": "claude-opus-5-6", "effort": "medium",
          "instructions": "Start every review subagent with the model sonnet."},
-        {"label": "new-review", "model": "claude-opus-5-6", "effort": "medium", "commit": "pipeline/new-review"}
+        {"label": "new-review", "model": "claude-opus-5-6", "effort": "medium", "commit": "experiment/new-review"}
       ]
 
 - `runs.jsonl`, the record of what each run ran with, one JSON object per run, appended by the script.

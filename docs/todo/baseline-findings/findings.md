@@ -28,7 +28,7 @@ The working list of what to change after the experiment, from [report.md](../../
   - Three runs of the tests of `snap-dependencies` at once work on one simulator and took no longer than one.
   - After two failed sessions, the script starts no further run.
   - Open: whether the usage limit and the memory allow three full runs at once, which the next experiment shows.
-- **E7 Repository for experiments**: Move the experiments out of `snap` into a public repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
+- **E7 Repository for experiments**: Move the experiments out of `snap` into a public repository of their own, `snap-experiments`. Applied.
   - It holds the inputs, the ideas for experiments, the records and the skill with `experiment.py`. What a record keeps is decided in E9.
   - `snap` keeps the pipeline, `metrics.py` and the ideas for improving the pipeline. Results of runs, such as those of `setup-test`, move out of its `docs/todo/ideas.md` (E2).
   - It is public, since its content was already public or holds nothing private, and a private repository needs extra handling. A run can reach it on GitHub, so its transcript is checked for that as well.
@@ -36,8 +36,8 @@ The working list of what to change after the experiment, from [report.md](../../
   - `experiment.py` finds `snap/` through the links of `snap-setup-project`.
   - The baseline is its first full record.
   - Experiments start only in a session of `snap-experiments`. `snap` offers no skill for it, since its skills are offered to the runs as well. A short `docs/experiments.md` in `snap` names the repository, not `AGENTS.md`, which every run loads.
-  - The skill can prepare the change to test. It writes the question and the deciding result first, reads `AGENTS.md` of `snap`, makes the change on a branch `experiment/<name>` in a worktree of `snap`, shows the diff for approval and names the commit in the option. The user decides at the end whether to merge it.
-  - The record keeps a bundle of the tested change as well, so it survives when the branch is deleted. A large change is made as an item in `snap` first.
+  - The skill can prepare the change to test. It writes the question and the deciding result first, makes the change on a branch `experiment/<label of its option>` in a worktree of `snap` and names the commit in the option. The branch is never merged, since an experiment is only for findings. A change that wins is taken over as a change of its own.
+  - The record keeps a bundle of the tested change, so it survives when the branch is deleted.
 - **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Applied. The docstring of `experiment.py` describes the access of a run. Each limit was tested in short sessions with the settings of the script, and together with E1 and E9 in a full run, see [comparison.md](../../../records/2026-12-23-access-trial/comparison.md).
   - Instead of denying single paths, `blockReadsOutsideWorkingDirectories` closes the home folder except for the folders of the run, for the shell commands and the file tools.
   - The login of the keychain is out of reach, so a run cannot push over HTTPS.
