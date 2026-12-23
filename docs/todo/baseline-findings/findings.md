@@ -13,7 +13,7 @@ The working list of what to change after the experiment, from [report.md](../../
 ## Pipeline
 
 - **P1 Findings format**: Applied. `metrics.py` missed findings when a findings file used other heading levels. `recording-findings.md` now shows the headings of a findings file, and the script accepts both levels and warns when it finds no review.
-- **P2 Question the idea**: `captured-override-1` changed behavior that is documented on purpose, without saying so in its final message. Seen in one run.
+- **P2 Question the idea**: `captured-override-1` changed behavior that is documented on purpose, without saying so in its final message. Seen in one run. Applied. The summary of the handover names intended behavior that the change reverses, and the final message shows the summary. A run does not stop for it.
 - **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing.
 - **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model.
 - **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs.
