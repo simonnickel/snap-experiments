@@ -29,6 +29,13 @@ printf '%s\n' "$@" > "$(dirname "$0")/arguments"
 # Makes the change of a run in the clone, the folder after `--add-dir`.
 while [ "$1" != --add-dir ]; do shift; done
 [ -n "$NO_CHANGE" ] && exit
+[ -n "$FAIL" ] && exit 1
+# Waits for a second session, which only starts at the same time if the runs are parallel.
+if [ -n "$MEET" ]; then
+    touch "$MEET/$$"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do [ "$(ls "$MEET" | wc -l)" -ge 2 ] && break; sleep 0.5; done
+    [ "$(ls "$MEET" | wc -l)" -ge 2 ] || exit 1
+fi
 git -C "$2" worktree add -q -b pipeline/item "$2/.worktrees/item"
 git -C "$2/.worktrees/item" commit -q --allow-empty -m "Change of the run"
 CLAUDE
@@ -130,6 +137,24 @@ CLAUDE
     check "The result keeps the final message and the cost" \
         test "$(python3 -c 'import json, sys; print(json.load(sys.stdin))' < "$(ls "$folder"/results/*.json)")" = \
         "{'result': 'Done', 'total_cost_usd': 1.5}"
+
+    mkdir "$ROOT/meet"
+    echo '[{"label": "a", "model": "claude-opus-5-6", "effort": "medium"},
+        {"label": "b", "model": "claude-opus-5-6", "effort": "medium"}]' > "$folder/options.json"
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" MEET="$ROOT/meet" python3 -B "$EXPERIMENT" run test pair some-idea --runs 2 --parallel 2
+    check "Runs start at the same time" succeeds
+    check "Each parallel run is recorded once, with the options in turn" \
+        test "$(jq -r 'select(.run | startswith("pair")) | "\(.run)\(.option.label)\(.parallel)"' "$folder/runs.jsonl" | sort | tr '\n' ' ')" = \
+        "pair-1a2 pair-2b2 pair-3a2 pair-4b2 "
+    check "Each parallel run has a bundle" test "$(ls "$folder"/bundles/pair-*.bundle | wc -l)" -eq 4
+    grep '^{' "$ROOT/bin/arguments" > "$ROOT/settings.json"
+    check "A run does not read the transcripts of the other runs of its call" \
+        json "$ROOT/settings.json" '[.sandbox.filesystem.denyRead[] | select(contains("worktrees-experiments"))] | length == 3'
+
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" FAIL=1 python3 -B "$EXPERIMENT" run test failing some-idea --runs 2
+    check "No run starts after two failed sessions" has "failing-3: not started" "failing-4: not started"
+    check "A run that did not start is not recorded" \
+        test "$(jq -r '.run' "$folder/runs.jsonl" | grep -c '^failing')" -eq 2
 
     git -C "$SNAP" worktree add -q -b without-import "$SNAP/.worktrees/without-import"
     echo "# No import" > "$SNAP/.worktrees/without-import/AGENTS.md"

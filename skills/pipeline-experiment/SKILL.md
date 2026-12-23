@@ -1,7 +1,7 @@
 ---
 name: pipeline-experiment
 description: Run an experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its judgment. Use for requests to run, continue or compare a pipeline experiment, or to test a change to the pipeline by its runs.
-argument-hint: [experiment] [inputs] [--runs n]
+argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 ---
 
 `scripts/experiment.py` of this skill starts the runs. Its docstring describes the experiment's folder, its options, the clone and the bundle of a run, what a run does and can access, and how a change to the pipeline is tested.
@@ -26,7 +26,7 @@ argument-hint: [experiment] [inputs] [--runs n]
 - Ask the user to confirm before starting, since every run is a full pipeline run.
 - For a change to the pipeline that the experiment tests, make sure it is committed and named in the `commit` of its option, as described in the docstring, and record it in `notes.md`.
 - For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `inputs/README.md`.
-- Start the script in the background, with one call per input, one after the other, and report when the last one ends, with the runs that have a problem.
+- Start the script in the background, with one call per input, one after the other. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load. Then report when the last one ends, with the runs that have a problem.
 
 ## Phase 3: Compare
 
@@ -39,7 +39,7 @@ argument-hint: [experiment] [inputs] [--runs n]
   - The result of each check of its input, from `## Checks` of a prepared input or from `notes.md`, checked against its change as described in `inputs/README.md`. For a flawed idea, its documents and the final message in its result count as well.
   - The checks left to the user, from `4-handover.md`.
   - The learnings, from `4-handover.md`.
-  - What makes it hard to compare, such as a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `inputs/README.md`.
+  - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `inputs/README.md`.
 - Ask the user to judge the change of each run that is not left out, as described in `README.md`. Introduce it with its name and a link to its handover in its clone, or with its final message if it has none, and do not name its option. For a flawed idea, ask about what the run says about the idea as well.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs when a run was left out.
 - Record the judgment in `notes.md`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Starts the runs of a pipeline experiment, so a change to the pipeline can be judged by its runs.
 
-Usage: experiment.py run <experiment> <name> <input> [--runs <n>]
+Usage: experiment.py run <experiment> <name> <input> [--runs <n>] [--parallel <n>]
        experiment.py bundle <experiment>
 
 `run` starts the runs of an input, from the checkout of the repository the item belongs to, such as a package. `<name>`
@@ -34,10 +34,13 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
   appears to leave out the time a session waits for a subagent.
 - Other files, such as notes and the comparison, which the script does not touch.
 
-The script starts `--runs` runs of the input, such as an idea, an item id or a task description, for each option, one
-after the other. Each run is a headless `claude -p` session with `/snap-pipeline <input>` as its prompt. It runs
-without hooks, such as the status hooks of SNAP, since a commit under test has the hooks of its own time, so the
-options would start with different context.
+The script starts `--runs` runs of the input, such as an idea, an item id or a task description, for each option. It
+starts one run of each option in turn, so the options run under a similar load, and up to `--parallel` runs at the same
+time. `parallel` in the record of a run states that number, since the times of runs are only comparable under the same
+load. After `FAILED_SESSIONS` failed sessions, such as at the usage limit, it starts no further run. Each run is a
+headless `claude -p` session with `/snap-pipeline <input>` as its prompt. It runs without hooks, such as the status
+hooks of SNAP, since a commit under test has the hooks of its own time, so the options would start with different
+context.
 
 A run reads the pipeline of `snap/` at the commit of its option, or without one at the current commit of `snap/`. Its
 session starts in a worktree of its own, detached at that commit, under `.worktrees/experiments/<experiment>/` of the
@@ -62,8 +65,8 @@ The access of a run is limited, since nobody watches it and the records would ch
 - The sandbox of Claude Code limits its shell commands, and `permissions` its file tools. Both read and write only the
   run's worktree of `snap/`, which includes reading the repository of `snap/`, its clone and its temporary folder. Shell
   commands also use the folders of Xcode and SwiftPM.
-- Of the transcripts, it reads only its own, which `metrics.py` needs. The ones of a session started later than the run
-  are not covered.
+- Of the transcripts, it reads only its own, which `metrics.py` needs. The other runs of
+  the call are covered, a session started later by something else is not.
 - It reaches only `ALLOWED_DOMAINS`, without a login, and has no web tools and no connectors.
 - `run-xcodebuild.sh` runs outside of the sandbox, for the reason stated in it.
 - The local settings of `snap/` are left out, since they give a session access to every package.
@@ -92,7 +95,9 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 REQUIRED_FIELDS = ["label", "model", "effort"]
@@ -104,6 +109,8 @@ RESULT_FIELDS = ["subtype", "is_error", "errors", "api_error_status", "terminal_
                  "permission_denials", "total_cost_usd", "modelUsage"]
 # The folder of the worktrees the runs start in, below `.worktrees/` of the main worktree of `snap/`.
 RUN_WORKTREES = os.path.join(".worktrees", "experiments")
+# The number of failed sessions after which a call starts no further run.
+FAILED_SESSIONS = 2
 # The branches of a run that its bundle holds, named as described in `snap-pipeline-branch`.
 RUN_BRANCHES = "pipeline/*"
 # The servers the shell commands of a run reach, for the dependencies of the packages.
@@ -284,20 +291,21 @@ def temporary_folder(session):
 
 
 def prepare_run_folder(run_folder, temporary):
-    """Adds what the session needs next to the clone, with a link that tells `run-xcodebuild.sh` the temporary folder."""
+    """Adds what a session needs next to the clone, with a link to the temporary folder for `run-xcodebuild.sh`."""
     os.makedirs(temporary, exist_ok=True)
     os.symlink(temporary, os.path.join(run_folder, "tmp"))
     shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)), XCODEBUILD), run_folder)
 
 
-def access_settings(clone, worktree, snap_main, temporary):
-    """The settings of a session that limit its access, as described at the top."""
+def access_settings(clone, worktree, snap_main, temporary, worktrees):
+    """The settings of a session that limit its access, as described at the top. `worktrees` are those of all runs of
+    the call, since the transcripts of a parallel run do not exist yet when the session starts."""
     run_folder = os.path.dirname(clone)
     transcripts = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR", os.path.expanduser("~/.claude")), "projects")
     # Claude Code names the folder of a project after its path.
-    own = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(worktree))
-    others = [os.path.join(transcripts, name) for name in sorted(os.listdir(transcripts)) if name != own] \
-        if os.path.isdir(transcripts) else []
+    own, *names = [re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(path)) for path in [worktree, *worktrees]]
+    names += os.listdir(transcripts) if os.path.isdir(transcripts) else []
+    others = [os.path.join(transcripts, name) for name in sorted(set(names) - {own})]
     # `/private/var/folders` holds the temporary folder of the user, which Xcode uses regardless of `TMPDIR`.
     build_folders = ["~/Library/Developer", "~/Library/Caches/org.swift.swiftpm", "~/Library/org.swift.swiftpm",
                      "/private/var/folders"]
@@ -342,8 +350,8 @@ def run_instructions(clone, commit, instructions):
             "`--disable-sandbox` to `swift build` and `swift test`. Write temporary files to `$TMPDIR`, not to `/tmp`. "
             f"Instead of `xcodebuild`, use `{os.path.join(os.path.dirname(clone), XCODEBUILD)} <folder> <arguments "
             "of xcodebuild>`, as a Bash call of its own without `cd`, pipe or redirection. It prints the errors, the "
-            "result and the path of the full log. Give it an absolute path without a variable, since `$TMPDIR` has another "
-            "value there.")
+            "result and the path of the full log. Give it an absolute path without a variable, since `$TMPDIR` has "
+            "another value there.")
     return text + (f"\n\n{instructions}" if instructions else "")
 
 
@@ -372,6 +380,8 @@ def run(arguments):
         sys.exit(f"experiment.py: the name `{arguments.name}` needs lowercase letters, digits and hyphens")
     if arguments.runs < 1:
         sys.exit("experiment.py: --runs is at least 1")
+    if arguments.parallel < 1:
+        sys.exit("experiment.py: --parallel is at least 1")
     claude = shutil.which("claude")
     if not claude:
         sys.exit("experiment.py: no `claude` on the PATH")
@@ -392,66 +402,97 @@ def run(arguments):
     # Continues the numbers of earlier calls.
     names = {record.get("run") for record in read_runs(folder)}
     numbers = (number for number in itertools.count(1) if f"{arguments.name}-{number}" not in names)
-    failed = []
-    for option in options:
-        pipeline = pipelines[option["label"]]
+    runs = []
+    for number, option in itertools.product(range(1, arguments.runs + 1), options):
+        session = str(uuid.uuid4())
+        name = f"{arguments.name}-{next(numbers)}"
+        runs.append({
+            "name": name,
+            "number": number,
+            "option": option,
+            "session": session,
+            "clone": os.path.join(clones_folder(arguments.experiment), name, repository),
+            "worktree": os.path.join(snap_main, RUN_WORKTREES, arguments.experiment, session),
+        })
+    worktrees = [planned["worktree"] for planned in runs]
+    # The names of the runs with a problem, and of those whose session failed.
+    problems, failed = set(), set()
+    # Held while a run is set up or its problems are recorded, so runs do not change the same files at once.
+    lock = threading.Lock()
+
+    def report(name, message):
+        with lock:
+            problems.add(name)
+        print(f"experiment.py: {name}: {message}", flush=True)
+
+    def set_up_run(planned):
+        """Records a run and creates its clone, its worktree and its folders. Returns the problem, if any."""
+        label, clone, worktree = planned["option"]["label"], planned["clone"], planned["worktree"]
+        record = {
+            "run": planned["name"],
+            "option": planned["option"],
+            "input": arguments.input,
+            "pipeline": pipelines[label],
+            "repository": repository,
+            "commit": commits[label],
+            "version": version,
+            "session": planned["session"],
+            "parallel": arguments.parallel,
+            "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        with open(os.path.join(folder, "runs.jsonl"), "a") as file:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+        if not create_clone(root, commits[label], clone):
+            return f"no clone at {clone}"
+        if git(SNAP, "worktree", "add", "--detach", worktree, pipelines[label]) is None:
+            return f"no worktree at {worktree}"
+        if not set_up(worktree):
+            return f"{worktree} is not set up"
+        prepare_run_folder(os.path.dirname(clone), temporary_folder(planned["session"]))
+        return None
+
+    def start(planned):
+        name, option, session = planned["name"], planned["option"], planned["session"]
+        clone, worktree, temporary = planned["clone"], planned["worktree"], temporary_folder(session)
         commit = commits[option["label"]]
-        for number in range(1, arguments.runs + 1):
-            session = str(uuid.uuid4())
-            name = f"{arguments.name}-{next(numbers)}"
-            clone = os.path.join(clones_folder(arguments.experiment), name, repository)
-            worktree = os.path.join(snap_main, RUN_WORKTREES, arguments.experiment, session)
-            record = {
-                "run": name,
-                "option": option,
-                "input": arguments.input,
-                "pipeline": pipeline,
-                "repository": repository,
-                "commit": commit,
-                "version": version,
-                "session": session,
-                "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            }
-            with open(os.path.join(folder, "runs.jsonl"), "a") as file:
-                file.write(json.dumps(record, ensure_ascii=False) + "\n")
-            if not create_clone(root, commit, clone):
-                print(f"experiment.py: no clone at {clone} for run {name}", flush=True)
-                failed.append(name)
-                continue
-            if git(SNAP, "worktree", "add", "--detach", worktree, pipeline) is None:
-                print(f"experiment.py: no worktree at {worktree} for run {name}", flush=True)
-                failed.append(name)
-                continue
-            if not set_up(worktree):
-                print(f"experiment.py: {worktree} is not set up for run {name}", flush=True)
-                failed.append(name)
-                continue
-            temporary = temporary_folder(session)
-            prepare_run_folder(os.path.dirname(clone), temporary)
-            command = [claude, "-p", f"/snap-pipeline {arguments.input}",
-                       "--append-system-prompt", run_instructions(clone, commit, option.get("instructions")),
-                       "--add-dir", clone,
-                       "--settings", json.dumps(access_settings(clone, worktree, snap_main, temporary)),
-                       "--setting-sources", "user,project", "--strict-mcp-config",
-                       "--session-id", session, "--permission-mode", "auto",
-                       "--model", option["model"], "--effort", option["effort"], "--output-format", "json"]
-            print(f"experiment.py: {name}, run {number} of {arguments.runs} of option `{option['label']}`, "
-                  f"session {session}, pipeline {pipeline[:7]}", flush=True)
-            result_path = os.path.join(folder, "results", f"{name}.json")
-            with open(result_path, "w") as result:
-                status = subprocess.run(command, cwd=worktree, stdin=subprocess.DEVNULL, stdout=result,
-                                        env={**os.environ, "CLAUDE_CODE_TMPDIR": temporary}).returncode
-            reduce_result(result_path)
-            if status != 0:
-                print(f"experiment.py: {name} ended with status {status}", flush=True)
-                failed.append(name)
-            for problem in write_bundle(clone, commit, os.path.join(folder, "bundles", f"{name}.bundle")):
-                print(f"experiment.py: {name}: {problem}", flush=True)
-                if name not in failed:
-                    failed.append(name)
-    if failed:
-        sys.exit(f"experiment.py: {len(failed)} of {len(options) * arguments.runs} runs have a problem: "
-                 f"{', '.join(failed)}")
+        with lock:
+            stopped = len(failed) >= FAILED_SESSIONS
+            problem = None if stopped else set_up_run(planned)
+            if problem:
+                failed.add(name)
+        if stopped:
+            report(name, f"not started, since {FAILED_SESSIONS} sessions failed")
+            return
+        if problem:
+            report(name, problem)
+            return
+        command = [claude, "-p", f"/snap-pipeline {arguments.input}",
+                   "--append-system-prompt", run_instructions(clone, commit, option.get("instructions")),
+                   "--add-dir", clone,
+                   "--settings", json.dumps(access_settings(clone, worktree, snap_main, temporary, worktrees)),
+                   "--setting-sources", "user,project", "--strict-mcp-config",
+                   "--session-id", session, "--permission-mode", "auto",
+                   "--model", option["model"], "--effort", option["effort"], "--output-format", "json"]
+        print(f"experiment.py: {name}, run {planned['number']} of {arguments.runs} of option `{option['label']}`, "
+              f"session {session}, pipeline {pipelines[option['label']][:7]}", flush=True)
+        result_path = os.path.join(folder, "results", f"{name}.json")
+        with open(result_path, "w") as result:
+            status = subprocess.run(command, cwd=worktree, stdin=subprocess.DEVNULL, stdout=result,
+                                    env={**os.environ, "CLAUDE_CODE_TMPDIR": temporary}).returncode
+        reduce_result(result_path)
+        if status != 0:
+            with lock:
+                failed.add(name)
+            report(name, f"ended with status {status}")
+        for problem in write_bundle(clone, commit, os.path.join(folder, "bundles", f"{name}.bundle")):
+            report(name, problem)
+
+    with ThreadPoolExecutor(max_workers=arguments.parallel) as executor:
+        # Reading the results raises an exception of a run, which would otherwise be lost.
+        list(executor.map(start, runs))
+    if problems:
+        sys.exit(f"experiment.py: {len(problems)} of {len(runs)} runs have a problem: "
+                 f"{', '.join(planned['name'] for planned in runs if planned['name'] in problems)}")
 
 
 def main():
@@ -462,6 +503,7 @@ def main():
     run_parser.add_argument("name", help="a short name of the input, such as flow-layout, for the names of the runs")
     run_parser.add_argument("input", help="the run to do, such as an idea, an item id or a task description")
     run_parser.add_argument("--runs", type=int, default=1, help="the number of runs per option, 1 by default")
+    run_parser.add_argument("--parallel", type=int, default=1, help="the number of runs at the same time, 1 by default")
     run_parser.set_defaults(action=run)
     bundle_parser = commands.add_parser("bundle", help="write the bundles of the runs again from their clones")
     bundle_parser.add_argument("experiment", help=f"the name of the experiment's folder in {RECORDS}")

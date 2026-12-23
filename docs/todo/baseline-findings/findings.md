@@ -22,10 +22,12 @@ The working list of what to change after the experiment, from [report.md](../../
 
 ## From the discussion
 
-- **E6 Parallel runs**: The runs took 3.5 hours one after the other, while the longest took 31 minutes. Start several `claude -p` sessions at once, about three to begin with, instead of running them as subagents.
+- **E6 Parallel runs**: The runs took 3.5 hours one after the other, while the longest took 31 minutes. Applied. `experiment.py` starts several `claude -p` sessions at once with `--parallel`, and the skill uses three.
   - Each run needs a clone of its own (E1) and a temporary folder of its own. Five paths directly in `/tmp`, such as `/tmp/r.py`, were used by two or three runs each, so parallel runs could overwrite each other's scripts. Both exist since E1 and E8.
   - The time of a run is then only comparable between runs with the same load, so options are mixed within a batch.
-  - Open: how many runs the usage limit, the memory and the simulator allow. The rule to stop after two failed runs has to count finished runs.
+  - Three runs of the tests of `snap-dependencies` at once work on one simulator and took no longer than one.
+  - After two failed sessions, the script starts no further run.
+  - Open: whether the usage limit and the memory allow three full runs at once, which the next experiment shows.
 - **E7 Repository for experiments**: Move the experiments out of `snap` into a public repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
   - It holds the inputs, the ideas for experiments, the records and the skill with `experiment.py`. What a record keeps is decided in E9.
   - `snap` keeps the pipeline, `metrics.py` and the ideas for improving the pipeline. Results of runs, such as those of `setup-test`, move out of its `docs/todo/ideas.md` (E2).
@@ -42,7 +44,7 @@ The working list of what to change after the experiment, from [report.md](../../
   - The connectors and web tools are left out, which no run of the baseline used.
   - `swift build` and `swift test` need `--disable-sandbox`, since their own sandbox does not start inside another one.
   - `xcodebuild` builds in the sandbox, but its tests need a pseudo terminal, which Claude Code has no setting for. `run-xcodebuild.sh` therefore runs outside of it with a sandbox of its own. The 9 tests of `snap-dependencies` pass with it on macOS and in the simulator.
-  - Remaining gaps: a run can reach this repository on GitHub, `run-xcodebuild.sh` does not limit the network, and a run can read the transcripts of a session that started after it.
+  - Remaining gaps: a run can reach this repository on GitHub, `run-xcodebuild.sh` does not limit the network, and a run can read the transcripts of a session outside of its call that started after it.
 - **E9 What to keep after a run**: Define what is kept of a run, for how long and where. Applied. The script writes the bundles, and the skill has a phase to clean up. The bundles and results of a new experiment lie in `bundles/` and `results/`, named after the run, instead of in a folder per run as in the baseline:
   - **Kept for good in the record**: the notes, the options, the comparison, the conclusions, `runs.jsonl`, the raw results and one Git bundle per run. The bundle holds the commits since the start commit, with the change, the stage documents and `metrics.md`. Three bundles of the baseline take 17 to 33 KB each.
   - **Kept with the input**: the check tests, so later experiments can use them again.
