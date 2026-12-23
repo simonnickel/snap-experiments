@@ -4,7 +4,7 @@ Experiments worth running, one bullet each, starting with a bold name. An entry 
 
 Work on `pipeline-experiment` or its script that an experiment needs first goes into the [TODO list](docs/todo/ideas.md).
 
-- **Without the Plan stage**: Does a run without the Plan stage reach the same quality at a lower cost? The stage made up 18% of the cost in the `pipeline-evals` run and 24% in the `agent-setup` run. Part of that can move to Execution, which then has to make the design decisions itself, so the cost of the whole run counts.
+- **Without the Plan stage**: Does a run without the Plan stage reach the same quality at a lower cost? The stage made up 22 to 30% of the cost in the runs of the baseline. Part of that can move to Execution, which then has to make the design decisions itself, so the cost of the whole run counts. The result decides whether the idea "Item size triage" in `snap/docs/todo/ideas.md` is worth it.
   - **Options**: the pipeline as it is, and a commit of `snap/` whose pipeline has no Plan stage, so Execution works from the task and decides itself how to verify the change.
   - **Inputs**: `flow-layout` as a small change, where a plan is least likely to pay off, and `scoped-override` as one with design decisions and an effect on consumers.
 - **Cheaper models per stage**: In which stages does a cheaper model reach the same quality? A cheaper model can need more turns or cause more findings, so the cost of the whole run counts.
