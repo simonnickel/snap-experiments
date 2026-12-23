@@ -51,7 +51,7 @@ The working list of what to change after the experiment, from [report.md](../../
   - **Kept until the user has judged the runs**: the clones and the worktrees. They are deleted once the bundles are verified.
   - **Kept until the experiment is finished**: the transcripts, since `metrics.md` can only be regenerated from them.
   - **Deleted after the evaluation**: the build folders and temporary files.
-  - The script creates the bundles. The skill lists what to delete and asks first.
+  - The script creates the bundles. The skill deletes the rest without asking once the record is committed, except for a run whose bundle has a problem.
   - The clones and worktrees of the baseline are deleted. Its transcripts are kept while the findings about the pipeline are open.
   - Related to the idea "Experiment overview" in the TODO list of `snap-experiments`.
 - **P8 Access of normal sessions**: Outside of experiments, a session has the same full access, but the user can answer a prompt. Decided:

@@ -12,7 +12,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Without an experiment in the arguments, recommend one of `ideas.md`.
 - Unless the user names other inputs, recommend prepared ones of `inputs/`. Choose them and check them against the current code as described in `## Choosing inputs` of the README of that folder.
 - Call the script from the checkout whose commit the runs start from, for a prepared input a checkout of its `Package:`. Use the same commit for every call with the same input.
-- For an existing experiment, read its `options.json`, `runs.jsonl`, `notes.md` and `comparison.md`.
+- For an existing experiment, read its `options.json`, `runs.jsonl`, `notes.md`, `comparison.md` and `findings.md`. If only findings are open, continue with Phase 6.
 - For a new experiment:
   - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
   - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
@@ -45,29 +45,27 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs when a run was left out.
 - Record the judgment in `notes.md`.
 
-## Phase 4: Learn
+## Phase 4: Record
 
 - Collect the findings of the experiment: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `comparison.md` and from the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
   - **Experiment**: what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and costly steps without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
-- Record the findings of the experiment in `findings.md` of its folder, as described in `snap/agents/workflow/recording-findings.md`, and present them. If there are none, say so.
-- Recommend which of these ideas to work on first, and whether its change is worth an experiment.
-- If the experiment answers the question of an entry in `ideas.md`, remove the entry.
-- Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder. Recommend whether to take it over, as described in `## Comparing options` of `README.md`.
+  - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
+- Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
+- Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
+- Write the bundles of the runs again with the `bundle` command of the script.
 - Check the experiment's folder for private content, such as in the final message or a denied tool call in `results/`, since the repository is public. Then commit it.
-- Recommend what to take over from the branches of the runs, such as ideas a run added to the TODO list.
 
 ## Phase 5: Clean up
 
 - Start only once the user has judged the runs, or has skipped the judgment, and the experiment's folder is committed.
-- Write the bundles again with the `bundle` command of the script, and commit the ones that changed. Keep the clone of a run it reports a problem for, and present the problem.
-- List what the runs left behind, with its path and size, and what is lost with it:
-  - The folders of the runs, with their clones and builds, the worktrees of `snap/` their sessions started in, and the branch and the worktree of a tested change.
-  - The temporary folders of the runs, `/private/tmp/snap-run-*`, and other files outside of these folders, such as derived data in the default folder of Xcode. Name a file that cannot be assigned to a run for certain as such.
-  - The transcripts of the runs, since `metrics.md` can only be regenerated from them. Recommend to keep them while a question about the runs is open.
-- Ask the user what to delete, and delete only that.
+- Keep everything of a run the `bundle` command reports a problem for, and present the problem.
+- Delete without asking what the other runs left behind: their folders, their temporary folders and the worktrees of `snap/` their sessions started in.
+- Delete without asking the branch and the worktree of a change made for the experiment, once its bundle is verified.
 
-## Constraints
+## Phase 6: Resolve the findings
 
-- Deletes nothing of a run before Phase 5.
+- Present the findings of the experiment. If there are none, say so.
+- Recommend whether to take over a tested change, as described in `## Comparing options` of `README.md`.
+- If the experiment answers the question of an entry in `ideas.md`, remove the entry.
