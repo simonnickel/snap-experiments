@@ -17,7 +17,7 @@ The working list of what to change after the experiment, from [report.md](../../
 - **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing.
 - **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model.
 - **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs. Applied. `documentation.md` asks to confirm how something behaves before documenting it.
-- **P6 Rejected findings**: None of the 118 findings was rejected, although 69 were marked as doubtful.
+- **P6 Rejected findings**: None of the 118 findings was rejected, although 69 were marked as doubtful. Needs no change. The resolutions weigh the doubts, and four of the doubtful findings are about crashes or hangs, which a review that leaves out doubtful findings would have hidden.
 - **P7 Relative paths**: In three runs, the main session looked for skills in the wrong folder after moving to the worktree.
 
 ## From the discussion
