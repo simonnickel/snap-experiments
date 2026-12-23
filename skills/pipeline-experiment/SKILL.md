@@ -47,12 +47,11 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 ## Phase 4: Learn
 
-- Look for problems the runs show in the setup. Start from `comparison.md`, with the learnings of the runs, and from the final message, `metrics.md` and the findings files of each run. Read a transcript only where they point to a problem.
+- Collect the findings of the experiment: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `comparison.md` and from the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
   - **Experiment**: what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and costly steps without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
-- Present the findings as one table: the finding with its evidence, the file it would change, its status and a recommendation. If the runs show none, say so.
-- Ask how to proceed with the findings. Each is resolved in the repository it belongs to, such as `snap/` for the pipeline, with a fix or an idea. Name the runs that show it, but leave out what would show the solution of an input.
+- Record the findings of the experiment in `findings.md` of its folder, as described in `snap/agents/workflow/recording-findings.md`, and present them. If there are none, say so.
 - Recommend which of these ideas to work on first, and whether its change is worth an experiment.
 - If the experiment answers the question of an entry in `ideas.md`, remove the entry.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder. Recommend whether to take it over, as described in `## Comparing options` of `README.md`.
