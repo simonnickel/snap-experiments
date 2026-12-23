@@ -8,5 +8,16 @@
 # Claude Code
 .claude/settings.local.json
 
+# Xcode
+xcuserdata/
+contents.xcworkspacedata
+.build/
+DerivedData/
+
+# PM
+.swiftpm/configuration/registries.json
+.swiftpm/config/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+
 # Python
 __pycache__/
