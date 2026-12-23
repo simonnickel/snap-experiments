@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now lists every public utility with its identifier and what it is for. All four stages of the run are finished, no findings are open, and nothing was merged or pushed.\n\n- **Branch**: `pipeline/readme-features`, starting from `e42f9e3`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/core-readme-3/snap-core/.worktrees/pipeline/readme-features`\n- **Handover document**: `docs/todo/done/readme-features/4-handover.md`\n\n## What changed\n\n- **Structure**: Each section keeps its introductory sentence, followed by one bullet per utility. `## SwiftUI` is divided into groups by purpose, with the workarounds as their own group.\n- **Limitations**: Known limitations are nested below their utility and link to the TODO list where an item or idea covers them. One example is `String.uppercasedFirstLetter`, which crashes on an empty string.\n- **New ideas in `ideas.md`**:\n  - Fix the crash of `uppercasedFirstLetter` on an empty string.\n  - Add install instructions to the README.\n  - Correct outdated references in the comments of the workarounds.\n\nOnly documentation changed. `swift build` and `swift test` pass on macOS.\n\n## Decisions to check\n\n- Install instructions are left out and recorded as an idea.\n- The limitations are only stated, not fixed.\n- The utilities are a bullet list, with limitations as nested bullets.\n- `## SwiftUI` is grouped by what a utility is for.\n- The README contains no code samples. `documentation.md` asks for the smallest example per feature, but lets a package of independent utilities summarize by group.\n\n## Check for you\n\nThe SwiftUI defects and visual limitations, such as those of `ScrollViewWithBottomView` on macOS, were only compared with the source comments and the task. Check the ones that matter to you in a running app.\n\n## Learning for you to decide\n\n`snap/docs/documentation.md` does not say whether a README, which is written for consumers, should link to the TODO list. This README now has seven such links. The handover suggests settling that in the `README.md` entry of that file.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 5 | 3m 01s | 352k (20%) | 1 (Bash) |\n| Plan | 7 | 2 (limit) | 3 | 2m 55s | 438k (25%) | 0 |\n| Execution | 5 | 2 | 2 | 3m 12s | 443k (26%) | 0 |\n| Handover | 2 | 1 | 0 | 1m 02s | 199k (11%) | 1 (Bash) |\n| Main session | – | – | – | – | 306k (18%) | 0 |\n| **Total** | 18 | 6 | 10 | 11m 34s | 1.7M (100%) | 2 (Bash) |\n\nTask and Plan stopped at their review limits. The fixes from their last reviews were checked and nothing was found, but neither document got another full review.\n\nThe worktree setup also reported that the import of the SNAP instructions is not approved there. A session started in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 7.4852082,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 260,
+      "outputTokens": 70193,
+      "cacheReadInputTokens": 7745021,
+      "cacheCreationInputTokens": 845557,
+      "webSearchRequests": 0,
+      "costUSD": 7.4852082,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19311,
+      "cacheCreationEphemeral5mInputTokens": 744384,
+      "cacheCreationEphemeral1hInputTokens": 101173,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

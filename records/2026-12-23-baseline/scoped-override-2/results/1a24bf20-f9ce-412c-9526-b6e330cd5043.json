@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for just the duration of a closure, with the new `Dependencies.withOverride`. The item went through all four stages with no open findings. On the final commit, all 34 tests pass on macOS (25 new, 9 existing).\n\n- **Branch**: `pipeline/scoped-override`, 5 commits on top of `437b221`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: `docs/todo/done/scoped-override/4-handover.md`\n\n## What changed\n\n```swift\nlet result = try await Dependencies.withOverride(\\.service) { ServiceTest() } perform: {\n\ttry await Feature().run() // resolves ServiceTest\n}\n```\n\n- When the closure returns or throws, the earlier overrides and cached instances apply again.\n- It works with synchronous and `async` closures, and has an `onMainActor` variant.\n- `override`, `overrideResettingAll` and `reset()` work as before. If you call them inside the closure, their effect ends with it.\n\n## Decisions to check\n\n- **Previews**: the override ends with the closure, so a `.lazy` dependency first read in the `body` of a shown view does not see it. This limits its use in previews.\n- **Fresh instances**: every dependency is built again inside the closure, not only the overridden one.\n- **Concurrency**: the override is visible to code running at the same time, so tests that use it have to run serialized.\n- **Overlapping scopes**: an override that has ended can still have an effect until the last overlapping one ends. This deviates from the task.\n- **Factories**: calling `withOverride` inside a dependency's factory never finishes resolving. This is documented.\n\nThe handover also lists the API shape and how `async` closures stay on the caller's actor.\n\n## Check for you\n\n- Try `withOverride` in a real `#Preview`, for example with the one in the README. No preview was run.\n\n## Learnings for you to decide\n\n1. **`metrics.py` misses findings**: it expects a different heading level than the findings files use. Fix `recording-findings.md` or the script.\n2. **Running the tests is undocumented**: `swift test` crashes with \"Override is not allowed!\", and only `xcodebuild test` works. This belongs in the package's `AGENTS.md`.\n3. **`override` in a factory never finishes either**: its doc comment and that of `overrideResettingAll` do not say so.\n4. **Short plan checks (doubtful)**: `pipeline-overview.md` does not say whether their results can stay in the plan. This came up once.\n\nThe run also added the idea \"Release instances outside the lock\" to `ideas.md`, for a crash in the existing functions found while planning.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 0 | 0 | 3m 25s | 296k (13%) | 2 (Bash) |\n| Plan | 7 | 0 | 0 | 6m 40s | 565k (25%) | 0 |\n| Execution | 10 | 0 | 0 | 12m 05s | 864k (38%) | 0 |\n| Handover | 2 | 1 | 0 | 1m 37s | 272k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 297k (13%) | 0 |\n| **Total** | 24 | 1 | 0 | 25m 31s | 2.3M (100%) | 3 (Bash) |\n\n**The Iterations and Findings columns are wrong** because of learning 1. The actual numbers, all resolved:\n\n| Stage | Iterations | Findings |\n|---|---|---|\n| Task | 1 (limit) | 5 |\n| Plan | 2 (limit) | 5 |\n| Execution | 3 (limit) | 3 |\n| Handover | 1 | 0 |\n\nThe Task, Plan and Execution stages stopped at their review limit. The last fix in the Task stage was not reviewed again. The last fixes in the other two were checked and came back clean.",
+  "permission_denials": [],
+  "total_cost_usd": 9.7267622,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 342,
+      "outputTokens": 127394,
+      "cacheReadInputTokens": 10619536,
+      "cacheCreationInputTokens": 954442,
+      "webSearchRequests": 0,
+      "costUSD": 9.7267622,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 37944,
+      "cacheCreationEphemeral5mInputTokens": 860643,
+      "cacheCreationEphemeral1hInputTokens": 93799,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

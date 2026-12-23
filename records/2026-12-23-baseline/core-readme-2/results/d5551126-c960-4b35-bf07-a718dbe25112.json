@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now lists what the package offers. All four stages are finished and committed, and no finding is open. Every stage used all its allowed review iterations, and the last check in each found nothing.\n\n- **Branch**: `pipeline/complete-readme`, 5 commits on top of `e42f9e3`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/core-readme-2/snap-core/.worktrees/pipeline/complete-readme`\n- **Handover**: `docs/todo/done/complete-readme/4-handover.md` in the worktree\n\n## What changed\n\n- **Entries**: `## Swift`, `## SwiftUI`, `## UIKit` and `## Others` are now lists. Each utility has an entry with its exact identifier and purpose, and utilities that serve one purpose share one.\n- **Code samples**: Only `withWeak(_:)`, `Color.adjusted` and `controlState(_:)` have one, since their names do not make their use clear.\n- **Limitations**: Each is stated in the entry it applies to, including missing macOS support.\n- **Introduction**: It mentions UIKit, and the sentence about `snap-foundation` is corrected.\n\nNo source changed. Problems found on the way are new ideas in `docs/todo/ideas.md`:\n\n- `String.uppercasedFirstLetter` crashes for an empty string.\n- `PickerTapable` never reacted to a tap on its label that a plain `Picker` ignores, in any tested case.\n- The problem `EmptyNoSpaceView` works around does not occur on iOS 27.2 and macOS 27.2.\n- The smaller ones include the missing install instructions, which the task left out on purpose.\n\n## For you to check\n\n- Whether the README is easy to scan when rendered on GitHub.\n- The decisions listed in `4-handover.md`, such as leaving out the install instructions and the TODO about `bottomBackground`. That problem was not checked on macOS versions before 27.2.\n\n## Learnings to decide\n\n1. **Check claims about behavior by running the code.** The plan only compared claims with the source and compiled the samples. The reviews then found three entries that repeated wrong doc comments and one sample that crashed. This would change `## Verification` in `snap/agents/workflow/pipeline/stages/2-plan.md`.\n2. **`AGENTS.md` promises Feedback numbers that do not exist.** Only `PickerTapable` and `ToggleTapable` have one, not `ReloadOnAppearModifier` and `EmptyNoSpaceView`. This would change `## Bug workarounds` in the `AGENTS.md` of `snap-core`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 4 | 2m 00s | 306k (12%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 5 | 5m 33s | 543k (22%) | 0 |\n| Execution | 10 | 3 (limit) | 6 | 18m 07s | 996k (40%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 1m 33s | 285k (12%) | 0 |\n| Main session | – | – | – | – | 339k (14%) | 0 |\n| **Total** | 26 | 7 | 16 | 29m 01s | 2.5M (100%) | 1 (Bash) |\n\nThe worktree setup reported that the import of the SNAP instructions is not approved there. I did not approve it and gave the subagents the paths of the instructions instead. To work in that worktree in a session of your own, run `/snap-setup-project` there first.",
+  "permission_denials": [],
+  "total_cost_usd": 10.412446199999996,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 374,
+      "outputTokens": 118653,
+      "cacheReadInputTokens": 12221011,
+      "cacheCreationInputTokens": 1057612,
+      "webSearchRequests": 0,
+      "costUSD": 10.412446199999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 30798,
+      "cacheCreationEphemeral5mInputTokens": 955736,
+      "cacheCreationEphemeral1hInputTokens": 101876,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

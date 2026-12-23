@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now names every public utility and what it is for. It also covers setup, gives examples where use is not obvious and lists known limitations. No source code changed. All four stages are finished and committed, and the last review of each stage left no open findings, including Handover.\n\n- **Branch**: `pipeline/complete-readme`, starting from `e42f9e3`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/core-readme-1/snap-core/.worktrees/pipeline/complete-readme`\n- **Handover**: `docs/todo/done/complete-readme/4-handover.md`\n\n## Handover\n\n- **`## Setup`** is new. It installs from the branch `main`, since the only version tag, `0.1.0`, is outdated.\n- **`## Usage`** replaces the four category sections. Each group has a table of its utilities. The handover states that all examples build without warnings.\n- **Limitations** are listed in the group they affect, with links to the TODO list where a problem is recorded there.\n- **Five new ideas** in `docs/todo/ideas.md` cover problems found in the source. The most serious is that `uppercasedFirstLetter` crashes on an empty string.\n\n**Decisions to check**\n- Known problems are described as limitations instead of being fixed first.\n- The README compares the automatic styles of `modalPresentation` by what the source does, without recommending one. This deviates from the plan and was not run on an iPad.\n- The handover also lists the choices on version, grouping, placement of limitations and which utilities have an example.\n\n**Checks for you**\n- Follow the Xcode setup steps once, since the menu and rule names were not checked in Xcode.\n- Look at how the tables render on GitHub.\n\n## Learnings to decide\n\n1. **Surprising limitations are found late.** 6 of the 14 findings before the handover were about a missing or incomplete limitation. The proposal is to name where to look in the `README.md` entry of `snap/docs/documentation.md`: source comments, linked ideas, differences from the system API and side effects such as lost state.\n2. **A doc comment was taken as proof of behavior.** A wrong claim about `.automaticDevice` passed two full plan reviews. The proposal is to state in `## Approach` of `2-plan.md` that behavior is checked against the code or by running it, not against a comment.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 2m 16s | 297k (15%) | 0 |\n| Plan | 7 | 2 (limit) | 10 | 6m 04s | 601k (30%) | 0 |\n| Execution | 5 | 2 | 2 | 6m 08s | 532k (27%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 1m 32s | 278k (14%) | 0 |\n| Main session | – | – | – | – | 275k (14%) | 0 |\n| **Total** | 20 | 6 | 15 | 17m 36s | 2.0M (100%) | 0 |\n\n## Worktree setup\n\nThe setup script linked the worktree to the checkout this session reads, but reported one problem: the import of the SNAP instructions is not approved for this clone. A session started there has the skills without the instructions. I left the approval unset, since it is yours to give with `/snap-setup-project`.",
+  "permission_denials": [],
+  "total_cost_usd": 8.567391400000005,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 298,
+      "outputTokens": 92823,
+      "cacheReadInputTokens": 9280267,
+      "cacheCreationInputTokens": 906209,
+      "webSearchRequests": 0,
+      "costUSD": 8.567391400000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 25441,
+      "cacheCreationEphemeral5mInputTokens": 798662,
+      "cacheCreationEphemeral1hInputTokens": 107547,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

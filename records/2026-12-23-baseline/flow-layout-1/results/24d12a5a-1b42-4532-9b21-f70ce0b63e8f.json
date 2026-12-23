@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always sits at the top leading edge, and the reported height matches the lines the layout places. All 82 tests pass on macOS and an iOS simulator, as recorded in `3-execution.md`. All four stages are committed, and no review findings are open.\n\n- **Branch**: `pipeline/flow-layout-first-item`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Handover\n\nThe full document is `docs/todo/done/flow-layout-first-item/4-handover.md`.\n\n- **Cause**: `sizeThatFits` and `placeSubviews` could both start a new line before the first item. This also happened when the item was slightly narrower than the layout (by less than `spacingH`), or when no width was proposed.\n- **Fix**: both methods now start a new line only after the first item. Later items wrap as before, and the public API is unchanged.\n- **Size change**: where the reported height included the extra offset, it is now smaller by `spacingV`. This affects a first item wider than the layout, or a layout without a proposed width.\n- **Tests**: the new `StyleFlowLayoutTests.swift` covers 9 cases, 5 of which fail without the fix. `SnapStyleTests` now depends on `SnapStyleViews` in `Package.swift`.\n\n**Decisions to check:**\n- The fix covers a first item of any width, not only one that fills the layout.\n- Without a proposed width, the layout still places one item per line.\n- The first item is excluded from the wrapping condition in both methods.\n- The tests render the layout with `ImageRenderer` and read positions with `onGeometryChange`.\n\n## Learning for you to decide\n\nHow to test the geometry of a view is not documented. The handover suggests adding this to `snap/docs/conventions/swiftui.md`: render with `ImageRenderer`, read with `onGeometryChange` and align the content to the top leading edge. A hosting view without a window recorded no values on iOS.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 4 | 1m 52s | 222k (16%) | 0 |\n| Plan | 5 | 2 | 1 | 5m 22s | 354k (26%) | 0 |\n| Execution | 5 | 2 | 1 | 5m 16s | 335k (24%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 1m 11s | 215k (16%) | 0 |\n| Main session | – | – | – | – | 240k (18%) | 0 |\n| **Total** | 18 | 6 | 7 | 15m 14s | 1.4M (100%) | 1 (Bash) |\n\nTask and Handover stopped at their limit of one full review. Their fixes were checked and nothing new was found.\n\n## Setup problem\n\nThe worktree setup reported that the import of the SNAP instructions is not approved there. A session started in that worktree gets the skills without the instructions until you run `/snap-setup-project` and allow the import. I did not change this.",
+  "permission_denials": [],
+  "total_cost_usd": 5.926444000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 248,
+      "outputTokens": 60292,
+      "cacheReadInputTokens": 5869705,
+      "cacheCreationInputTokens": 656420,
+      "webSearchRequests": 0,
+      "costUSD": 5.926444000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11401,
+      "cacheCreationEphemeral5mInputTokens": 568563,
+      "cacheCreationEphemeral1hInputTokens": 87857,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

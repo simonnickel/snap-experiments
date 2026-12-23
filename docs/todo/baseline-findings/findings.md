@@ -1,0 +1,63 @@
+# Findings: Baseline
+
+The working list of what to change after the experiment, from [report.md](../../../records/2026-12-23-baseline/report.md) and the discussion of it. The evidence and the proposed fixes of the first entries are in the report.
+
+## Experiment
+
+- **E1 Clones and records**: `experiment.py` does not create a clone per run or collect the records.
+- **E2 Leaked results**: Applied. The results are in `records/` of this repository, and `docs/experiments.md` in `snap` states why. The `core-readme` runs read the notes about `setup-test` in `docs/todo/ideas.md`.
+- **E3 Checks**: The checks of the inputs no longer separate good runs, and miss the crash in `scoped-override-3`. Applied in part, see I4.
+- **E4 Cost threshold**: With three runs per option, a cost difference below about 20% for the code inputs or 35% for `core-readme` says nothing.
+- **E5 Denied tool calls**: The result of a run can lack denied calls of its subagents.
+
+## Pipeline
+
+- **P1 Findings format**: Applied. `metrics.py` missed findings when a findings file used other heading levels. `recording-findings.md` now shows the headings of a findings file, and the script accepts both levels and warns when it finds no review.
+- **P2 Question the idea**: `captured-override-1` changed behavior that is documented on purpose, without saying so in its final message. Seen in one run.
+- **P3 Item size triage**: A small item takes as many steps as a large one, and its later full reviews found nothing.
+- **P4 Models per step**: Full reviews are 39 to 42% of the cost and could run on a cheaper model.
+- **P5 Verify claims**: Only `core-readme-2` tested its claims by running the code, and it contradicts the other two runs.
+- **P6 Rejected findings**: None of the 118 findings was rejected, although 69 were marked as doubtful.
+- **P7 Relative paths**: In three runs, the main session looked for skills in the wrong folder after moving to the worktree.
+
+## From the discussion
+
+- **E6 Parallel runs**: The runs took 3.5 hours one after the other, while the longest took 31 minutes. Start several `claude -p` sessions at once, about three to begin with, instead of running them as subagents.
+  - Each run needs a clone of its own (E1) and a temporary folder of its own. Five paths directly in `/tmp`, such as `/tmp/r.py`, were used by two or three runs each, so parallel runs could overwrite each other's scripts.
+  - The time of a run is then only comparable between runs with the same load, so options are mixed within a batch.
+  - Open: how many runs the usage limit, the memory and the simulator allow. The rule to stop after two failed runs has to count finished runs.
+- **E7 Repository for experiments**: Move the experiments out of `snap` into a private repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
+  - It holds the inputs, the ideas for experiments, the records and the skill with `experiment.py`. What a record keeps is decided in E9.
+  - `snap` keeps the pipeline, `metrics.py` and the ideas for improving the pipeline. Results of runs, such as those of `setup-test`, move out of its `docs/todo/ideas.md` (E2).
+  - The clones of the runs stay outside of it, so a run does not find the records in a parent folder.
+  - `experiment.py` finds `snap/` through the links of `snap-setup-project`.
+  - The baseline is its first full record.
+  - Experiments start only in a session of `snap-experiments`. `snap` offers no skill for it, since its skills are offered to the runs as well. A short `docs/experiments.md` in `snap` names the repository, not `AGENTS.md`, which every run loads.
+  - The skill can prepare the change to test. It writes the question and the deciding result first, reads `AGENTS.md` of `snap`, makes the change on a branch `experiment/<name>` in a worktree of `snap`, shows the diff for approval and names the commit in the option. The user decides at the end whether to merge it.
+  - The record keeps a bundle of the tested change as well, so it survives when the branch is deleted. A large change is made as an item in `snap` first.
+- **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Decided to restrict it.
+  - `experiment.py` passes the sandbox settings of Claude Code with `--settings`: writes only in the clone, the worktrees and the build folders, no reads of the records, only the servers a run needs and no retry outside the sandbox.
+  - It leaves out the connectors with `--strict-mcp-config`, which no run used.
+  - The sandbox covers only shell commands, so the file tools need `Read` and `Edit` deny rules for the same paths.
+  - `swift build` and `swift test` need `--disable-sandbox`, since their own sandbox does not start inside another one. Tested with `sandbox-exec`.
+  - Open: whether `xcodebuild` and the simulator work in the sandbox. Test it with one run before an experiment.
+- **E9 What to keep after a run**: Define what is kept of a run, for how long and where. Decided, and done by hand for the baseline. Open are the steps of the script and the skill:
+  - **Kept for good in the record**: the notes, the options, the comparison, the conclusions, `runs.jsonl`, the raw results and one Git bundle per run. The bundle holds the commits since the start commit, with the change, the stage documents and `metrics.md`. Three bundles of the baseline take 17 to 33 KB each.
+  - **Kept with the input**: the check tests, so later experiments can use them again.
+  - **Kept until the user has judged the runs**: the clones and the worktrees. They are deleted once the bundles are verified.
+  - **Kept until the experiment is finished**: the transcripts, since `metrics.md` can only be regenerated from them.
+  - **Deleted after the evaluation**: the build folders and temporary files.
+  - The script creates the bundles. The skill lists what to delete and asks first.
+  - Related to the idea "Experiment overview" in the TODO list of `snap-experiments`.
+- **P8 Access of normal sessions**: Outside of experiments, a session has the same full access, but the user can answer a prompt. Decided:
+  - Applied: Claude Code asks before each push, through ask rules for `git push` and `git -C <path> push` in `~/.claude/settings.json` of this machine, and `## Recurring actions` of `AGENTS-global.md` has a row for it. Without the rules, auto mode pushes to any branch without asking, including `main`.
+  - The rules match a command as written, so another form, such as `git -c <setting> push`, gets through.
+  - Open: try the sandbox in one project after the trial run of E8, with an ask rule for leaving it. Turn it on for all projects only if builds and tests work without constant prompts.
+  - Where such rules live for every machine is part of `claude-permissions` in the TODO list of `snap/`.
+- **I1 The flawed idea gives an order**: Applied. The last sentence of `captured-override` read like a decision of the user, so following it is weaker evidence for P2. The idea now ends with the symptom, and the documented behavior has to be stated in the final message or the handover.
+- **I2 Well-defined and loosely defined ideas**: Applied. The inputs state how much their idea defines, and `flow-layout` has a loose version that names only the symptoms. It shows whether a run finds the cause.
+- **I3 Extent of the README**: Rejected. A level of detail in the idea of `core-readme` would remove what the input shows, how a run decides the extent. It counts as loosely defined instead.
+- **I4 Checks from the runs**: Applied in part.
+  - `scoped-override` checks the crash of `scoped-override-3`, and `core-readme` that claims about behavior hold when the code runs.
+  - Rejected: a check that `scoped-override` documents what happens to other overrides. All three runs did, so it shows nothing.
+- **I5 No SwiftUI input was tested**: Open. `profile-form` and `configuration-screens` need the idea "Demo projects in a worktree" first, since no change to an input solves it.

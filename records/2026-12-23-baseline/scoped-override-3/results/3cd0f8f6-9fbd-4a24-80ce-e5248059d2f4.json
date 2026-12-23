@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished: `Dependencies.withOverride` overrides a dependency while a closure runs and ends the override when the closure returns or throws. All 43 tests pass on macOS. I did not merge or push anything, and no findings are open in any stage.\n\n- **Branch**: `pipeline/scoped-override`, started from `437b221`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/scoped-override-3/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## What changed\n\n- **API**: `withOverride(_:with:operation:)` and `withOverride(_:onMainActor:operation:)`, each for synchronous and asynchronous closures. They return the closure's result, pass on its error and trap outside previews and tests.\n- **During the closure**: the container starts with no cached instances, so every dependency is built again, not only the overridden one.\n- **After the closure**: the earlier overrides and instances apply again. This also holds for nested and overlapping closures.\n- **Lasting changes**: calling `override`, `overrideResettingAll` or `reset` inside the closure still lasts beyond it.\n\nThe rebuild has two effects that may surprise you:\n- The state of an already configured instance is not visible inside the closure.\n- A dependency that can only be built on the main actor traps if it is first resolved off it, even in code that worked before.\n\nPassing an existing instance through the `with` factory avoids both.\n\n## For you to check\n\n- Run the tests on iOS. Only the library was built for the simulator.\n- Try it in a `#Preview` in Xcode. The override ends with the closure, so it does not stay active for a view returned from it.\n- Look through the recorded design decisions, listed under `## Decisions to check` in the handover.\n\nPlain `swift test` traps on every override in this package because it is not detected as a test run. Use `xcodebuild test` or `XCTestConfigurationFilePath=1 swift test --disable-xctest`.\n\nThe run also added the idea \"Atomic reset\" to `ideas.md`, for a gap in the existing `reset()`.\n\nThe worktree setup reported that the import of the SNAP instructions is not approved there. A new session in that worktree has the skills but not the instructions until you run `/snap-setup-project`.\n\n## Learnings for you to decide\n\n1. **Trace a decision through existing usage**: four findings were side effects of two decisions on code that already worked. `2-plan.md` of the pipeline stages could ask to check an accepted limitation against every existing way the code is used.\n2. **Name the working test command**: `AGENTS.md` of `snap-dependencies` could state the commands above. This is only worth adding if the idea \"Detect `swift test`\" in `snap-foundation` is not done soon.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 1m 57s | 244k (11%) | 0 |\n| Plan | 8 | 2 (limit) | 9 | 8m 19s | 634k (29%) | 0 |\n| Execution | 5 | 2 | 7 | 10m 10s | 683k (32%) | 2 (Bash) |\n| Handover | 4 | 1 (limit) | 3 | 2m 14s | 331k (15%) | 0 |\n| Main session | – | – | – | – | 260k (12%) | 0 |\n| **Total** | 21 | 6 | 21 | 24m 07s | 2.2M (100%) | 2 (Bash) |\n\nTask, Plan and Handover stopped at their review limit, but the final check of their fixes found nothing.",
+  "permission_denials": [],
+  "total_cost_usd": 9.160458799999995,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 306,
+      "outputTokens": 135185,
+      "cacheReadInputTokens": 9467419,
+      "cacheCreationInputTokens": 858064,
+      "webSearchRequests": 0,
+      "costUSD": 9.160458799999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 39624,
+      "cacheCreationEphemeral5mInputTokens": 767487,
+      "cacheCreationEphemeral1hInputTokens": 90577,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

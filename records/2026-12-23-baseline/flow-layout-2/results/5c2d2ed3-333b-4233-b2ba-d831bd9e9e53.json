@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now sits at the top edge whatever its width, and the content ends at the height the layout reports. The item went through all four stages with no open findings. All 86 tests pass on macOS and an iOS simulator, as recorded in the handover. I did not rerun them myself.\n\n- **Branch**: `pipeline/flow-layout-first-item`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Handover**: `docs/todo/done/flow-layout-first-item/4-handover.md`\n\n## Change\n- **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when to start a new line. Both could start one before the first item, which left an empty line with the vertical spacing above the content.\n- **Fix**: both now use one private calculation, `arrangement(for:availableWidth:)`, which never starts a new line before the first item.\n- **Also fixed**: rounding could make the two methods disagree about items that fill a line exactly, depending on where the layout is on screen.\n- **Unchanged**: the public API, and how later items wrap apart from that rounding case.\n- **Tests**: the new `StyleFlowLayoutTests.swift` renders the layout and checks positions and height. The test target now depends on `SnapStyleViews`.\n\nTwo existing problems were added to `ideas.md`: \"Ideal width of StyleFlowLayout\" and \"Build warnings\".\n\n## For you to check\n- **Animation**: does toggling the spacing still animate smoothly in the previews?\n- **Decisions**:\n  - A first item wider than the layout is fixed too.\n  - Later items wrap by the condition of `sizeThatFits`.\n  - The tests observe the layout through `ImageRenderer`.\n\n## Learnings for you to decide\n1. **Out-of-scope problems can stay unrecorded.** The Execution stage named the build warnings but did not add them to the TODO list, and neither full review noticed. `### Shared review criteria` in `pipeline-overview.md` has no criterion for this.\n2. **A full review after a clean check found nothing**, in both the Plan and Execution stages. `snap-refinement-loop` could end the loop when the earlier review had only findings of doubtful value and the check is clean. The handover puts these reviews at 179k, about 16% of the cost so far. Against the final total it is about 13%.\n\n## Setup\nThe worktree setup reported that the import of the SNAP instructions is not approved there. A new session in that worktree has the skills without their instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 1m 53s | 212k (15%) | 1 (Bash) |\n| Plan | 5 | 2 | 2 | 4m 59s | 362k (25%) | 1 (Bash) |\n| Execution | 5 | 2 | 1 | 5m 02s | 374k (26%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 28s | 248k (17%) | 0 |\n| Main session | – | – | – | – | 227k (16%) | 0 |\n| **Total** | 18 | 6 | 6 | 15m 43s | 1.4M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 6.188707199999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 244,
+      "outputTokens": 70069,
+      "cacheReadInputTokens": 6044891,
+      "cacheCreationInputTokens": 662239,
+      "webSearchRequests": 0,
+      "costUSD": 6.188707199999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16631,
+      "cacheCreationEphemeral5mInputTokens": 573513,
+      "cacheCreationEphemeral1hInputTokens": 88726,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

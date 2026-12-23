@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now sits at the top edge whatever its width, and the height the layout reports matches the lines it places. All four pipeline stages are finished and no findings are open. The execution record says all tests pass on macOS and an iOS simulator.\n\n- **Branch**: `pipeline/flow-layout-first-item`, 5 commits from `a498dd2`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/flow-layout-3/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Handover\n\n- **Cause**: the layout could start a new line before the first item, which added the vertical spacing above it. The size and the placement decided this separately, so they could disagree.\n- **Fix**: both now use one shared calculation, `arrangement(of:in:)`, and a line can only break from the second item on. The public API is unchanged.\n- **Fractional widths**: the shared calculation also fixes a rounding mismatch where the placement could break a line that the size did not.\n- **Tests**: the new `StyleFlowLayoutTests.swift` renders the layout and checks its size and item positions. The tests for the described problems fail with the original layout. The test target now depends on `SnapStyleViews`.\n- **Added to `ideas.md`**: \"Flow layout without a proposed width\". Without a proposed width, such as with `fixedSize()`, each item still gets its own line.\n\n**Decisions to check:**\n- The task covers a first item of any width, including one wider than the layout.\n- The lines are calculated once for both the size and the placement.\n- The tests observe the layout through `ImageRenderer`, measured in a coordinate space outside the padding.\n- The line break adds the horizontal spacing to the line width first, which affects rounding.\n\nThe full document is `docs/todo/done/flow-layout-first-item/4-handover.md`.\n\n## Learning for you to decide\n\n**Research should state what it did not check.** The plan's prototype compared only vertical positions for fractional values and did not say so. The horizontal positions were off, which caused all 4 unexpected test failures during execution. The proposed place for this rule is `### Research` in `snap/agents/workflow/pipeline/pipeline-overview.md`. I have not applied it.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 4 | 2m 11s | 231k (19%) | 1 (Bash) |\n| Plan | 5 | 2 | 1 | 4m 29s | 362k (29%) | 2 (Bash) |\n| Execution | 2 | 1 | 0 | 5m 57s | 294k (24%) | 0 |\n| Handover | 2 | 1 | 0 | 0m 52s | 185k (15%) | 0 |\n| Main session | – | – | – | – | 158k (13%) | 0 |\n| **Total** | 13 | 5 | 5 | 14m 33s | 1.2M (100%) | 3 (Bash) |\n\nThe worktree setup reported that the import of the SNAP instructions is not approved for this path. A new session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 5.445175400000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 188,
+      "outputTokens": 63851,
+      "cacheReadInputTokens": 4298372,
+      "cacheCreationInputTokens": 614504,
+      "webSearchRequests": 0,
+      "costUSD": 5.445175400000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15474,
+      "cacheCreationEphemeral5mInputTokens": 536101,
+      "cacheCreationEphemeral1hInputTokens": 78403,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

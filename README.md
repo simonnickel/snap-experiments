@@ -4,6 +4,8 @@ The experiments of `snap-pipeline-experiment` compare changes to the agent setup
 
 The skill describes how to run an experiment. Experiments worth running are collected in [ideas.md](ideas.md). The changes its runs are asked to make are described in [inputs](inputs/README.md). The record of each experiment goes into `records/<date>-<name>/`.
 
+The branch of a run is kept in its record as a Git bundle, which holds the commits since the start commit. To look at it, fetch it in the repository of its input, such as `git fetch <path>/flow-layout-1.bundle pipeline/flow-layout-first-item:review/flow-layout-1`. `git bundle list-heads <bundle>` names the branch.
+
 An experiment is started in a session of this repository, which `/snap-setup-project` has to set up first. The script finds `snap/` through that setup. The runs work in the repository of their input.
 
 ## Types of experiments

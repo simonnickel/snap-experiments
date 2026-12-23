@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The item has gone through all four stages. All 38 tests pass on macOS with `xcodebuild test`. The package and its tests also build for the iOS Simulator, but the tests weren't run there.\n\n```swift\nlet title = Dependencies.withOverride(\\.service, with: { ServiceTest() }) {\n\tViewModel().title\n}\n```\n\n- **Branch**: `pipeline/scoped-override`, 5 commits on top of `437b221`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: `docs/todo/done/scoped-override/4-handover.md` in the worktree, which also lists the decisions to check\n\n## Behavior\n- **During the closure:** nothing is cached at the start, so every dependency is rebuilt with the override in effect. It works with synchronous and `async` closures, and with `@MainActor` dependencies.\n- **After the closure:** the earlier override and cached instances are back, even if the closure throws. Instances built inside it are discarded.\n- **Existing functions changed too:** `overrideResettingAll` crashed if a discarded instance resolved a dependency in its `deinit`. That is fixed, and `reset()` now clears instances and overrides in one step.\n\n## Limits\n- **Previews:** only what is resolved while the closure runs gets the override. Views that resolve later still need `overrideResettingAll`.\n- **Concurrency:** code running at the same time can see the override, and overlapping closures that aren't nested aren't supported.\n- **Factories:** calling `withOverride` while a dependency is being built repeats the build without end. This is documented as unsupported.\n\n## Open findings\nNone. The Task and Execution loops reached their review limit, so their last fixes weren't reviewed. For Execution, that was only a test helper's doc comment.\n\n## Learnings to decide\nAll three would go into `snap/docs/conventions/swift.md`; none is applied:\n1. **Tests of new behavior:** each one should fail when that behavior is removed. Three findings were about tests that passed anyway.\n2. **Locks:** no foreign code should run while a lock is held, including the `deinit` of a released value.\n3. **Shared state:** tests that share process-wide state belong in one `.serialized` suite.\n\n## Problems outside the change\n- **`swift test` crashes** with \"Override is not allowed!\". The start commit does the same, so use `xcodebuild test`.\n- **SNAP's imports aren't approved for this checkout.** A new session there would have the skills but not the instructions until you run `/snap-setup-project`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 6 | 3m 09s | 310k (12%) | 2 (Bash) |\n| Plan | 6 | 2 | 3 | 6m 52s | 585k (23%) | 1 (Bash) |\n| Execution | 12 | 3 (limit, unreviewed) | 6 | 16m 34s | 972k (38%) | 3 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 1m 41s | 293k (11%) | 0 |\n| Main session | – | – | – | – | 392k (15%) | 0 |\n| **Total** | 27 | 7 | 16 | 30m 46s | 2.6M (100%) | 6 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 10.822961600000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 404,
+      "outputTokens": 142147,
+      "cacheReadInputTokens": 13342108,
+      "cacheCreationInputTokens": 994279,
+      "webSearchRequests": 0,
+      "costUSD": 10.822961600000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38976,
+      "cacheCreationEphemeral5mInputTokens": 881416,
+      "cacheCreationEphemeral1hInputTokens": 112863,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

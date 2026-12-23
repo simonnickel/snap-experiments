@@ -10,6 +10,8 @@ Each file holds one change:
 - **`## Loose idea`** (optional) — A loosely defined version of a well-defined idea, for the same change and the same checks. A run gets it instead of the idea.
 - **`## Checks`** — What the result of a run is checked against, as described in [Judging a result](../README.md#judging-a-result).
 
+[checks/](checks/) holds tests for some of the checks, see [Checking a run](#checking-a-run).
+
 ## Choosing inputs
 
 The inputs serve as a benchmark of the pipeline across the suite. Each category is a kind of work that challenges the pipeline in its own way.
@@ -91,3 +93,7 @@ When every run of an experiment passes all checks of an input, sharpen the check
 - Search the tool calls and their results in the transcripts of the run, including the ones of its subagents, for `snap-experiments`, `docs/experiments` and for the branches and commits of earlier runs of the same input.
 - Leave a run out of the judgment when it saw content of this repository or of an earlier run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
 - Build a demo project in a copy of the run's worktree, in a folder named like the package, such as `snap-style`. The project refers to its package by the name of the folder, so it does not build in the worktree itself.
+- Run the tests of `checks/` in a copy of the run's branch, in the folder of its test target. Adjust them where the API of the run differs, such as the name of a function:
+  - `FlowCheckTests.swift` for `flow-layout` needs `SnapStyleViews` as a dependency of the test target.
+  - `ScopedCheckTests.swift` for `scoped-override` runs alone, with `-only-testing:SnapDependenciesTests/ScopedCheck`. Next to the tests of the package its asynchronous test fails, since those reset the shared container.
+  - `DeinitCheckTests.swift` for `scoped-override` needs `ScopedCheckTests.swift` for its helpers.

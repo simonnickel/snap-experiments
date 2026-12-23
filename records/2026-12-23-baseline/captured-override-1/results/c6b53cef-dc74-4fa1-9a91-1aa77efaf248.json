@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is done: an override now reaches every existing `@Dependency`, including a `.captured` one whose owner was created before the override was set. All four stages are committed with no open findings. I ran the test suite once more at the end, and all 17 tests pass through `xcodebuild`.\n\n- **Branch**: `pipeline/captured-override`, 5 commits from `437b221`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-23-baseline/captured-override-1/snap-dependencies/.worktrees/pipeline/captured-override`\n- **Handover**: `docs/todo/done/captured-override/4-handover.md`\n\n## Change\n- **Cause**: a `.captured` dependency stored its instance in `init` and never asked the container again.\n- **Fix**: it still resolves in `init`, but keeps the instance only in the `.live` context. In previews and tests, every read asks the container, as with `.lazy`. The fix is in the `init` in `Dependency+PropertyWrapper.swift`, and the public API is unchanged.\n- **Running app**: nothing changes, since overrides are not allowed in `.live`.\n- **Previews and tests**:\n  - `overrideResettingAll` of any key path now also gives an existing `.captured` dependency a new instance.\n  - `.captured` reads cost as much as `.lazy` ones there.\n- **Tests and docs**: the test that expected the old behavior is replaced, and new tests cover all four override functions. The README and doc comments describe the new behavior.\n\nNo automated test covers `.live`. It was checked manually with a temporary executable. The demo project was not built, since only a comment changed there.\n\n## Learnings for you to decide\nNeither is applied. Both would go into `AGENTS.md` of `snap-dependencies`:\n1. **`swift test` does not work in this package.** It traps with \"Override is not allowed!\", also without this change. The entry would name the command that works: `xcodebuild test -scheme snap-dependencies -destination 'platform=macOS'`.\n2. **Tests only cover the `.test` context.** The entry would describe how to check `.live` and `.preview` with a temporary executable.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 2m 51s | 291k (16%) | 1 (Bash) |\n| Plan | 7 | 2 (limit) | 4 | 5m 38s | 499k (28%) | 1 (Bash) |\n| Execution | 5 | 2 | 1 | 5m 54s | 494k (27%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 1m 53s | 267k (15%) | 0 |\n| Main session | – | – | – | – | 258k (14%) | 0 |\n| **Total** | 20 | 6 | 9 | 17m 53s | 1.8M (100%) | 2 (Bash) |\n\nSetting up the worktree reported that the import of the SNAP instructions is not approved for this checkout. A new session there would have the skills but not the instructions until you run `/snap-setup-project`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.867668200000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 294,
+      "outputTokens": 85361,
+      "cacheReadInputTokens": 8493851,
+      "cacheCreationInputTokens": 834942,
+      "webSearchRequests": 0,
+      "costUSD": 7.867668200000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19709,
+      "cacheCreationEphemeral5mInputTokens": 739678,
+      "cacheCreationEphemeral1hInputTokens": 95264,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
