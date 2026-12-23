@@ -29,7 +29,7 @@ The skill and its script should make these types possible. They are soft require
 
 - An option differs from the baseline in one thing, so a difference can be explained.
 - The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
-- The clone of a run does not hold the solutions of other runs, but a run can still read them elsewhere, such as in `records/`. Leave out a run that did, as described in [Checking a run](inputs/README.md#checking-a-run).
+- The clone of a run does not hold the solutions of other runs, and its sandbox denies access to the local records. They stay reachable on GitHub, so leave out a run that read them, as described in [Checking a run](inputs/README.md#checking-a-run).
 
 ## Judging a result
 

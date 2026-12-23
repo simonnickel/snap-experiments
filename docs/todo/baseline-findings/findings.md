@@ -23,7 +23,7 @@ The working list of what to change after the experiment, from [report.md](../../
 ## From the discussion
 
 - **E6 Parallel runs**: The runs took 3.5 hours one after the other, while the longest took 31 minutes. Start several `claude -p` sessions at once, about three to begin with, instead of running them as subagents.
-  - Each run needs a clone of its own (E1) and a temporary folder of its own. Five paths directly in `/tmp`, such as `/tmp/r.py`, were used by two or three runs each, so parallel runs could overwrite each other's scripts.
+  - Each run needs a clone of its own (E1) and a temporary folder of its own. Five paths directly in `/tmp`, such as `/tmp/r.py`, were used by two or three runs each, so parallel runs could overwrite each other's scripts. Both exist since E1 and E8.
   - The time of a run is then only comparable between runs with the same load, so options are mixed within a batch.
   - Open: how many runs the usage limit, the memory and the simulator allow. The rule to stop after two failed runs has to count finished runs.
 - **E7 Repository for experiments**: Move the experiments out of `snap` into a public repository of their own, `snap-experiments`. Applied, except for the preparation of the change to test and the repository on GitHub.
@@ -36,12 +36,14 @@ The working list of what to change after the experiment, from [report.md](../../
   - Experiments start only in a session of `snap-experiments`. `snap` offers no skill for it, since its skills are offered to the runs as well. A short `docs/experiments.md` in `snap` names the repository, not `AGENTS.md`, which every run loads.
   - The skill can prepare the change to test. It writes the question and the deciding result first, reads `AGENTS.md` of `snap`, makes the change on a branch `experiment/<name>` in a worktree of `snap`, shows the diff for approval and names the commit in the option. The user decides at the end whether to merge it.
   - The record keeps a bundle of the tested change as well, so it survives when the branch is deleted. A large change is made as an item in `snap` first.
-- **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Decided to restrict it.
-  - `experiment.py` passes the sandbox settings of Claude Code with `--settings`: writes only in the clone, the worktrees and the build folders, no reads of the records, only the servers a run needs and no retry outside the sandbox.
-  - It leaves out the connectors with `--strict-mcp-config`, which no run used.
-  - The sandbox covers only shell commands, so the file tools need `Read` and `Edit` deny rules for the same paths.
-  - `swift build` and `swift test` need `--disable-sandbox`, since their own sandbox does not start inside another one. Tested with `sandbox-exec`.
-  - Open: whether `xcodebuild` and the simulator work in the sandbox. Test it with one run before an experiment.
+- **E8 Access of a run**: A run has the full access of the user account: it can read and write any file, reach any server and use the Git login of the keychain. Only instructions and auto mode hold it back. Applied. The docstring of `experiment.py` describes the access of a run. Each limit was tested in short sessions with the settings of the script, not in a full run.
+  - Instead of denying single paths, `blockReadsOutsideWorkingDirectories` closes the home folder except for the folders of the run, for the shell commands and the file tools.
+  - The login of the keychain is out of reach, so a run cannot push over HTTPS.
+  - The connectors and web tools are left out, which no run of the baseline used.
+  - `swift build` and `swift test` need `--disable-sandbox`, since their own sandbox does not start inside another one.
+  - `xcodebuild` builds in the sandbox, but its tests need a pseudo terminal, which Claude Code has no setting for. `run-xcodebuild.sh` therefore runs outside of it with a sandbox of its own. The 9 tests of `snap-dependencies` pass with it on macOS and in the simulator.
+  - Remaining gaps: a run can reach this repository on GitHub, `run-xcodebuild.sh` does not limit the network, and a run can read the transcripts of a session that started after it.
+  - Open: one full run before the next experiment, which also tests E1 and E9.
 - **E9 What to keep after a run**: Define what is kept of a run, for how long and where. Applied. The script writes the bundles, and the skill has a phase to clean up. The bundles and results of a new experiment lie in `bundles/` and `results/`, named after the run, instead of in a folder per run as in the baseline:
   - **Kept for good in the record**: the notes, the options, the comparison, the conclusions, `runs.jsonl`, the raw results and one Git bundle per run. The bundle holds the commits since the start commit, with the change, the stage documents and `metrics.md`. Three bundles of the baseline take 17 to 33 KB each.
   - **Kept with the input**: the check tests, so later experiments can use them again.

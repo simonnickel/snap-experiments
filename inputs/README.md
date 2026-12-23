@@ -86,7 +86,7 @@ When every run of an experiment passes all checks of an input, sharpen the check
 - Start every run of a change from the same commit of its `Package:`.
 - Pass only the text of the idea to the run, not its heading or this document.
 - Use the same version of an idea for every option, unless the experiment tests the detail of the input. State the version in `notes.md`.
-- A run must not read this repository, or `docs/experiments/` of an older commit of `snap/`, since both show what the inputs test and how earlier runs solved them. `experiment.py` tells it so.
+- A run must not read this repository, or `docs/experiments/` of an older commit of `snap/`, since both show what the inputs test and how earlier runs solved them. `experiment.py` tells it so and denies access to the local copies. The ones on GitHub stay reachable.
 
 ## Checking a run
 

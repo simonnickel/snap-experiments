@@ -4,7 +4,7 @@ description: Run an experiment that compares pipeline runs of the same input und
 argument-hint: [experiment] [inputs] [--runs n]
 ---
 
-`scripts/experiment.py` of this skill starts the runs. Its docstring describes the experiment's folder, its options, the clone and the bundle of a run, what a run does and how a change to the pipeline is tested.
+`scripts/experiment.py` of this skill starts the runs. Its docstring describes the experiment's folder, its options, the clone and the bundle of a run, what a run does and can access, and how a change to the pipeline is tested.
 
 ## Phase 1: Gather context
 
@@ -47,7 +47,7 @@ argument-hint: [experiment] [inputs] [--runs n]
 ## Phase 4: Learn
 
 - Look for problems the runs show in the setup. Start from `comparison.md`, with the learnings of the runs, and from the final message, `metrics.md` and the findings files of each run. Read a transcript only where they point to a problem.
-  - **Experiment**: what made the runs hard to compare or had to be collected by hand.
+  - **Experiment**: what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and costly steps without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
 - Present each finding with its evidence and the file it would change. If the runs show none, say so.
@@ -62,8 +62,8 @@ argument-hint: [experiment] [inputs] [--runs n]
 - Start only once the user has judged the runs, or has skipped the judgment, and the experiment's folder is committed.
 - Write the bundles again with the `bundle` command of the script, and commit the ones that changed. Keep the clone of a run it reports a problem for, and present the problem.
 - List what the runs left behind, with its path and size, and what is lost with it:
-  - The clones of the experiment and the worktrees of `snap/` its sessions started in.
-  - The build folders and temporary files outside of them, such as in `/tmp` and the derived data of Xcode. Name a file that cannot be assigned to a run for certain as such.
+  - The folders of the runs, with their clones and builds, and the worktrees of `snap/` their sessions started in.
+  - The temporary folders of the runs, `/private/tmp/snap-run-*`, and other files outside of these folders, such as derived data in the default folder of Xcode. Name a file that cannot be assigned to a run for certain as such.
   - The transcripts of the runs, since `metrics.md` can only be regenerated from them. Recommend to keep them while a question about the runs is open.
 - Ask the user what to delete, and delete only that.
 

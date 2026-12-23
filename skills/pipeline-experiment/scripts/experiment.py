@@ -57,6 +57,21 @@ script is started from. The script rejects an input that names an item of the ch
 start commit, such as an uncommitted one, since the clone would hold no task. The session gets access to the clone with
 `--add-dir`, and the appended system prompt names it.
 
+The access of a run is limited, since nobody watches it and the records would change its result:
+
+- The sandbox of Claude Code limits its shell commands, and `permissions` its file tools. Both read and write only the
+  run's worktree of `snap/`, which includes reading the repository of `snap/`, its clone and its temporary folder. Shell
+  commands also use the folders of Xcode and SwiftPM.
+- Of the transcripts, it reads only its own, which `metrics.py` needs. The ones of a session started later than the run
+  are not covered.
+- It reaches only `ALLOWED_DOMAINS`, without a login, and has no web tools and no connectors.
+- `run-xcodebuild.sh` runs outside of the sandbox, for the reason stated in it.
+- The local settings of `snap/` are left out, since they give a session access to every package.
+
+The clone, `DerivedData/`, the `logs/` of xcodebuild and the copy of `run-xcodebuild.sh` lie in the folder of the run.
+The temporary folder is `/private/tmp/snap-run-<start of the session id>`, since Claude Code falls back to a folder
+shared by all sessions when the path is long.
+
 The autonomous mode, the clone and the start commit of the item, the rule not to read experiments and the option's
 instructions are appended to the system prompt, so they do not become part of the item. Claude Code records the
 appended system prompt with the session and sends it again when the session is resumed, until the conversation is
@@ -91,6 +106,10 @@ RESULT_FIELDS = ["subtype", "is_error", "errors", "api_error_status", "terminal_
 RUN_WORKTREES = os.path.join(".worktrees", "experiments")
 # The branches of a run that its bundle holds, named as described in `snap-pipeline-branch`.
 RUN_BRANCHES = "pipeline/*"
+# The servers the shell commands of a run reach, for the dependencies of the packages.
+ALLOWED_DOMAINS = ["github.com", "*.githubusercontent.com"]
+# Runs xcodebuild outside of the sandbox of Claude Code. Copied into the folder of each run.
+XCODEBUILD = "run-xcodebuild.sh"
 # The repository the script lies in: `skills/pipeline-experiment/scripts/experiment.py`.
 REPOSITORY = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), *[".."] * 3))
 RECORDS = os.path.join(REPOSITORY, "records")
@@ -259,6 +278,49 @@ def set_up(worktree):
     return result.returncode == 0
 
 
+def temporary_folder(session):
+    """The temporary folder of a run, so runs do not overwrite the files of each other."""
+    return f"/private/tmp/snap-run-{session[:8]}"
+
+
+def access_settings(clone, worktree, snap_main, temporary):
+    """The settings of a session that limit its access, as described at the top."""
+    run_folder = os.path.dirname(clone)
+    transcripts = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR", os.path.expanduser("~/.claude")), "projects")
+    # Claude Code names the folder of a project after its path.
+    own = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(worktree))
+    others = [os.path.join(transcripts, name) for name in sorted(os.listdir(transcripts)) if name != own] \
+        if os.path.isdir(transcripts) else []
+    # `/private/var/folders` holds the temporary folder of the user, which Xcode uses regardless of `TMPDIR`.
+    build_folders = ["~/Library/Developer", "~/Library/Caches/org.swift.swiftpm", "~/Library/org.swift.swiftpm",
+                     "/private/var/folders"]
+    return {
+        "disableAllHooks": True,
+        "permissions": {
+            "blockReadsOutsideWorkingDirectories": True,
+            "blockWritesOutsideWorkingDirectories": True,
+            "deny": ["WebFetch", "WebSearch"],
+        },
+        "sandbox": {
+            "enabled": True,
+            "failIfUnavailable": True,
+            "allowUnsandboxedCommands": False,
+            "excludedCommands": [f"{os.path.join(run_folder, XCODEBUILD)} *"],
+            "filesystem": {
+                "allowWrite": [*build_folders, temporary],
+                "denyWrite": [os.path.join(snap_main, ".git")],
+                "allowRead": [*build_folders, temporary, os.path.join(run_folder, "logs"), transcripts],
+                "denyRead": others,
+            },
+            "network": {
+                "allowedDomains": ALLOWED_DOMAINS,
+                "strictAllowlist": True,
+                "allowMachLookup": ["com.apple.CoreSimulator.*"],
+            },
+        },
+    }
+
+
 def run_instructions(clone, commit, instructions):
     """How to run, appended to the system prompt, so the Task stage does not take it as part of the input."""
     text = (f"This session is a run of a pipeline experiment. Mode: autonomous. The item belongs to the repository "
@@ -267,7 +329,12 @@ def run_instructions(clone, commit, instructions):
             f"`{commit}`. Follow the skills as written, without asking. Do not read or search the repository "
             "`snap-experiments`, or `docs/experiments/` of any repository, in any checkout, and tell each subagent the "
             "same: they hold the inputs and the results of experiments, which would change the result. The same holds "
-            f"for the folders next to `{os.path.dirname(clone)}`, which belong to other runs.")
+            f"for the folders next to `{os.path.dirname(clone)}`, which belong to other runs. The session runs in a "
+            "sandbox, so do not try to work around a denied access. Tell each subagent these rules for builds: Pass "
+            "`--disable-sandbox` to `swift build` and `swift test`. Write temporary files to `$TMPDIR`, not to `/tmp`. "
+            f"Instead of `xcodebuild`, use `{os.path.join(os.path.dirname(clone), XCODEBUILD)} <folder> <arguments "
+            "of xcodebuild>`, as a Bash call of its own without `cd`, pipe or redirection. It prints the errors, the "
+            "result and the path of the full log.")
     return text + (f"\n\n{instructions}" if instructions else "")
 
 
@@ -350,17 +417,23 @@ def run(arguments):
                 print(f"experiment.py: {worktree} is not set up for run {name}", flush=True)
                 failed.append(name)
                 continue
+            run_folder = os.path.dirname(clone)
+            temporary = temporary_folder(session)
+            os.makedirs(temporary, exist_ok=True)
+            shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)), XCODEBUILD), run_folder)
             command = [claude, "-p", f"/snap-pipeline {arguments.input}",
                        "--append-system-prompt", run_instructions(clone, commit, option.get("instructions")),
                        "--add-dir", clone,
-                       "--settings", json.dumps({"disableAllHooks": True}),
+                       "--settings", json.dumps(access_settings(clone, worktree, snap_main, temporary)),
+                       "--setting-sources", "user,project", "--strict-mcp-config",
                        "--session-id", session, "--permission-mode", "auto",
                        "--model", option["model"], "--effort", option["effort"], "--output-format", "json"]
             print(f"experiment.py: {name}, run {number} of {arguments.runs} of option `{option['label']}`, "
                   f"session {session}, pipeline {pipeline[:7]}", flush=True)
             result_path = os.path.join(folder, "results", f"{name}.json")
             with open(result_path, "w") as result:
-                status = subprocess.run(command, cwd=worktree, stdin=subprocess.DEVNULL, stdout=result).returncode
+                status = subprocess.run(command, cwd=worktree, stdin=subprocess.DEVNULL, stdout=result,
+                                        env={**os.environ, "CLAUDE_CODE_TMPDIR": temporary}).returncode
             reduce_result(result_path)
             if status != 0:
                 print(f"experiment.py: {name} ended with status {status}", flush=True)

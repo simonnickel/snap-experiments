@@ -13,8 +13,8 @@ EXPERIMENT="$REPOSITORY/skills/pipeline-experiment/scripts/experiment.py"
 
 test_experiment() {
     local folder="$REPOSITORY/records/test" clones="$WORKSPACE-experiments/test" solution
-    mkdir -p "$ROOT/bin" "$folder" "$(dirname "$EXPERIMENT")"
-    cp "$SCRIPTS/experiment.py" "$EXPERIMENT"
+    mkdir -p "$HOME/.claude/projects/other" "$ROOT/bin" "$folder" "$(dirname "$EXPERIMENT")"
+    cp "$SCRIPTS/experiment.py" "$SCRIPTS/run-xcodebuild.sh" "$(dirname "$EXPERIMENT")"
     run_in "$SNAP" python3 -B "$EXPERIMENT" run test idea some-idea
     check "A repository that is not set up is rejected" has "Run /snap-setup-project"
     mkdir "$REPOSITORY/.snap"
@@ -73,7 +73,20 @@ CLAUDE
         grep -qF -- "--output-format json" <<< "$(tr '\n' ' ' < "$ROOT/bin/arguments")"
     check "A run is told not to read the inputs and results of experiments in any repository" \
         grep -qF "Do not read or search the repository \`snap-experiments\`" "$ROOT/bin/arguments"
-    check "A run starts without hooks" grep -qxF '{"disableAllHooks": true}' "$ROOT/bin/arguments"
+    grep '^{' "$ROOT/bin/arguments" > "$ROOT/settings.json"
+    check "A run starts without hooks" json "$ROOT/settings.json" '.disableAllHooks'
+    check "A run does not start without its sandbox and does not leave it" \
+        json "$ROOT/settings.json" '.sandbox | .enabled and .failIfUnavailable and .allowUnsandboxedCommands == false'
+    check "The file tools of a run are limited as well" json "$ROOT/settings.json" \
+        '.permissions | .blockReadsOutsideWorkingDirectories and .blockWritesOutsideWorkingDirectories'
+    check "A run does not read the transcripts of another session" \
+        json "$ROOT/settings.json" '.sandbox.filesystem.denyRead | length == 1 and (.[0] | endswith("/projects/other"))'
+    check "A run does not write to the repository of snap/" \
+        json "$ROOT/settings.json" '.sandbox.filesystem.denyWrite[0] | endswith("/snap/.git")'
+    check "A run leaves out connectors and local settings" \
+        grep -qF -- "--setting-sources user,project --strict-mcp-config" <<< "$(tr '\n' ' ' < "$ROOT/bin/arguments")"
+    run "$clones/idea-1/run-xcodebuild.sh" "$CORE" -list
+    check "xcodebuild is limited to the folder of its run" has "is no folder of this run"
 
     check "A run gets the clone as its working folder" \
         grep -qxF "$clones/idea-1/snap-core" "$ROOT/bin/arguments"
@@ -124,6 +137,13 @@ CLAUDE
     check "A commit without the import is rejected" has "has no import of .snap/"
 }
 
+# The temporary folders of the runs lie outside of the fixture, since their path has to be short.
+remove_temporary_folders() {
+    local session
+    for session in $(jq -r '.session[:8]' "$REPOSITORY/records/test/runs.jsonl"); do rm -rf "/private/tmp/snap-run-$session"; done
+}
+
 create_fixture
 test_experiment
+remove_temporary_folders
 finish
