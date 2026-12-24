@@ -49,6 +49,11 @@ When a new result disagrees with an earlier one:
 - **Experiment**: one option per model or effort for the whole run, on `flow-layout` and `scoped-override`.
 - **Answer**: Not tested. The experiments so far used Opus 5.6 with effort `medium`, except for the reviews of one option.
 
+## How much does a detailed idea improve the result?
+
+- **Experiment**: the same change as a loose idea, as a well-defined one and as a task an earlier run wrote. Only `flow-layout` has both versions of the idea so far.
+- **Answer**: Not tested.
+
 ## How much do identical runs differ?
 
 - **Experiment**: none of its own, since the baseline of every experiment shows it.
