@@ -3,6 +3,7 @@
 ## Review 1
 
 - **Found**: 18
+- **Resolved**: The skill replaces the judgment of the user with a blind review, continues after the usage limit resets and collects the findings over all runs. An option is cheaper by the standard error of its saving instead of a fixed percentage. The runs get clearer instructions about the build script and the folder of the skills, and one without a handover is reported. Two checks of `scoped-override` and the count of `metrics.py` are corrected. The other findings became ideas, except 1.3, which is rejected.
 
 ### 1.1 A run that stops at a denied command ends as a success
 
@@ -27,7 +28,7 @@
 - **Problem**: The checks do not separate the options, as in the baseline experiment. Differences only show outside of them, such as in the probe.
 - **Suggestion**: Consider a check that a dependency that uses a scoped override in its `init` can be resolved, or that the documentation states that it cannot.
 - **Doubt**: Options that do equally well are a result, and the existing `override` has the same limit.
-- **Resolution**: open
+- **Resolution**: Rejected. The suggested check would not separate the runs either, since each run supports the case or documents that it does not. Options that do equally well are a result, as `inputs/README.md` states. The blind review added for 1.11 looks for problems outside of the checks.
 
 ### 1.4 A check without a bullet counts as a full review
 
@@ -35,7 +36,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline/scripts/metrics.py`, `document_findings`
 - **Problem**: The findings files of `scoped-override-2` and `-10` write `**Scope**:` without the bullet of `recording-findings.md`. `metrics.py` then takes each check for a full review, such as 10 instead of 5 iterations for `-2`, without a warning.
 - **Suggestion**: Accept the field with and without a bullet.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested, also for the field `Source`. The files of `flow-layout-10` lack the bullets as well. In five stages of the three runs, `metrics.py` also missed that the stage had ended at the limit of its reviews.
 
 ### 1.5 The first command of the main session looks for the skills in the wrong folder
 
@@ -135,7 +136,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`, **Limit**
 - **Problem**: All 10 full reviews of `flow-layout` after the first one of a stage found nothing, with every option, for 0.41 to 0.67 USD in each run that had one. The baseline experiment saw the same with 5. For `scoped-override`, 20 of 26 found something, so the size of the item makes the difference.
 - **Suggestion**: Add it as evidence to the idea "Item size triage" in `snap/docs/todo/ideas.md`, so a small item ends a stage after one review and its check.
-- **Resolution**: open
+- **Resolution**: Added to the idea "Item size triage" as suggested, with the cost of the runs without a Plan stage. The limit stays, since the larger item needs the later reviews.
 
 ### 1.17 The resolve step rejects almost no finding
 
@@ -144,7 +145,7 @@
 - **Problem**: Of 215 findings in the finished runs, 125 carry a doubt of the review, but only 1 was rejected. The baseline experiment had 118 findings and none rejected. Each fix costs a resolve and a check, and lets the change and its documents grow.
 - **Suggestion**: Ask for a rejection when the doubt holds, or let the review leave out what it does not consider worth a change.
 - **Doubt**: The runs do not show how many of the doubtful fixes were not worth it.
-- **Resolution**: open
+- **Resolution**: Added as the idea "Findings not worth a fix" to the TODO list of `snap`, since a wrong rule could let real problems through. `recording-findings.md` now states that a rare problem is not doubtful for that reason, since some doubted findings described a crash in a rare case.
 
 ### 1.18 Sonnet saves little in the reviews of a small item
 
@@ -152,4 +153,4 @@
 - **Location**: `ideas.md`, "Cheaper model for reviews"
 - **Problem**: Reviews and checks cost 1.95 USD instead of 2.19 for `flow-layout`, although Sonnet has half the price, and 3.60 instead of 5.80 for `scoped-override`. For `flow-layout`, its reviews found 19 instead of 10 findings in three runs each, which led to 6 instead of 2 later full reviews. None of these found anything.
 - **Suggestion**: Add the numbers to the entry. The later reviews of 1.16 come first, since they take away most of the saving.
-- **Resolution**: open
+- **Resolution**: Added to the entry in `ideas.md` as suggested. The entry "Without the Plan stage" states its result so far as well.
