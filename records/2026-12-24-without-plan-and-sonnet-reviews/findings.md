@@ -94,7 +94,7 @@
 - **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 3: Compare`, and `README.md`, `## Judging a result`
 - **Problem**: Phase 3 asks the user to judge the change of each run that is not left out. This experiment had 18 of them, 10 for `scoped-override` with several hundred changed lines each. The user found that too much and skipped the judgment, as in the two experiments before, so no preference is recorded.
 - **Suggestion**: Ask for a judgment only where it can matter, such as on a few pairs of runs of different options, with a short summary of how their changes differ. Leave it out when the checks and the cost already decide.
-- **Resolution**: open
+- **Resolution**: Fixed by removing the judgment instead of limiting it to pairs. A preference does not decide an experiment, and even a pair of `scoped-override` is up to about 2300 added lines. A blind review of each change by a subagent looks for new problems instead. The review is not tried out yet.
 
 ### 1.12 The evaluation was written by hand again
 

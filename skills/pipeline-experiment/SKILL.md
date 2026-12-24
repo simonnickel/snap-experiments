@@ -1,6 +1,6 @@
 ---
 name: pipeline-experiment
-description: Run an experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its judgment. Use for requests to run, continue or compare a pipeline experiment, or to test a change to the pipeline by its runs.
+description: Run an experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its result. Use for requests to run, continue or compare a pipeline experiment, or to test a change to the pipeline by its runs.
 argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 ---
 
@@ -41,9 +41,12 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
   - The checks left to the user, from `4-handover.md`.
   - The learnings, from `4-handover.md`.
   - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `inputs/README.md`.
-- Ask the user to judge the change of each run that is not left out, as described in `README.md`. Introduce it with its name and a link to its handover in its clone, or with its final message if it has none, and do not name its option. For a flawed idea, ask about what the run says about the idea as well.
-- Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs when a run was left out.
-- Record the judgment in `notes.md`.
+- Let a subagent review the change of each run that is not left out, code and written content, by the criteria of `snap/docs/conventions/review.md`.
+  - Give it only the idea, the diff and a copy of the package with the change, without `docs/todo/` and the history, and tell it not to read this repository, since these can reveal the option.
+  - Confirm each problem by a test or against the source, then check the other runs of the input for it.
+  - Add the confirmed problems to `comparison.md`, those of style apart from the rest.
+- Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
+- Record the answer in `notes.md`.
 
 ## Phase 4: Record
 
@@ -59,7 +62,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 ## Phase 5: Clean up
 
-- Start only once the user has judged the runs, or has skipped the judgment, and the experiment's folder is committed.
+- Start only once the user has seen the comparison and wants no further runs, and the experiment's folder is committed.
 - Keep everything of a run the `bundle` command reports a problem for, and present the problem.
 - Delete without asking what the other runs left behind: their folders, their temporary folders and the worktrees of `snap/` their sessions started in.
 - Delete without asking the branch and the worktree of a change made for the experiment, once its bundle is verified.
