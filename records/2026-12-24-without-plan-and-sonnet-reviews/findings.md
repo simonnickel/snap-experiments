@@ -10,7 +10,7 @@
 - **Location**: `experiment.py`, and the results of `scoped-override-3`, `scoped-override-7` and `flow-layout-8`
 - **Problem**: In these runs, auto mode denied one command of the subagent that makes the change, without a reason, and the run stopped before it changed the source. The sessions ended with `success`, so `experiment.py` reported at most uncommitted changes, and only `metrics.md` and the final message show the missing stages. Of all commands of the 24 runs, 28 were denied, in 17 runs. Printing `run-xcodebuild.sh` stands out: 18 of the 57 commands that did it were denied, compared to 10 of 3096 others, and each of the three runs stopped at such a command. What the check objects to is not known.
 - **Suggestion**: Let the appended instructions describe the script fully and say not to print it, and let `experiment.py` report a run whose branch has no `4-handover.md`.
-- **Resolution**: open
+- **Resolution**: Fixed. `experiment.py` tells the runs what they need to know about the script and not to print it, and reports a session that ends without a handover. Whether this prevents the denials shows only in the next experiment, since most denied commands also did other things.
 
 ### 1.2 The test of a check waits forever for a design that follows the task
 

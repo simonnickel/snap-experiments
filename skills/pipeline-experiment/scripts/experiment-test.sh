@@ -37,6 +37,11 @@ if [ -n "$MEET" ]; then
     [ "$(ls "$MEET" | wc -l)" -ge 2 ] || exit 1
 fi
 git -C "$2" worktree add -q -b pipeline/item "$2/.worktrees/item"
+if [ -z "$NO_HANDOVER" ]; then
+    mkdir -p "$2/.worktrees/item/docs/todo/done/item"
+    touch "$2/.worktrees/item/docs/todo/done/item/4-handover.md"
+    git -C "$2/.worktrees/item" add docs
+fi
 git -C "$2/.worktrees/item" commit -q --allow-empty -m "Change of the run"
 CLAUDE
     chmod +x "$ROOT/bin/claude"
@@ -128,6 +133,11 @@ CLAUDE
     run_in "$CORE" env PATH="$ROOT/bin:$PATH" NO_CHANGE=1 python3 -B "$EXPERIMENT" run test idea some-idea
     check "A run of a later call gets the next number" test -d "$clones/idea-2/snap-core"
     check "A run without a change is reported" has "idea-2: no commits"
+
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" NO_HANDOVER=1 python3 -B "$EXPERIMENT" run test stopped some-idea
+    check "A run that ends without a handover is reported" has "stopped-1: no \`4-handover.md\`"
+    run_in "$REPOSITORY" python3 -B "$EXPERIMENT" bundle test
+    check "A missing handover is no problem of the bundle" has "✓ stopped-1"
 
     rm "$folder"/results/*.json
     run_in "$CORE" env PATH="$ROOT/bin:$PATH" \

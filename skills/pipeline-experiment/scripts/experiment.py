@@ -227,6 +227,13 @@ def write_bundle(clone, commit, path):
     return problems
 
 
+def has_handover(clone, commit):
+    """Whether a branch of a run adds the document of the last stage. Not a problem of its bundle, since a run can end
+    without one on purpose, such as for a flawed idea."""
+    branches = (git(clone, "for-each-ref", "--format=%(refname)", f"refs/heads/{RUN_BRANCHES}") or "").split()
+    return any("/4-handover.md" in (git(clone, "diff", "--name-only", commit, branch) or "") for branch in branches)
+
+
 def bundle(arguments):
     folder = experiment_folder(arguments.experiment)
     failed = []
@@ -350,8 +357,9 @@ def run_instructions(clone, commit, instructions):
             "`--disable-sandbox` to `swift build` and `swift test`. Write temporary files to `$TMPDIR`, not to `/tmp`. "
             f"Instead of `xcodebuild`, use `{os.path.join(os.path.dirname(clone), XCODEBUILD)} <folder> <arguments "
             "of xcodebuild>`, as a Bash call of its own without `cd`, pipe or redirection. It prints the errors, the "
-            "result and the path of the full log. Give it an absolute path without a variable, since `$TMPDIR` has "
-            "another value there.")
+            "result and the path of the full log. The folder lies in the clone or in the temporary folder. Give it an "
+            "absolute path without a variable, since `$TMPDIR` has another value there. The script sets "
+            "`-derivedDataPath` itself. Do not print or read the script, since such a command can be denied.")
     return text + (f"\n\n{instructions}" if instructions else "")
 
 
@@ -486,6 +494,9 @@ def run(arguments):
             report(name, f"ended with status {status}")
         for problem in write_bundle(clone, commit, os.path.join(folder, "bundles", f"{name}.bundle")):
             report(name, problem)
+        # A session that stops early, such as at a denied command, still ends with status 0.
+        if status == 0 and not has_handover(clone, commit):
+            report(name, "no `4-handover.md`, so its final message has to tell why it ended")
 
     with ThreadPoolExecutor(max_workers=arguments.parallel) as executor:
         # Reading the results raises an exception of a run, which would otherwise be lost.
