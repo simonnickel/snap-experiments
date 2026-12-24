@@ -188,7 +188,15 @@ class CompareTest(unittest.TestCase):
         self.assertIn("| `idea` | `new` | 2 | 5.00 | 4.00 to 6.00 | 50% | 1m 00s |", text)
         self.assertIn("| `new` | 50% | 11% | yes |", text)
         self.assertIn("| `same` | 5% | 11% | no |", text)
-        self.assertIn("All runs cost 50.00 USD.", text)
+        self.assertIn("Left out: 1 of 7 runs, 1.00 of 50.00 USD.", text)
+
+    def test_patterns_are_means_and_sums(self):
+        def run(cost, make, rejected, empty_reviews):
+            return {"cost": cost, "shares": {**dict.fromkeys(evaluate.STEPS, 0), "make": make}, "rejected": rejected,
+                    "findings": {"Task": "1", "Execution": "2"}, "later_reviews": 2, "empty_reviews": empty_reviews}
+
+        self.assertEqual(evaluate.patterns([run(10, 0.5, 1, 0), run(20, 0.1, 0, 2)]),
+                         ["3.50", "0.00", "0.00", "0.00", "0.00", "1 of 6", "2 of 4"])
 
 
 if __name__ == "__main__":

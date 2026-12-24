@@ -40,7 +40,7 @@ from experiment import RUN_BRANCHES, SNAP, experiment_folder, git, main_worktree
 
 BASELINE = "baseline"
 STAGES = ["Task", "Plan", "Execution", "Handover"]
-# The steps of `metrics.md` by the column of the table of shares.
+# The steps of `metrics.md` by their column in the table of patterns.
 STEPS = {"make": "Make", "review": "Review", "check": "Check", "resolve": "Resolve", "run": "Main session"}
 
 
@@ -196,6 +196,16 @@ def rows(columns, values):
     return "\n".join(f"| {' | '.join(str(cell) for cell in line)} |" for line in lines)
 
 
+def patterns(runs):
+    """The values that point to findings: the mean cost of each kind of step, and how much the reviews brought."""
+    measured = [run for run in runs if run["shares"]]
+    costs = [dollars(statistics.mean(run["shares"][step] * run["cost"] for run in measured) if measured else None)
+             for step in STEPS]
+    findings = sum(int(count) for run in runs for count in run["findings"].values())
+    return [*costs, f"{sum(run['rejected'] for run in runs)} of {findings}",
+            f"{sum(run['empty_reviews'] for run in runs)} of {sum(run['later_reviews'] for run in runs)}"]
+
+
 def document(experiment, runs):
     inputs = list(dict.fromkeys(run["input"] for run in runs))
     options = list(dict.fromkeys(run["option"] for run in runs))
@@ -240,23 +250,28 @@ def document(experiment, runs):
             rows(["Option", "Saving", "Standard error", "Cheaper"], savings),
         ]
     known = [run["cost"] for run in runs if run["cost"] is not None]
+    lost = [run for run in runs if run["left_out"]]
     sections += [
+        "## Patterns",
+        "Where to look for findings. The costs are means per run, the counts are sums over the runs. A later review is "
+        "a full review after the first one of its stage.",
+        rows(["Input", "Option", *STEPS.values(), "Rejected findings", "Later reviews without a finding"],
+             [[f"`{input}`", f"`{option}`", *patterns(counted[input][option])]
+              for input, option in itertools.product(inputs, options) if counted[input][option]]),
+        f"Left out: {len(lost)} of {len(runs)} runs, {sum(run['cost'] or 0 for run in lost):.2f} of "
+        f"{sum(known):.2f} USD.",
         "## Runs",
         rows(["Run", "Option", "Left out", "Cost", "Cost per model", "Time", "Change", "Lines of item documents"],
              [[*name, run["left_out"] or "–", dollars(run["cost"]),
                ", ".join(f"`{model}` {cost:.2f}" for model, cost in run["models"].items()) or "–",
                duration(run["time"]), run["change"] or "–", run["documents"] or "–"]
               for name, run in zip(names, runs)]),
-        f"All runs cost {sum(known):.2f} USD.",
         "## Findings and reviews",
         f"By stage, in the order {', '.join(STAGES)}, without a stage the run does not have. An iteration is a full "
-        "review. A later review is a full review after the first one of its stage.",
+        "review.",
         rows(["Run", "Option", "Findings", "Rejected", "Iterations", "Later reviews", "of them without a finding"],
              [[*name, stages(run["findings"]), run["rejected"], stages(run["iterations"]), run["later_reviews"],
                run["empty_reviews"]] for name, run in zip(names, runs)]),
-        "## Share of the cost",
-        rows(["Run", "Option", *STEPS.values()],
-             [[*name, *(percent(run["shares"].get(step)) for step in STEPS)] for name, run in zip(names, runs)]),
     ]
     return "\n\n".join(sections) + "\n"
 
