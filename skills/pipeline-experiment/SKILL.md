@@ -50,9 +50,9 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 ## Phase 4: Record
 
-- Collect the findings of the experiment: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `comparison.md` and from the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
-  - **Experiment**: what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
-  - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and costly steps without a finding.
+- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `comparison.md` and from the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
+  - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
+  - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and steps that cost more than they bring, such as a review without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.

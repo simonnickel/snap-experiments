@@ -110,7 +110,7 @@
 - **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 4: Record`
 - **Problem**: Phase 4 ran after the second call to keep the results safe. Later calls only added what stood out, so findings 1.12 to 1.18 and the cause in 1.1 were missing until the user asked for them. The phase asks for costly steps and work done by hand, but not to go over all runs once they have ended, or how the experiment itself went.
 - **Suggestion**: Let the phase evaluate all runs together after the last one, and add how the experiment went to its kinds, such as its plan, its duration, lost runs and whether it could answer its question.
-- **Resolution**: open
+- **Resolution**: Fixed. The phase collects the findings over all runs, also when some were collected earlier, and names the plan of the experiment, lost runs and steps that cost more than they bring.
 
 ### 1.14 The usage limit was not part of the plan
 
