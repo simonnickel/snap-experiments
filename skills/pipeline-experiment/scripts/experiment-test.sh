@@ -85,6 +85,8 @@ CLAUDE
         grep -qF -- "--output-format json" <<< "$(tr '\n' ' ' < "$ROOT/bin/arguments")"
     check "A run is told not to read the inputs and results of experiments in any repository" \
         grep -qF "Do not read or search the repository \`snap-experiments\`" "$ROOT/bin/arguments"
+    check "A run is told where its skills lie" \
+        grep -qF "they refer to in \`$SNAP/.worktrees/experiments/test/" "$ROOT/bin/arguments"
     grep '^{' "$ROOT/bin/arguments" > "$ROOT/settings.json"
     check "A run starts without hooks" json "$ROOT/settings.json" '.disableAllHooks'
     check "A run does not start without its sandbox and does not leave it" \

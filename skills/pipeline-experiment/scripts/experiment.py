@@ -344,12 +344,13 @@ def access_settings(clone, worktree, snap_main, temporary, worktrees):
     }
 
 
-def run_instructions(clone, commit, instructions):
+def run_instructions(clone, worktree, commit, instructions):
     """How to run, appended to the system prompt, so the Task stage does not take it as part of the input."""
     text = (f"This session is a run of a pipeline experiment. Mode: autonomous. The item belongs to the repository "
             f"`{clone}`, which is the working folder of the item: read its input there, and create the item's branch "
             f"and worktree in it, as `snap-pipeline-branch` describes, with the branch starting from the commit "
-            f"`{commit}`. Follow the skills as written, without asking. Do not read or search the repository "
+            f"`{commit}`. Read the skills and the files of `snap/` they refer to in `{worktree}`. "
+            "Follow the skills as written, without asking. Do not read or search the repository "
             "`snap-experiments`, or `docs/experiments/` of any repository, in any checkout, and tell each subagent the "
             "same: they hold the inputs and the results of experiments, which would change the result. The same holds "
             f"for the folders next to `{os.path.dirname(clone)}`, which belong to other runs. The session runs in a "
@@ -475,7 +476,7 @@ def run(arguments):
             report(name, problem)
             return
         command = [claude, "-p", f"/snap-pipeline {arguments.input}",
-                   "--append-system-prompt", run_instructions(clone, commit, option.get("instructions")),
+                   "--append-system-prompt", run_instructions(clone, worktree, commit, option.get("instructions")),
                    "--add-dir", clone,
                    "--settings", json.dumps(access_settings(clone, worktree, snap_main, temporary, worktrees)),
                    "--setting-sources", "user,project", "--strict-mcp-config",

@@ -41,10 +41,10 @@
 
 - **Kind**: Pipeline
 - **Location**: `snap/agents/skills/snap-pipeline/SKILL.md`
-- **Problem**: In three runs, `flow-layout-2`, `scoped-override-1` and `scoped-override-3`, the main session listed `.claude/skills/snap-pipeline/` relative to the current folder after it had moved to the clone, which failed. The baseline experiment saw the same.
+- **Problem**: In four runs, `flow-layout-2`, `flow-layout-7`, `scoped-override-1` and `scoped-override-3`, the main session listed `.claude/skills/snap-pipeline/` relative to the current folder after it had moved to the clone, which failed. The baseline experiment saw the same.
 - **Suggestion**: None beyond the earlier finding, which was closed without a change.
 - **Doubt**: It costs one failed call.
-- **Resolution**: open
+- **Resolution**: Fixed. `experiment.py` tells a run in which folder the skills lie. The clone is still not set up with SNAP, since the session would be offered each skill twice. Whether the sentence is enough shows only in the next experiment.
 
 ### 1.6 How to run the tests of snap-dependencies is not documented
 
