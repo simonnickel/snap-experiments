@@ -34,7 +34,8 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 - After a run was interrupted or resumed by hand, write the bundles again with the `bundle` command of the script.
 - Read the result of each run and, from its branch without a checkout, `metrics.md` and `4-handover.md`.
-- Write `measures.md` with `scripts/evaluate.py` of this skill and let it prepare the solutions in a temporary folder, as its docstring describes. Name the runs to leave out: those `inputs/README.md` describes in `## Checking a run` and resumed ones, whose result does not hold the whole cost.
+- Check the runs with `scripts/transcripts.py` of this skill, as described in `## Checking a run` of `inputs/README.md`. The denied commands it lists are a source for the findings.
+- Write `measures.md` with `scripts/evaluate.py` of this skill and let it prepare the solutions in a temporary folder, as its docstring describes. Name the runs to leave out: those that saw what they should not and resumed ones, whose result does not hold the whole cost.
 - Write `comparison.md`, with a link to `measures.md`, the settings of each option as recorded in `runs.jsonl` and for each of its runs the values below. Keep the existing entry of a run whose clone no longer exists.
   - The input, the commits, the version of Claude Code and the branch.
   - The models and the efforts of its steps, from `metrics.md`.
