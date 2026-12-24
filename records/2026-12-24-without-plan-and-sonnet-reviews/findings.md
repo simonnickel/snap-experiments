@@ -102,7 +102,7 @@
 - **Location**: `docs/todo/ideas.md`, "Prepared judging"
 - **Problem**: Collecting the measures, searching the transcripts, running the checks in copies and writing the tables needed five temporary scripts, which are not part of the record. The baseline experiment did this by hand as well, so each experiment pays for it again and counts slightly differently.
 - **Suggestion**: Turn the scripts into a command of `experiment.py` that writes the tables, and extend the idea with what they cover.
-- **Resolution**: open
+- **Resolution**: Added as the idea "Evaluation command" to the TODO list, in place of "Prepared judging". The command is a change of its own, best made before the next experiment.
 
 ### 1.13 The findings were collected before the runs ended and not evaluated as a whole
 
