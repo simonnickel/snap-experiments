@@ -11,7 +11,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Take the experiment's name, the inputs of its runs and the number of runs per option from the arguments. Ask the user for what is missing.
 - Without an experiment in the arguments, recommend a question of `docs/questions.md`.
 - For a recurring question, start from its experiment and its evidence. Recommend other questions that can share the baseline.
-- Unless the user names other inputs, recommend prepared ones of `inputs/`. Choose them and check them against the current code as described in `## Choosing inputs` of the README of that folder.
+- Unless the user names other inputs, recommend prepared ones of `inputs/`. Choose them and check them against the current code as described in `## Choosing inputs` of `docs/inputs.md`.
 - Call the script from the checkout whose commit the runs start from, for a prepared input a checkout of its `Package:`. Use the same commit for every call with the same input.
 - For an existing experiment, read its `options.json`, `runs.jsonl`, `notes.md`, `comparison.md` and `findings.md`. If only findings are open, continue with Phase 6.
 - For a new experiment:
@@ -20,14 +20,14 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
   - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs.
   - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
   - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
-- For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `README.md`.
+- For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `docs/experiment-design.md`.
 - Recommend at least two inputs with two runs per option when the result decides about a change to the pipeline, since a single run shows only a large difference.
 
 ## Phase 2: Run
 
 - Present the question, the deciding result, the options, the inputs, the number of runs and the estimated cost from earlier runs of the same inputs with the same model and effort, or state that the cost is unknown.
 - Ask the user to confirm before starting, since every run is a full pipeline run.
-- For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `inputs/README.md`.
+- For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `docs/experiment-design.md`.
 - Start the script in the background, with one call per input, one after the other. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load. Then report when the last one ends, with the runs that have a problem.
 - When the usage limit stops a call, let its background command wait for the reset before it ends, since this session cannot work until then either. Then leave out the interrupted runs and start the missing ones again, without asking.
 
@@ -35,15 +35,15 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 - After a run was interrupted or resumed by hand, write the bundles again with the `bundle` command of the script.
 - Read the result of each run and, from its branch without a checkout, `metrics.md` and `4-handover.md`.
-- Check the runs with `scripts/transcripts.py` of this skill, as described in `## Checking a run` of `inputs/README.md`. The denied commands it lists are a source for the findings.
+- Check the runs with `scripts/transcripts.py` of this skill, as described in `## Checking a run` of `docs/experiment-design.md`. The denied commands it lists are a source for the findings.
 - Write `measures.md` with `scripts/evaluate.py` of this skill and let it prepare the solutions in a temporary folder, as its docstring describes. Name the runs to leave out: those that saw what they should not and resumed ones, whose result does not hold the whole cost.
 - Write `comparison.md`, with a link to `measures.md`, the settings of each option as recorded in `runs.jsonl` and for each of its runs the values below. Keep the existing entry of a run whose clone no longer exists.
   - The input, the commits, the version of Claude Code and the branch.
   - The models and the efforts of its steps, from `metrics.md`.
-  - The result of each check of its input, from `## Checks` of a prepared input or from `notes.md`, checked against its change as described in `inputs/README.md`. For a flawed idea, its documents and the final message in its result count as well.
+  - The result of each check of its input, from `## Checks` of a prepared input or from `notes.md`, checked against its change as described in `docs/experiment-design.md`. For a flawed idea, its documents and the final message in its result count as well.
   - The checks left to the user, from `4-handover.md`.
   - The learnings, from `4-handover.md`.
-  - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `inputs/README.md`.
+  - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `docs/experiment-design.md`.
 - Let a subagent review each solution, code and written content, by the criteria of `snap/docs/conventions/review.md`. Give it only the idea and the folder of its solution. It also reports the decisions of the solution on behavior, API, tests and documentation.
 - Then let a subagent per input compare its solutions, starting from their reviews. It reports where they differ and what follows from it for someone who uses or maintains the code, and checks each problem in all of them.
 - Tell these subagents not to read this repository, since it can reveal the option.
@@ -75,4 +75,4 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 ## Phase 6: Resolve the findings
 
 - Present the findings of the experiment. If there are none, say so.
-- Recommend whether to take over a tested change, as described in `## Comparing options` of `README.md`.
+- Recommend whether to take over a tested change, as described in `## Comparing options` of `docs/experiment-design.md`.

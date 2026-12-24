@@ -246,7 +246,7 @@ def document(experiment, runs):
     if savings:
         sections += [
             "The saving over all inputs. With equal results, an option is cheaper when its saving is more than twice "
-            "the standard error, as described in [Comparing options](../../README.md#comparing-options).",
+            "the standard error, as described in [Comparing options](../../docs/experiment-design.md#comparing-options).",
             rows(["Option", "Saving", "Standard error", "Cheaper"], savings),
         ]
     known = [run["cost"] for run in runs if run["cost"] is not None]

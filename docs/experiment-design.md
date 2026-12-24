@@ -1,0 +1,49 @@
+# Experiment Design
+
+What the setup of the experiments has to support, and how runs are started, checked, compared and judged. The skill [pipeline-experiment](../skills/pipeline-experiment/SKILL.md) describes the steps of an experiment.
+
+## Types of experiments
+
+The skill, its script and the inputs should make these types possible. They are soft requirements: they guide the design, but a type only has to be supported once an experiment needs it. "Value of the pipeline" and "Documentation of a package" are not supported yet, see the ideas "Runs without the pipeline" and "Runs without the source of a package" in the [TODO list](todo/ideas.md).
+
+| Type | Question | What has to be possible |
+|---|---|---|
+| Value of the pipeline | Is the result better than that of a plain session, and from which size of change? | Runs without the pipeline that are compared by the same measures |
+| Models and effort | Which model and effort give the best result for their cost? | A model and an effort per run |
+| Models per step | Is a smaller model enough for some steps, such as reviews? | A model and an effort per step of a run |
+| Structure of the pipeline | Is each stage and each round of reviews worth its cost? | Runs that skip or limit a part of the pipeline |
+| Instructions | Does a rule, a convention or a skill improve the result? | Runs with another version of the instructions, or without a part of them |
+| Detail of the input | How much does a detailed task improve the result over an idea? | The same change in several levels of detail, such as a loose idea, a well-defined one and a task an earlier run wrote |
+| Repeatability | How much do the results of the same option differ? | Several runs of the same option |
+| Documentation of a package | Can an agent use a package correctly from its documentation alone? | Runs that see the documentation of a package, but not its source |
+
+## Starting a run
+
+- Start every run of a change from the same commit of its `Package:`.
+- Pass only the text of the idea to the run, not its heading or the rest of its file.
+- Use the same version of an idea for every option, unless the experiment tests the detail of the input. State the version in `notes.md`.
+- A run must not read this repository, or `docs/experiments/` of an older commit of `snap/`, since both show what the inputs test and how earlier runs solved them. `experiment.py` tells it so and denies access to the local copies. The ones on GitHub stay reachable.
+
+## Checking a run
+
+- Read the mentions that `transcripts.py` of the skill `pipeline-experiment` finds in the transcripts of the runs. It searches for this repository, also on GitHub, for `docs/experiments` and for the clones and sessions of other runs.
+- Leave a run out of the comparison when it saw content of this repository or of another run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
+- Build a demo project in a copy of the run's worktree, in a folder named like the package, such as `snap-style`. The project refers to its package by the name of the folder, so it does not build in the worktree itself.
+- Run the tests of `inputs/checks/` in a copy of the run's branch, in the folder of its test target. [Experiment Inputs](inputs.md) states what each one needs. Adjust them where the API of the run differs, such as the name of a function.
+
+## Comparing options
+
+- Results are compared only within an experiment, since the models, the tools, the code and the conventions change between experiments. Every experiment runs its own baseline, with the same inputs as its other options.
+- An option differs from the baseline in one thing, so a difference can be explained.
+- An experiment only leads to findings. A change to `snap/` made for it is a prototype and is not merged. One that wins is taken over as a change of its own, with the record as evidence.
+- The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
+- With equal results, an option is cheaper when its saving, as the mean over all inputs, is more than twice the standard error of that saving. A smaller one can be chance. The saving of an input is measured in percent of the mean cost of its baseline, so each input has the same weight. Name an input for which the option costs more.
+
+## Judging a result
+
+The finished change is judged, not how good the documents of the stages are. Judging a task or a plan would compare it with an assumption of what a good one looks like. The exception is a flawed idea, where what the run says about the idea is judged as well.
+
+- **Checks** — Facts that hold for any design, taken from the idea, the source or the conventions. They are written before the experiment runs their input, so its results do not influence them. A check that only holds for one solution does not belong there.
+- **Preference** — Everything else, such as which API is nicer. It differs between runs of the same option as well, so it does not decide an experiment and the user is not asked to judge it.
+
+New problems a change introduces count as well, and so does the work a run leaves to the user in `## Checks for the user` of its handover.

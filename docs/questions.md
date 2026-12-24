@@ -6,7 +6,7 @@ Work on `pipeline-experiment` or its script that an experiment needs first goes 
 
 Each recurring question has these parts:
 
-- **Experiment**: what to compare, on which inputs. When an option wins is described in [Comparing options](../README.md#comparing-options).
+- **Experiment**: what to compare, on which inputs. When an option wins is described in [Comparing options](experiment-design.md#comparing-options).
 - **Answer**: what holds right now and how certain it is. It is rewritten after each experiment. A new model or a change to the tested part of the pipeline can make it outdated.
 - **Evidence**: the result of each experiment with its model, the latest first. An entry stays when the answer changes.
 

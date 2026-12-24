@@ -2,15 +2,19 @@
 
 The inputs are the changes that the runs of `pipeline-experiment` are asked to make. The categories they cover are stable, while an input is replaced when it no longer fits. The inputs are not part of the TODO list, and their results are not merged.
 
-Each file holds one change:
+Each file of [inputs/](../inputs/) holds one change:
 
 - **`Package:`** — The repository whose clones its runs work in.
 - **`Tests:`** (only when it is not the usual one) — The command that runs the tests.
 - **`## Idea`** — What to change, in a few sentences. It is the only part a run gets.
 - **`## Loose idea`** (optional) — A loosely defined version of a well-defined idea, for the same change and the same checks. A run gets it instead of the idea.
-- **`## Checks`** — What the result of a run is checked against, as described in [Judging a result](../README.md#judging-a-result).
+- **`## Checks`** — What the result of a run is checked against, as described in [Judging a result](experiment-design.md#judging-a-result).
 
-[checks/](checks/) holds tests for some of the checks, see [Checking a run](#checking-a-run).
+[checks/](../inputs/checks/) holds tests for some of the checks. How to run them is described in [Checking a run](experiment-design.md#checking-a-run).
+
+- `FlowCheckTests.swift` for `flow-layout` needs `SnapStyleViews` as a dependency of the test target.
+- `ScopedCheckTests.swift` for `scoped-override` runs alone, with `-only-testing:SnapDependenciesTests/ScopedCheck`. Next to the tests of the package its asynchronous test fails, since those reset the shared container.
+- `DeinitCheckTests.swift` for `scoped-override` needs `ScopedCheckTests.swift` for its helpers.
 
 ## Choosing inputs
 
@@ -27,7 +31,7 @@ Ideas of a real TODO list differ in how much they define, so the inputs do as we
 
 Use inputs of both kinds to test a change to the pipeline, so the change does not only fit precise instructions.
 
-The runs of a loosely defined idea can differ more, so a difference between options needs more runs. In the [baseline](../records/2026-12-23-baseline/report.md), the cheapest and the most expensive of three identical runs were 13% of the mean cost apart for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`. The smaller the expected difference is compared to this range, the more runs it needs. When a difference counts is described in [Comparing options](../README.md#comparing-options).
+The runs of a loosely defined idea can differ more, so a difference between options needs more runs. In the [baseline](../records/2026-12-23-baseline/report.md), the cheapest and the most expensive of three identical runs were 13% of the mean cost apart for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`. The smaller the expected difference is compared to this range, the more runs it needs. When a difference counts is described in [Comparing options](experiment-design.md#comparing-options).
 
 ### Regular categories
 
@@ -63,9 +67,6 @@ An input fits when:
 
 ### Reusing and replacing inputs
 
-Results are compared only within an experiment, since the models, the tools, the code and the conventions change between experiments.
-
-- Every experiment runs its own baseline, with the same inputs as its other options.
 - An input does not change while an experiment uses it.
 - Before an experiment, check each input against the current code and conventions. Update only what no longer matches.
 - Replace an input with a new one of the same category when its change has been made in the suite, or when the conventions have changed what it asks for.
@@ -82,20 +83,3 @@ Results are compared only within an experiment, since the models, the tools, the
 7. Let a subagent without the conversation review the idea and its checks.
 
 When every run of an experiment passes all checks of an input, sharpen the checks for later experiments or replace the input. Options that do equally well are no reason to change it, since that is a result. Do not make an idea more specific because its runs differ, since how a run deals with an open point is a result as well.
-
-## Starting a run
-
-- Start every run of a change from the same commit of its `Package:`.
-- Pass only the text of the idea to the run, not its heading or this document.
-- Use the same version of an idea for every option, unless the experiment tests the detail of the input. State the version in `notes.md`.
-- A run must not read this repository, or `docs/experiments/` of an older commit of `snap/`, since both show what the inputs test and how earlier runs solved them. `experiment.py` tells it so and denies access to the local copies. The ones on GitHub stay reachable.
-
-## Checking a run
-
-- Read the mentions that `transcripts.py` of the skill `pipeline-experiment` finds in the transcripts of the runs. It searches for this repository, also on GitHub, for `docs/experiments` and for the clones and sessions of other runs.
-- Leave a run out of the comparison when it saw content of this repository or of another run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
-- Build a demo project in a copy of the run's worktree, in a folder named like the package, such as `snap-style`. The project refers to its package by the name of the folder, so it does not build in the worktree itself.
-- Run the tests of `checks/` in a copy of the run's branch, in the folder of its test target. Adjust them where the API of the run differs, such as the name of a function:
-  - `FlowCheckTests.swift` for `flow-layout` needs `SnapStyleViews` as a dependency of the test target.
-  - `ScopedCheckTests.swift` for `scoped-override` runs alone, with `-only-testing:SnapDependenciesTests/ScopedCheck`. Next to the tests of the package its asynchronous test fails, since those reset the shared container.
-  - `DeinitCheckTests.swift` for `scoped-override` needs `ScopedCheckTests.swift` for its helpers.
