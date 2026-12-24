@@ -119,7 +119,7 @@
 - **Problem**: The planned 24 runs ended at the limit after four hours and 171 USD at list price. Six of them were lost, for 25 USD: three at the limit and three as described in 1.1. The last call lost all of its runs shortly before their end, and no option reached 4 runs of `flow-layout`.
 - **Suggestion**: Estimate the usage of a call from the earlier ones and compare it to what is left before starting it. Plan spare runs for those that are left out.
 - **Doubt**: Whether a session can read what is left of the limit is not checked.
-- **Resolution**: open
+- **Resolution**: Fixed by continuing after the reset instead of planning with the limit. `claude -p "/usage"` shows what is left, but a check before each call would slow down the runs, and a call can still hit the limit when other sessions use it. The wait for the reset is not tried out yet.
 
 ### 1.15 The deciding result could hardly be reached with the planned runs
 

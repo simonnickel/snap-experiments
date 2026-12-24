@@ -28,6 +28,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Ask the user to confirm before starting, since every run is a full pipeline run.
 - For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `inputs/README.md`.
 - Start the script in the background, with one call per input, one after the other. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load. Then report when the last one ends, with the runs that have a problem.
+- When the usage limit stops a call, let its background command wait for the reset before it ends, since this session cannot work until then either. Then leave out the interrupted runs and start the missing ones again, without asking.
 
 ## Phase 3: Compare
 
