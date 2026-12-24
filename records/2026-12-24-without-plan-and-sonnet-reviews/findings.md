@@ -78,7 +78,7 @@
 - **Location**: `inputs/scoped-override.md`, `## Checks`, "A dependency that was built inside of the closure and holds the overridden one is not returned after it."
 - **Problem**: The test of the check only builds a dependency on one thread. `scoped-override-1` and `-9` pass it, but return a dependency after the closure that got the overridden one through a `Task` or a thread it waited for. Whether that fails the check is a matter of reading.
 - **Suggestion**: State that it also holds through another thread, or that a documented limit is enough, and add the matching test of the probe.
-- **Resolution**: open
+- **Resolution**: Fixed. A documented limit is enough, as for the check of `async` closures. The test of the probe is not added, since it would fail for a solution that documents the limit.
 
 ### 1.10 No rule asks whether a test of new behavior can fail
 
