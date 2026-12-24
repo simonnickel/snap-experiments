@@ -57,10 +57,12 @@ func get<V: Sendable>(_ k: KeyPath<Dependencies, V>) -> V { @Dependency(k) var x
     @Test func inFlightNotCached() {
         let g = HGate()
         Dependencies.withOverride(\.hG, with: { if g.once() { g.started.signal(); g.go.wait() }; return HBox("o") }) {
-            Thread.detachNewThread { _ = get(\.hG); g.done.signal() }
-            g.started.wait()
+            // A `Task` sees the override of a design with a `TaskLocal` as well, unlike a bare thread.
+            Task { _ = get(\.hG); g.done.signal() }
+            #expect(g.started.wait(timeout: .now() + 10) == .success, "The resolve in flight does not use the override")
         }
-        g.go.signal(); g.done.wait()
+        g.go.signal()
+        #expect(g.done.wait(timeout: .now() + 10) == .success, "The resolve in flight does not end")
         #expect(get(\.hG).v == "default")
     }
     @MainActor @Test func mainActor() {

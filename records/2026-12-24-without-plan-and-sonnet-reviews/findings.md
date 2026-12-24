@@ -18,7 +18,7 @@
 - **Location**: `inputs/checks/ScopedCheckTests.swift`, `inFlightNotCached`
 - **Problem**: The test resolves on a bare thread. A design that carries the override in a `TaskLocal` does not apply it there, so the factory never starts and the test waits without end. Three of the first five runs chose that design.
 - **Suggestion**: Resolve in a `Task`, which works for both kinds of design, and give the test a limit.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested, with a limit of 10 seconds for each wait. The test passes for a design of each kind, and fails for both when their protection against caching the overridden instance is removed.
 
 ### 1.3 Every run passes every check
 
