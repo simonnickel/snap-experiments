@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: a test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride(_:with:operation:)`. All 29 tests pass on the final commit with `xcodebuild` on macOS. No finding is open in any stage.\n\n- **Branch**: `pipeline/scoped-override`, 4 commits on top of `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary of the handover\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency while a closure runs and undoes the override when the closure returns or throws. It has variants for an asynchronous closure and, with `onMainActor:`, for `@MainActor` types. Calls can be nested, and the return value and the error of the closure reach the caller.\n>\n> - **How it works**: The container keeps its state in layers. Each running `withOverride` adds a layer with its override on top, and instances built meanwhile are cached in the top layer. Removing the layer uncovers the overrides and cached instances from before, so nothing has to be restored.\n> - **Existing API**: `override`, `overrideResettingAll` and `reset()` behave as before. Called during the closure, they change all layers, so their effect stays after it.\n> - **Resolves in flight**: The start and the end of a scoped override bump `overrideVersion`, so a resolve that crosses either one builds again instead of caching a stale instance.\n>\n> The behavior has limits, which the doc comment of `withOverride(_:with:operation:)` states:\n>\n> - Every instance built during the closure is discarded, even one that did not use the override.\n> - A dependency cached before the closure keeps the original value it captured.\n> - What code stored from the override during the closure stays, such as a value held with `resolve: .captured`.\n> - The override applies to the whole process while the closure runs, not only to its task.\n> - In a preview, it works only for what is resolved before the body of `#Preview` returns. A `.lazy` read in the `body` of a view still needs `override` or `overrideResettingAll`.\n> - Calling it in a factory or an `init` of a dependency recurses without end.\n>\n> The container is changed in `Dependencies+Container.swift`, the public API is in `Dependencies.swift` and the tests are in `DependenciesTests+ScopedOverride.swift`. `README.md` shows the use in tests and previews. All 29 tests passed in the Execution stage.\n>\n> The work also added two ideas to `## Unreviewed` of `ideas.md`: \"Overrides with `swift test`\" and \"Release instances outside of the lock\", a crash of the existing API.\n\n**Left for you to check**: open a preview that uses `withOverride` in the canvas of Xcode. The handover also lists seven decisions to check.\n\n## Learnings for you to decide\n\n1. **State how to run the tests** (`AGENTS.md` of `snap-dependencies`): they pass only with `xcodebuild`. With `swift test`, the first override traps with \"Override is not allowed!\". I hit this again in my final check.\n2. **State that a `Sendable` class without actor isolation cannot store `@Dependency`** (`README.md` of `snap-dependencies`, `## Limitations`): the wrapper is a mutable stored property there, which does not compile.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 2 (limit, unreviewed) | 3 | 3m 19s | 301k (16%) | 2 (Bash) |\n| Execution | 10 | 6 | 6 | 12m 44s | 998k (52%) | 7 (Bash) |\n| Handover | 4 | 2 | 1 | 1m 43s | 303k (16%) | 2 (Bash) |\n| Main session | – | – | – | – | 319k (17%) | 0 |\n| **Total** | 19 | 10 | 10 | 19m 14s | 1.9M (100%) | 11 (Bash) |\n\n- **The iterations are counted too high.** The actual numbers are 1 for Task, 3 for Execution and 1 for Handover, so each stage reached its limit. `metrics.py` recognizes a check of resolved findings only by a line starting with `- **Scope**:`. The reviewers wrote `**Scope**:` without the dash, so each check counted as a full review.\n- **One resolution was not reviewed.** The check of the Task stage found one more problem (2.1), which was fixed afterwards without another check.\n\nThe setup of the worktree also reported that the import of the SNAP instructions is not approved there. A new session in the worktree has the skills without the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 8.295404399999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 296,
+      "outputTokens": 104395,
+      "cacheReadInputTokens": 10226592,
+      "cacheCreationInputTokens": 770161,
+      "webSearchRequests": 0,
+      "costUSD": 8.295404399999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 28314,
+      "cacheCreationEphemeral5mInputTokens": 666762,
+      "cacheCreationEphemeral1hInputTokens": 103399,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

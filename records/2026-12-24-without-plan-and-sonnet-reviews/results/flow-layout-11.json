@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": true,
+  "api_error_status": 429,
+  "terminal_reason": "api_error",
+  "result": "You've hit your 5-hour limit · resets 6:10am (Europe/Berlin) · out of usage credits",
+  "permission_denials": [],
+  "total_cost_usd": 4.0118396,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 150,
+      "outputTokens": 46883,
+      "cacheReadInputTokens": 4184773,
+      "cacheCreationInputTokens": 398527,
+      "webSearchRequests": 0,
+      "costUSD": 4.0118396,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8890,
+      "cacheCreationEphemeral5mInputTokens": 317197,
+      "cacheCreationEphemeral1hInputTokens": 81330,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

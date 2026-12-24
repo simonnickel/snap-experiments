@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run for `scoped-override` is finished: a test or a preview can now override a dependency for the duration of a closure. All 31 tests pass, 22 of them new. No preview was run.\n\n- **Branch**: `pipeline/scoped-override`, six commits, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-5/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-5/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check:\n\n> A test or a preview can now override a dependency for the duration of a closure:\n>\n> ```swift\n> let title = await Dependencies.withOverride(\\.service) {\n>     ServiceTest()\n> } perform: {\n>     await ViewModel().loadTitle()\n> }\n> ```\n>\n> - **API**: `Dependencies.withOverride(_:with:perform:)` is public and returns the result of the closure or rethrows its error. It has an `async` overload and an `onMainActor` variant of both. As with `override`, it traps outside of `.preview` and `.test`.\n> - **During the closure**: the container keeps a stack of active scoped overrides, each with a cache that starts empty. Every dependency is therefore built again in the closure, including those that resolve the overridden one.\n> - **After the closure**: the scoped override is removed together with its cache. The instances cached before are visible again, unchanged, and none built with the override is left. A build still in flight at that point is discarded and repeated.\n> - **Existing calls in the closure**: `override`, `overrideResettingAll` and `reset()` keep their lasting effect. An override of the same key path replaces the scoped one.\n> - **Limits**: the override applies to the whole process, so overlapping calls of parallel tests affect each other. In a preview, a `.lazy` dependency read in a `body` does not see it. The README and the doc comment describe both.\n>\n> The core of the change is in `Dependencies+Container.swift`, the API in `Dependencies.swift`. The existing overrides and `reset()` behave as before outside of a scoped override. 22 new tests are in `ScopedOverrideTests.swift`, and all 31 tests pass.\n>\n> Two problems found on the way that the item does not cover are recorded under `## Unreviewed` in `ideas.md`: \"Release instances outside the lock\" and \"Context under `swift test`\".\n\n## Left for you to check\n\nUse `withOverride` in a `#Preview` in Xcode and check that a view model with `.captured` dependencies built in the closure shows the override.\n\n## Findings\n\nNo finding is open in any stage, including the Handover. The fix for the last Task finding was not reviewed on its own, because that stage allows one iteration. It covers unrelated dependencies first built during the closure, whose instances may be discarded afterwards.\n\n## Learnings to decide\n\n1. **How to run the tests is not documented.** With `swift test` the context is `.live`, so every override traps. `AGENTS.md` would state that the tests run with `xcodebuild test`. This is not needed if you implement the idea \"Context under `swift test`\".\n2. **Code of a dependency can call back into the container.** The doc comment of `Container` would say that a factory, an `init` and a `deinit` can all do this. It would also name two existing calls that do not work today:\n   - `override` in a factory or `init` recurses without end.\n   - Resolving a dependency in a `deinit` traps when `override`, `overrideResettingAll` or `reset()` triggers that `deinit`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 2m 26s | 297k (16%) | 1 (Bash) |\n| Execution | 8 | 3 | 5 | 15m 46s | 996k (55%) | 20 (Bash) |\n| Handover | 4 | 1 (limit) | 2 | 1m 58s | 289k (16%) | 2 (Bash) |\n| Main session | – | – | – | – | 240k (13%) | 0 |\n| **Total** | 17 | 5 | 11 | 21m 52s | 1.8M (100%) | 23 (Bash) |\n\nThe worktree setup also reported that the import of the SNAP instructions is not approved there. A session started in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import. In this run, each subagent was pointed to the instruction files directly.",
+  "permission_denials": [],
+  "total_cost_usd": 7.801311000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 262,
+      "outputTokens": 114778,
+      "cacheReadInputTokens": 8351245,
+      "cacheCreationInputTokens": 715688,
+      "webSearchRequests": 0,
+      "costUSD": 7.801311000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 35717,
+      "cacheCreationEphemeral5mInputTokens": 630350,
+      "cacheCreationEphemeral1hInputTokens": 85338,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: a test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. All stages are committed, and nothing is pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, 4 commits on top of `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-8/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md`, which also lists the decisions to check\n\n## Summary of the handover\n\n> `Dependencies.withOverride(_:with:perform:)` overrides a dependency for the duration of a closure:\n>\n> ```swift\n> try await Dependencies.withOverride(\\.service, with: { ServiceOffline() }) {\n>     try await load()    // resolves ServiceOffline\n> }\n> ```\n>\n> - **API**: The closure can be synchronous or asynchronous, can throw and can return a value. Variants with `onMainActor:` cover `@MainActor`-isolated dependencies. The type of the factory is checked at compile time.\n> - **During the closure**: The container uses a new, empty cache for each scoped override, so everything resolved in the closure is built with the override, also when it was cached before.\n> - **After the closure**: The cache of the closure is dropped. The earlier override or definition applies again, and the instances cached before are returned again. A build that is still in flight is discarded and repeated without the override.\n> - **Overlapping closures**: Each override ends with its own closure, in whatever order they end. The end of one also empties the caches of those that started later, since they can hold its override.\n> - **Existing API inside the closure**: What `override` and `overrideResettingAll` set stays after the closure. `reset()` removes everything, including the scoped override.\n>\n> The existing API changed in one respect: `override`, `overrideResettingAll` and `reset()` no longer crash when an instance they discard resolves a dependency in its `deinit`. `reset()` now removes instances and overrides in one step.\n>\n> The container is in `Dependencies+Container.swift`, the public API in `Dependencies.swift`. `README.md` and the doc comments describe when to use a scoped override and its limits. All 30 tests pass on macOS, 21 of them new, and the package builds for iOS.\n\n## Open findings\n\nNone. The Task stage stopped at its limit of one iteration, so the fixes for its last two findings were not reviewed on their own.\n\n## Learnings to decide\n\n1. **Releasing objects inside a lock**: releasing an object inside a lock can run a `deinit` that needs the same lock. The existing code crashed this way. This would add a rule to `## Concurrency` of `snap/docs/conventions/swift.md`: release such objects after unlocking, once the state change is complete.\n2. **Running the tests of this package**: `swift test` is not detected as a test here, so it traps at the first override with \"Override is not allowed!\". This would add the working `xcodebuild test` command and the reason to `AGENTS.md` of `snap-dependencies`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 7 | 3m 33s | 308k (16%) | 1 (Bash) |\n| Execution | 9 | 3 | 9 | 20m 02s | 1.1M (57%) | 31 (Bash) |\n| Handover | 2 | 1 | 0 | 1m 07s | 241k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 293k (15%) | 0 |\n| **Total** | 16 | 5 | 16 | 26m 06s | 2.0M (100%) | 33 (Bash) |\n\n## Left behind\n\n- **Temporary files**: the Execution subagent could not delete its package copies `copy`, `mut`, `mut2` and `wrong` and the script `edit.py` in `/private/tmp/snap-run-41637835/claude-501/`. They are outside the repository and safe to delete.\n- **Import approval**: the worktree setup reported that the import of the SNAP instructions is not approved for this folder. A new session there has the skills but not the instructions until you run `/snap-setup-project` and allow it.",
+  "permission_denials": [],
+  "total_cost_usd": 8.361347800000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 282,
+      "outputTokens": 118759,
+      "cacheReadInputTokens": 9485834,
+      "cacheCreationInputTokens": 760286,
+      "webSearchRequests": 0,
+      "costUSD": 8.361347800000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32807,
+      "cacheCreationEphemeral5mInputTokens": 664805,
+      "cacheCreationEphemeral1hInputTokens": 95481,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

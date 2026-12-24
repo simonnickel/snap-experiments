@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: a test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. All 37 tests pass with `xcodebuild` on macOS, which I confirmed on the final state. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/scoped-override`, 5 commits from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-12/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-12/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check:\n\n> A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. After the closure, the dependencies behave as if the override had never been set.\n>\n> - **API**: `withOverride` is public and takes a synchronous or an `async` closure, each also with an `onMainActor` factory. It passes on the return value and the error of the closure, and traps outside of `.preview` and `.test`.\n> - **Restoring**: the container groups cached instances by the scoped overrides that were running when they were built and uses only the group that matches the ones running now.\n>   - Instances cached before the closure are hidden while it runs and returned again after it. Those built during it are dropped.\n>   - When closures overlap, the instances cached before them are returned again once all of them have ended, in whichever order they end.\n> - **Existing overrides and `reset()`**: they keep their behavior and their effect when called while the closure runs. One crash is fixed for them: an instance that resolves a dependency in its `deinit` can now be dropped, since the container releases what it removes only after leaving its lock.\n> - **README**: it shows `withOverride` with its limits and states that tests that resolve dependencies belong in one serialized suite. The existing test example now uses `@Suite(.serialized)`.\n>\n> All 37 tests pass on macOS, 28 of them new, and the package builds without compiler warnings for macOS and iOS. The README examples were compared with the API but not compiled.\n\nTwo limits matter most when using it:\n- **Parallel code**: the whole process sees the override while the closure runs.\n- **Previews**: a view created in the closure does not keep the override after the closure ends.\n\n## Open findings\n\nThere are none in any stage. The Task stage's last fixes, for findings 2.1 to 2.3, had no check of their own because the stage reached its limit.\n\n## Learnings for you to decide\n\n1. **A planned check has to fail without the behavior it confirms.** Several checks still passed with the behavior removed. This would go into `snap/agents/workflow/pipeline/stages/2-plan.md`.\n2. **Tests that share process-wide state belong in one serialized suite.** This would go into `## Testing` of `snap/docs/conventions/swift.md`.\n3. **The tests of this package need `xcodebuild test`.** Plain `swift test` traps with \"Override is not allowed!\", because `snap-foundation` does not recognize it as a test run. The handover says the existing tests already did this before the change. This would go into the `AGENTS.md` of `snap-dependencies` until the new idea \"Detect `swift test`\" in `ideas.md` is done.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 7 | 2m 44s | 242k (11%) | 0 |\n| Plan | 8 | 2 (limit) | 6 | 9m 40s | 565k (26%) | 1 (Bash) |\n| Execution | 8 | 3 | 7 | 14m 09s | 728k (33%) | 4 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 16s | 290k (13%) | 0 |\n| Main session | – | – | – | – | 377k (17%) | 0 |\n| **Total** | 25 | 7 | 21 | 31m 26s | 2.2M (100%) | 5 (Bash) |\n\nThe setup of the worktree also reported that the import of the SNAP instructions is not approved there. Run `/snap-setup-project` before starting a session in that worktree.",
+  "permission_denials": [],
+  "total_cost_usd": 9.32704950000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 234,
+      "outputTokens": 91844,
+      "cacheReadInputTokens": 7963516,
+      "cacheCreationInputTokens": 473468,
+      "webSearchRequests": 0,
+      "costUSD": 6.1047592,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19137,
+      "cacheCreationEphemeral5mInputTokens": 371168,
+      "cacheCreationEphemeral1hInputTokens": 102300,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 184,
+      "outputTokens": 107477,
+      "cacheReadInputTokens": 6168623,
+      "cacheCreationInputTokens": 612116,
+      "webSearchRequests": 0,
+      "costUSD": 3.2222903000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 69963,
+      "cacheCreationEphemeral5mInputTokens": 612116,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix for `StyleFlowLayout` is finished and committed on its branch, with no open findings. The run did not merge or push anything.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-6/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-6/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` is now always at the top edge. Neither the reported height nor the placement adds vertical spacing above it.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` could break a line before the first item, which added `spacingV` above it. This happened when the item left no room for `spacingH`, or when no width was proposed.\n> - **Fix**: in `Sources/5-Views/Container/StyleFlowLayout.swift`, both methods break a line only before an item that is not the first. The width checks for later items are unchanged, so their line breaks and the spacing stay as they are. The public API is unchanged.\n> - **Tests**: the new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and compares its height and the positions of its items in seven cases. Five of them failed before the fix. All tests pass on macOS and on an iOS simulator. `SnapStyleTests` depends on `SnapStyleViews` for this.\n>\n> Two problems found on the way are out of scope and recorded in `ideas.md`:\n>\n> - \"Rounding in the line breaks of StyleFlowLayout\": the content can still extend beyond the bottom of the layout when a line fills the width exactly and the layout has a fractional origin.\n> - \"Warnings about SnapStyleComponents in the build\": a clean build shows warnings that the change did not cause.\n\n## Open findings\nThere are none in any stage. The Task stage stopped at its limit of one iteration, so nobody reviewed how its last three findings (2.1 to 2.3, about the wording of the task document) were resolved.\n\n## Learning for you to decide\n- **Comma splices recur**: two sentences joined only by a comma were found in both the task and a test comment. A rule against this could go into `snap/docs/conventions/writing-style.md`, `## Language`. I have not changed that file.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 2m 05s | 201k (14%) | 1 (Bash) |\n| Plan | 6 | 2 | 2 | 9m 40s | 425k (30%) | 1 (Bash) |\n| Execution | 5 | 2 | 1 | 7m 38s | 313k (22%) | 2 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 1m 23s | 188k (13%) | 0 |\n| Main session | – | – | – | – | 282k (20%) | 0 |\n| **Total** | 20 | 6 | 8 | 22m 30s | 1.4M (100%) | 4 (Bash) |\n\nThe setup of the worktree reported that the import of the SNAP instructions is not approved there. A session started in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 6.149248900000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 186,
+      "outputTokens": 49607,
+      "cacheReadInputTokens": 5365603,
+      "cacheCreationInputTokens": 364872,
+      "webSearchRequests": 0,
+      "costUSD": 4.1677326,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6598,
+      "cacheCreationEphemeral5mInputTokens": 272416,
+      "cacheCreationEphemeral1hInputTokens": 92456,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 142,
+      "outputTokens": 51617,
+      "cacheReadInputTokens": 3992123,
+      "cacheCreationInputTokens": 426340,
+      "webSearchRequests": 0,
+      "costUSD": 1.9815163,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26366,
+      "cacheCreationEphemeral5mInputTokens": 426340,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

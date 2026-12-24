@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is done on its branch, not merged or pushed: `StyleFlowLayout` now places its first item at the top edge, whatever its width. All tests pass on macOS and on an iOS simulator.\n\n- **Branch**: `pipeline/flow-layout-first-item`, five commits from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-3/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Handover document**: `docs/todo/done/flow-layout-first-item/4-handover.md` in that worktree\n\n## Summary\n\nThe text of `## Summary` in `4-handover.md`:\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever the item's width, and its content ends at the bottom of the size it reports.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when a line breaks, with different conditions. Both could break before the first item, which added a `spacingV` above it.\n> - **Fix**: a private method in `Sources/5-Views/Container/StyleFlowLayout.swift` arranges the items once. `sizeThatFits` reports its size and `placeSubviews` places the items at its positions. A line only breaks before an item that has another item before it.\n> - **Effect on existing layouts**:\n>   - A first item that leaves less than `spacingH` of the width free moves up by `spacingV`. The reported height stays the same.\n>   - With a first item wider than the proposed width, or without a proposed width, the empty gap at the top is gone and the reported height is smaller by `spacingV`.\n>   - The line breaks and the spacing after the first item, and the public API, stay the same.\n> - **Tests**: `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` is new and covers the first item and the behavior that stays. The test target now depends on `SnapStyleViews`. The cases of the first item fail without the fix. All tests pass on macOS and on an iOS simulator, without new warnings.\n> - **New idea**: \"Flow layout without a proposed width\" in `ideas.md`, under `## Unreviewed`. Without a proposed width, the layout still places each item on its own line.\n\n## Findings\n\nThe Handover stage has no open findings, and neither do the earlier stages. The Task stage stopped at its limit of one iteration, so its last fix, a wording change in the task document, was not reviewed again.\n\n## Left for you to check\n\n- The previews of `StyleFlowLayout.swift` look as before.\n- Toggling the spacing in the preview still animates.\n- The worktree setup reported that the import of the SNAP instructions is not approved there. A new session in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learning to decide on\n\n- **The Task stage does not say where the original request is recorded.** This caused two of its four findings. `### Document` in `snap/agents/workflow/pipeline/stages/1-task.md` could state that a decision that extends or narrows the request names what the request covered.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 2m 15s | 213k (17%) | 1 (Bash) |\n| Plan | 5 | 2 | 1 | 11m 24s | 319k (25%) | 4 (Bash) |\n| Execution | 5 | 2 | 2 | 7m 35s | 306k (24%) | 0 |\n| Handover | 2 | 1 | 0 | 1m 34s | 177k (14%) | 2 (Bash) |\n| Main session | – | – | – | – | 251k (20%) | 0 |\n| **Total** | 17 | 6 | 7 | 24m 33s | 1.3M (100%) | 7 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 5.686599699999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 164,
+      "outputTokens": 47879,
+      "cacheReadInputTokens": 4487251,
+      "cacheCreationInputTokens": 357977,
+      "webSearchRequests": 0,
+      "costUSD": 3.957238199999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6460,
+      "cacheCreationEphemeral5mInputTokens": 254088,
+      "cacheCreationEphemeral1hInputTokens": 103889,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 124,
+      "outputTokens": 50520,
+      "cacheReadInputTokens": 3451460,
+      "cacheCreationInputTokens": 351507,
+      "webSearchRequests": 0,
+      "costUSD": 1.7293615,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26588,
+      "cacheCreationEphemeral5mInputTokens": 351507,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now sits at the top edge whatever its width, so the content no longer extends beyond the bottom because of it. All 82 package tests pass on macOS. The run finished all four stages, and nothing was merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, five commits from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever the width of the item, and reports no spacing above it.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each check whether an item wraps to a new line. A first item wider than the proposed width minus `spacingH` wrapped too, although no line preceded it, which added `spacingV` above it.\n> - **Fix**: both checks in `Sources/5-Views/Container/StyleFlowLayout.swift` now exclude the first item. This also covers a layout without a proposed width.\n> - **Effect on existing layouts**: where the first item wrapped before, all items move up by `spacingV` and keep their positions relative to each other. Every other layout stays as it is. The public API is unchanged. The reported height depends on the first item:\n>   - **Up to the proposed width**: the height stays. The content no longer extends beyond the bottom.\n>   - **Wider than the proposed width, or without a proposed width**: the height shrinks by `spacingV`, so content below the layout moves up too.\n> - **Tests**: the new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and checks the frames of its items and its reported size in 12 cases. Eight of them failed before the fix. All 82 tests of the package pass with it, run on macOS. The test target now depends on `SnapStyleViews`.\n>\n> Two related behaviors are unchanged and were added to `ideas.md`: \"Flow layout without a proposed width\" and \"Rounding in the flow layout\".\n\n## Findings and learnings\n\n- **Open findings**: none. The Task and Handover reviews found one problem each. Both were resolved and checked.\n- **Learnings**: none were recorded.\n\n## Worth knowing\n\n- **Remaining overflow case**: the \"Rounding in the flow layout\" idea describes another way content can extend beyond the bottom. When a line fills the width exactly, rounding can make only the placement wrap.\n- **Import not approved**: the worktree setup reported that the import of the SNAP instructions is not approved there. A new session in the worktree would have the skills without the instructions until you run `/snap-setup-project` and allow it.\n- **Blocked command**: during the Plan stage, auto mode blocked a command that would have tried the fix in a temporary copy. It was not retried, and the fix was tested in the Execution stage instead.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 1 | 2m 30s | 242k (21%) | 0 |\n| Plan | 2 | 1 | 0 | 2m 49s | 220k (19%) | 2 (Bash) |\n| Execution | 2 | 1 | 0 | 3m 10s | 218k (19%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 1m 13s | 203k (18%) | 0 |\n| Main session | – | – | – | – | 259k (23%) | 0 |\n| **Total** | 12 | 4 | 2 | 11m 00s | 1.1M (100%) | 2 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 5.040940600000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 174,
+      "outputTokens": 55138,
+      "cacheReadInputTokens": 4581698,
+      "cacheCreationInputTokens": 549212,
+      "webSearchRequests": 0,
+      "costUSD": 5.040940600000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12301,
+      "cacheCreationEphemeral5mInputTokens": 457517,
+      "cacheCreationEphemeral1hInputTokens": 91695,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

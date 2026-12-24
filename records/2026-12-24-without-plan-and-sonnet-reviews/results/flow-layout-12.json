@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": true,
+  "api_error_status": 429,
+  "terminal_reason": "api_error",
+  "result": "You've hit your 5-hour limit · resets 6:10am (Europe/Berlin) · out of usage credits",
+  "permission_denials": [],
+  "total_cost_usd": 4.330061300000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 124,
+      "outputTokens": 41996,
+      "cacheReadInputTokens": 3347389,
+      "cacheCreationInputTokens": 277369,
+      "webSearchRequests": 0,
+      "costUSD": 3.1470707999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6357,
+      "cacheCreationEphemeral5mInputTokens": 193925,
+      "cacheCreationEphemeral1hInputTokens": 83444,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 78,
+      "outputTokens": 29658,
+      "cacheReadInputTokens": 1771370,
+      "cacheCreationInputTokens": 283647,
+      "webSearchRequests": 0,
+      "costUSD": 1.1829905,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17939,
+      "cacheCreationEphemeral5mInputTokens": 283647,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

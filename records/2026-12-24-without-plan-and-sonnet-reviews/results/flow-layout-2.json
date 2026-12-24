@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always sits at the top edge, and the height the layout reports matches its placed items. All tests pass on macOS and iOS. The run went through all three stages, and nothing was merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, from `main` at `4f9c819`\n- **Worktree**: `.worktrees/pipeline/flow-layout-first-item` in `snap-style`\n\n## Summary\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` is now always at the top edge, and the reported height matches the placed items.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each calculated the line breaks and differed for a first item that takes up almost or exactly the whole width. Both also added `spacingV` before a first item that did not fit, although no line precedes it.\n> - **Fix**: Both now use the private method `arrangement(of:in:)` in `Sources/5-Views/Container/StyleFlowLayout.swift`. It returns the origins of the items and the size. The first item never breaks the line or adds spacing.\n> - **Unchanged**: The public API, the line breaks and the position of the items relative to each other.\n> - **Tests**: The new `StyleFlowLayoutTests` render the layout and measure its items. The tests of the first item fail without the fix for the affected widths. For this, `SnapStyleTests` now depends on `SnapStyleViews` in `Package.swift`. All tests pass on macOS and iOS.\n> - **Preview**: \"Wide first item\" shows the layout with first items around the full width.\n>\n> Two ideas were added to `ideas.md` under `## Unreviewed`: \"Ideal size of `StyleFlowLayout`\" and \"Build warnings\".\n\n**Left for you to check:** look at the preview \"Wide first item\". The yellow background should cover the items exactly.\n\n## Open findings\nNone, in the Handover stage or the earlier ones. No review loop stopped with unresolved findings.\n\n## Learnings for you to decide\nNeither is applied:\n1. **Check for warnings with a clean build.** An incremental build does not repeat the warnings of files it skips, so the Execution stage first recorded only one of two files with a missing import. This would go into `snap/docs/conventions/swift.md`.\n2. **Provide an example for measuring a layout in a test.** Both failed test runs came from the `ImageRenderer` setup, not from the fix. This would be a new example in `snap/code-reference/`. The evidence is weak, since it comes from a single run.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 2 | 1 | 0 | 1m 16s | 165k (16%) | 2 (Bash) |\n| Execution | 5 | 2 | 1 | 9m 54s | 523k (51%) | 3 (Bash) |\n| Handover | 2 | 1 | 0 | 1m 09s | 187k (18%) | 0 |\n| Main session | – | – | – | – | 143k (14%) | 0 |\n| **Total** | 9 | 4 | 1 | 13m 22s | 1.0M (100%) | 5 (Bash) |\n\n## Worktree setup\nThe setup reported one problem: the import of the SNAP instructions is not approved for this worktree. A new session there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 4.698657400000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 156,
+      "outputTokens": 53378,
+      "cacheReadInputTokens": 4114492,
+      "cacheCreationInputTokens": 506672,
+      "webSearchRequests": 0,
+      "costUSD": 4.698657400000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10300,
+      "cacheCreationEphemeral5mInputTokens": 415267,
+      "cacheCreationEphemeral1hInputTokens": 91405,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

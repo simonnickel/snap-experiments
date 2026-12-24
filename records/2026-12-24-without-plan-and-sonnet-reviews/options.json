@@ -1,0 +1,6 @@
+[
+  {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium", "commit": "13f7523a213ab40cb4415682b4034de39f17954c"},
+  {"label": "no-plan", "model": "claude-opus-5-6", "effort": "medium", "commit": "d6b85acf6f1ce9fb63002028b90eb923165eddba"},
+  {"label": "sonnet-reviews", "model": "claude-opus-5-6", "effort": "medium", "commit": "13f7523a213ab40cb4415682b4034de39f17954c",
+   "instructions": "Start every subagent of a review step with the model `sonnet`, through the parameter `model` of the Agent tool. This holds for each review of each stage. Start the subagents that make the result of a stage or resolve its findings without a model, so they keep the model of this session."}
+]

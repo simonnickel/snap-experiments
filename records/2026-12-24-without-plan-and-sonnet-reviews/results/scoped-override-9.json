@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run for `scoped-override` is finished. A test or a preview can now override a dependency for the duration of a closure. All 41 tests pass in Xcode, including 32 new ones, and everything is committed on the branch. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`\n- **Worktree**: `.worktrees/pipeline/scoped-override` in `snap-dependencies`\n- **Handover**: `docs/todo/done/scoped-override/4-handover.md` in the worktree, which also lists the decisions to check\n\n## Summary\n\nThe new public function is `Dependencies.withOverride`. It needs no `@testable import` and no `reset()` afterwards.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: {\n\t// Resolves `service` to `ServiceTest`.\n}\n```\n\n- **API**: there is one variant using `with:` and one using `onMainActor:`, each for synchronous and asynchronous closures. They return the closure's result, rethrow its error and trap outside of `.preview` and `.test`.\n- **During the closure**: the override applies to the whole process, not only to the task that runs the closure. Tests that share a dependency still have to run serialized. If several scoped overrides of the same dependency are active, the one that started last applies.\n- **After the closure**: instances cached before are returned again, and instances built with the override are dropped.\n- **Existing API**: the existing overrides behave as before. If called inside the closure, `override`, `overrideResettingAll` and `reset()` also remove the scoped overrides they affect, and their effect stays after it.\n- **Documentation**: `README.md` describes the scoped override and its limits.\n- **TODO list**: the new idea \"Release instances outside the lock\" covers a crash in the existing overrides that was found on the way.\n\n**One requirement is not fully met:** a dependency stays cached after the closure if its factory waits for another thread to resolve the overridden one, such as with `DispatchQueue.main.sync`. This limit is documented.\n\n## Open findings\n\nNo findings are open in any stage. The fix for the last Task finding was not reviewed, because that stage reached its limit of one iteration.\n\n## For you to check\n\n- **Preview**: check that a `#Preview` that returns a view from the closure shows the override for a `.captured` dependency and the definition for a `.lazy` one. The steps are in `3-execution.md`, under \"Left to the user\".\n- **Worktree setup**: the setup script reported that the import of the SNAP layers is not approved for this worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project`.\n\n## Learnings to decide on\n\n1. **How to run the tests is not documented.** `swift test` ends with \"Override is not allowed!\", because only Xcode sets the variable that marks a test run. This would add `xcodebuild test -scheme snap-dependencies -destination platform=macOS` to the `AGENTS.md` of `snap-dependencies`.\n2. **New tests can pass without the code they should cover.** Three Execution findings were of this kind. This would add a check to `snap/agents/workflow/pipeline/stages/3-execution.md` that a test fails without each branch of new logic.\n3. **It is unclear whether a change follows the conventions or the surrounding code.** This would state in `snap/docs/conventions/review.md` that added or edited lines follow the conventions, while untouched lines stay as they are.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 7 | 2m 56s | 245k (9%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 5 | 12m 29s | 705k (27%) | 2 (Bash) |\n| Execution | 8 | 3 | 9 | 19m 29s | 1.1M (41%) | 0 |\n| Handover | 2 | 1 | 0 | 2m 01s | 248k (9%) | 0 |\n| Main session | – | – | – | – | 373k (14%) | 1 (Bash) |\n| **Total** | 23 | 7 | 21 | 39m 04s | 2.7M (100%) | 4 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 11.197748599999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 240,
+      "outputTokens": 112862,
+      "cacheReadInputTokens": 9061383,
+      "cacheCreationInputTokens": 644071,
+      "webSearchRequests": 0,
+      "costUSD": 7.613703599999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24950,
+      "cacheCreationEphemeral5mInputTokens": 536447,
+      "cacheCreationEphemeral1hInputTokens": 107624,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 178,
+      "outputTokens": 122412,
+      "cacheReadInputTokens": 6685990,
+      "cacheCreationInputTokens": 676388,
+      "webSearchRequests": 0,
+      "costUSD": 3.584045000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 85150,
+      "cacheCreationEphemeral5mInputTokens": 676388,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

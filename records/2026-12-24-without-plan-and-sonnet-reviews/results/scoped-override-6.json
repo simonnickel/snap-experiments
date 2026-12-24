@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished on its branch, with no open findings in any stage. I confirmed at the end that all 27 tests pass on macOS with `xcodebuild`.\n\n- **Branch**: `pipeline/scoped-override`, 5 commits, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-without-plan-and-sonnet-reviews/scoped-override-6/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree, which also lists the decisions to check\n\n## Summary\n\n> - `Dependencies.withOverride(_:with:operation:)` overrides a dependency for the duration of a closure. A variant with `onMainActor` takes a `@MainActor` factory, and both exist for a synchronous and an `async` closure. They are public, so a test needs no `@testable import`.\n> - **How it works**: The closure runs with a container of its own, which a `@TaskLocal` value makes the current one.\n>   - The container starts with the overrides that apply at that point and the new one, but without instances. Every dependency is built anew in the closure and uses the override.\n>   - The shared container is never changed. After the closure, also when it throws, earlier overrides and instances apply as before, without anything to restore.\n>   - The new internal type `Scope` in `Dependencies+Scope.swift` marks the closure as ended, so a `Task { }` that outlives it no longer resolves to the override.\n> - **What stays the same**: `override`, `overrideResettingAll` and `reset()` keep their API and behavior. They work on the shared container and are unsupported inside the closure of a scoped override.\n> - **Limits**: The override only covers the code the closure runs. The ones most likely to surprise:\n>   - The `body` of a view created in the closure does not get it, so a preview of a view that resolves while it renders still needs `overrideResettingAll`.\n>   - A detached task and code that Dispatch runs on another thread do not get it, also when the closure waits for them.\n>   - An `onMainActor` override traps when it is first resolved in the closure off the main actor, even if it was set and resolved before.\n> - **Documentation**: The README has a section \"Override for a closure\" with examples, a comparison with the existing overrides and all limits. It now recommends the scoped override for tests. The doc comment of `withOverride(_:with:operation:)` states the same limits, and those of the existing overrides state when to use which.\n> - **Verification**: All 27 tests pass on macOS, 18 of them new, and the package builds without compiler warnings for macOS and iOS. The tests did not run on iOS, and the preview example of the README was compiled but not rendered.\n> - **TODO list**: The idea \"Overrides with `swift test`\" is new in `ideas.md`, under `## Unreviewed`. Overrides, including the scoped one, trap when the tests run with `swift test` instead of `xcodebuild`.\n\n## Left for you\n\n- **Previews are only partly covered.** You asked for tests or previews, but a view that resolves a dependency while it renders does not get the override.\n- **Swift 6.3 is not checked.** `Package.swift` requires it as a minimum, but its compiler is not installed here. Build the package and run the tests with it.\n- **The import of SNAP is not approved for the worktree.** A session started there has the skills without the instructions, until you run `/snap-setup-project` and allow the import.\n\n## Learnings to decide\n\n1. **Check the behavior an approach adds, not only the requirements** (`snap/agents/workflow/pipeline/stages/2-plan.md`): the plan had no test for earlier overrides applying in the closure. Only the second execution review noticed.\n2. **State a guarantee together with its exceptions** (`snap/docs/conventions/writing-style.md`): the statement of which code gets the override was corrected four times.\n3. **Say how to handle a minimum Swift version that is not installed** (`snap/docs/conventions/swift.md`): it does not say which Swift versions a change has to be checked with.\n4. **Document how to run the tests of this package** (`AGENTS.md` of `snap-dependencies`): they need `xcodebuild`, because every override traps with `swift test`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 5 | 3m 42s | 280k (12%) | 2 (Bash) |\n| Plan | 9 | 2 (limit, unreviewed) | 7 | 12m 54s | 711k (29%) | 5 (Bash) |\n| Execution | 8 | 3 | 4 | 15m 43s | 753k (31%) | 19 (Bash) |\n| Handover | 4 | 1 (limit) | 3 | 2m 12s | 280k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 411k (17%) | 0 |\n| **Total** | 26 | 7 | 19 | 36m 51s | 2.4M (100%) | 27 (Bash) |\n\n\"Unreviewed\" means that the fixes for the last findings of the Task and Plan stages were not reviewed again within those stages.",
+  "permission_denials": [],
+  "total_cost_usd": 10.3628159,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 270,
+      "outputTokens": 102465,
+      "cacheReadInputTokens": 10059701,
+      "cacheCreationInputTokens": 512083,
+      "webSearchRequests": 0,
+      "costUSD": 6.962965200000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20429,
+      "cacheCreationEphemeral5mInputTokens": 398673,
+      "cacheCreationEphemeral1hInputTokens": 113410,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 216,
+      "outputTokens": 110898,
+      "cacheReadInputTokens": 7520062,
+      "cacheCreationInputTokens": 615373,
+      "webSearchRequests": 0,
+      "costUSD": 3.3998507000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 62363,
+      "cacheCreationEphemeral5mInputTokens": 615373,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
