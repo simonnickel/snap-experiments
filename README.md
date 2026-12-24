@@ -30,7 +30,7 @@ The skill and its script should make these types possible. They are soft require
 - An option differs from the baseline in one thing, so a difference can be explained.
 - An experiment only leads to findings. A change to `snap/` made for it is a prototype and is not merged. One that wins is taken over as a change of its own, with the record as evidence.
 - The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
-- With equal results, an option is cheaper when its saving, as the mean over all inputs, is more than twice the standard error of that saving. A smaller one can be chance. Name an input for which the option costs more.
+- With equal results, an option is cheaper when its saving, as the mean over all inputs, is more than twice the standard error of that saving. A smaller one can be chance. The saving of an input is measured in percent of the mean cost of its baseline, so each input has the same weight. Name an input for which the option costs more.
 - The clone of a run does not hold the solutions of other runs, and its sandbox denies access to the local records. They stay reachable on GitHub, so leave out a run that read them, as described in [Checking a run](inputs/README.md#checking-a-run).
 
 ## Judging a result
