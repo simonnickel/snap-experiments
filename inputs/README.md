@@ -27,7 +27,7 @@ Ideas of a real TODO list differ in how much they define, so the inputs do as we
 
 Use inputs of both kinds to test a change to the pipeline, so the change does not only fit precise instructions.
 
-The runs of a loosely defined idea can differ more, so a difference between options needs more runs. In the [baseline](../records/2026-12-23-baseline/report.md), the cheapest and the most expensive of three identical runs were 13% of the mean cost apart for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`. A difference between options within this range says nothing, and a larger one is not proof with so few runs.
+The runs of a loosely defined idea can differ more, so a difference between options needs more runs. In the [baseline](../records/2026-12-23-baseline/report.md), the cheapest and the most expensive of three identical runs were 13% of the mean cost apart for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`. The smaller the expected difference is compared to this range, the more runs it needs. When a difference counts is described in [Comparing options](../README.md#comparing-options).
 
 ### Regular categories
 

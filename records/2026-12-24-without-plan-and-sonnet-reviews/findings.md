@@ -127,7 +127,7 @@
 - **Location**: `notes.md`, `## Deciding results`
 - **Problem**: The rule asks for a saving of more than 20% for both inputs. The expected saving of Sonnet was about 20% from the start, so that option could hardly win. The runs without a Plan stage saved 34% and 15%, and their two runs of `flow-layout` cost less than each of the three of the baseline, which the rule does not count.
 - **Suggestion**: Check before the runs whether the expected difference can meet the rule. Decide on the mean over all inputs or on whether the ranges overlap.
-- **Resolution**: open
+- **Resolution**: Fixed. An option is cheaper when its mean saving over all inputs is more than twice its standard error, instead of by a fixed percentage. Comparing the ranges was rejected, since a simulation showed that more runs then make it harder to notice a saving. The result of this experiment stays undecided, since the new rule was chosen after its results were known.
 
 ### 1.16 Later full reviews of the small item found nothing
 

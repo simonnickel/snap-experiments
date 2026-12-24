@@ -16,7 +16,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - For a new experiment:
   - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
   - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
-  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional problems in the final change, at a lower cost".
+  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs.
   - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
   - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
 - For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `README.md`.
