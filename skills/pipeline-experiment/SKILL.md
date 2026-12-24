@@ -9,8 +9,8 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 ## Phase 1: Gather context
 
 - Take the experiment's name, the inputs of its runs and the number of runs per option from the arguments. Ask the user for what is missing.
-- Without an experiment in the arguments, recommend one of `questions.md` or `ideas.md`.
-- For a question of `questions.md`, start from its experiment and its evidence. Recommend other questions that can share the baseline.
+- Without an experiment in the arguments, recommend a question of `docs/questions.md`.
+- For a recurring question, start from its experiment and its evidence. Recommend other questions that can share the baseline.
 - Unless the user names other inputs, recommend prepared ones of `inputs/`. Choose them and check them against the current code as described in `## Choosing inputs` of the README of that folder.
 - Call the script from the checkout whose commit the runs start from, for a prepared input a checkout of its `Package:`. Use the same commit for every call with the same input.
 - For an existing experiment, read its `options.json`, `runs.jsonl`, `notes.md`, `comparison.md` and `findings.md`. If only findings are open, continue with Phase 6.
@@ -60,7 +60,7 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
   - **Solutions**: a decision the runs make differently because a convention leaves it open, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
-- If the experiment says something about a question of `questions.md`, add its evidence and update the answer, as described there.
+- Update each question of `docs/questions.md` the experiment says something about, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
 - Check the experiment's folder for private content, such as in the final message or a denied tool call in `results/`, since the repository is public. Then commit it.
@@ -76,4 +76,3 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 - Present the findings of the experiment. If there are none, say so.
 - Recommend whether to take over a tested change, as described in `## Comparing options` of `README.md`.
-- If the experiment answers the question of an entry in `ideas.md`, remove the entry.
