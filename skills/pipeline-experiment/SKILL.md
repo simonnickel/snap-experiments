@@ -34,27 +34,28 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 - After a run was interrupted or resumed by hand, write the bundles again with the `bundle` command of the script.
 - Read the result of each run and, from its branch without a checkout, `metrics.md` and `4-handover.md`.
-- Write `comparison.md`, with the settings of each option as recorded in `runs.jsonl` and for each of its runs the values below. Keep the existing entry of a run whose clone no longer exists.
+- Write `measures.md` with `scripts/evaluate.py` of this skill and let it prepare the solutions in a temporary folder, as its docstring describes. Name the runs to leave out: those `inputs/README.md` describes in `## Checking a run` and resumed ones, whose result does not hold the whole cost.
+- Write `comparison.md`, with a link to `measures.md`, the settings of each option as recorded in `runs.jsonl` and for each of its runs the values below. Keep the existing entry of a run whose clone no longer exists.
   - The input, the commits, the version of Claude Code and the branch.
-  - The cost, from its result. If the result is empty or the run was resumed, take the cost from `metrics.md` and state its unit, which differs.
-  - The time, the findings and iterations of each stage, and the models, the efforts and the share of the cost of the make, review (including `check`) and resolve steps and the main session, from `metrics.md`.
+  - The models and the efforts of its steps, from `metrics.md`.
   - The result of each check of its input, from `## Checks` of a prepared input or from `notes.md`, checked against its change as described in `inputs/README.md`. For a flawed idea, its documents and the final message in its result count as well.
   - The checks left to the user, from `4-handover.md`.
   - The learnings, from `4-handover.md`.
   - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `inputs/README.md`.
-- Let a subagent review the change of each run that is not left out, code and written content, by the criteria of `snap/docs/conventions/review.md`.
-  - Give it only the idea, the diff and a copy of the package with the change, without `docs/todo/` and the history, and tell it not to read this repository, since these can reveal the option.
-  - Confirm each problem by a test or against the source, then check the other runs of the input for it.
-  - Add the confirmed problems to `comparison.md`, those of style apart from the rest.
+- Let a subagent review each solution, code and written content, by the criteria of `snap/docs/conventions/review.md`. Give it only the idea and the folder of its solution. It also reports the decisions of the solution on behavior, API, tests and documentation.
+- Then let a subagent per input compare its solutions, starting from their reviews. It reports where they differ and what follows from it for someone who uses or maintains the code, and checks each problem in all of them.
+- Tell these subagents not to read this repository, since it can reveal the option.
+- Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, and keep problems of style apart from the rest.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
 - Record the answer in `notes.md`.
 
 ## Phase 4: Record
 
-- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `comparison.md` and from the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
+- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `comparison.md` and the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
   - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and steps that cost more than they bring, such as a review without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
+  - **Solutions**: a decision the runs make differently because a convention leaves it open, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
