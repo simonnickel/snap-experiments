@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure. The item `scoped-override` went through all four stages and is committed. All 35 tests pass with `xcodebuild` on macOS.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-25-self-review/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-25-self-review/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check:\n\n> A test or a preview can now override a dependency for the duration of a closure:\n>\n> ```swift\n> Dependencies.withOverride(\\.service) { ServiceTest() } operation: {\n>     ...\n> }\n> ```\n>\n> - **API**: `Dependencies.withOverride` takes a key path, a factory and a synchronous or asynchronous closure. A second pair of overloads takes the factory as `onMainActor`, for types isolated to `@MainActor`. Each returns the value of the closure and passes on its error. As with the existing overrides, use in `.live` traps.\n> - **During the closure**: every dependency is built anew with the override in effect, including one that was already cached and uses the overridden one.\n> - **After the closure**: the override ends, also after a throw. The instances cached before apply again, and those built during the closure are dropped from the container. An `override`, an `overrideResettingAll` or a `reset()` called during the closure keeps its effect.\n> - **How it works**: the container keeps a list of active scopes, each with its own cache on top of the existing state. The start and the end of a scope change `overrideVersion`, so a resolve that is still building does not leave a stale instance.\n> - **Changes to existing code**:\n>   - `reset()` clears instances and overrides in one step instead of two, so a resolve on another thread cannot cache an instance of a dropped override in between.\n>   - The internal `OverrideScope` is renamed to `Invalidation`, since \"scope\" now names a scoped override.\n> - **README**: describes the usage, which override to use when and the limits. Two statements in `## Limitations` now have an exception for scoped overrides: that a key path has one instance for the lifetime of the container, and that tests have to call `Dependencies.reset()` between them. It also states that tests must not run at the same time.\n> - **Tests**: a new suite nested in `DependenciesTests` covers the behavior. The existing tests are unchanged and pass.\n> - **Ideas**: three ideas are added to `## Unreviewed` of `ideas.md`: \"Tests with `swift test`\", \"Release instances outside the lock\" and \"Tests for the traps\".\n\n## Open points\n\n- **Open findings**: none, in the Handover stage or any other.\n- **Preview not checked on screen**: no preview was shown in Xcode. The handover has a sample to try in the demo project, as an optional check.\n- **`swift test` fails**: it stops with \"Override is not allowed!\". The start commit fails the same way, so this change did not cause it.\n- **Import not approved**: a session started in the worktree gets the skills of SNAP without its instructions until you run `/snap-setup-project` and allow the import.\n- **Leftover files**: a safety check blocked a subagent from deleting its temporary files. `mut/`, `exe/` and some `*.py` scripts remain in `/private/tmp/snap-run-8834e0f5/claude-501/`, and the subagent reports they are safe to delete.\n\n## Learning for you to decide\n\nFour of the seven Plan findings were a requirement or a part of the approach that no check covered. The author's own review did not catch them. The handover proposes that `## Approach` of `snap/agents/workflow/pipeline/stages/2-plan.md` asks to go through each requirement and each part of the approach, and to name the check that fails without it.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 6 | 1 (limit, unreviewed) | 5 | 4m 09s | 392k (16%) | 0 |\n| Plan | 6 | 1 (limit, unreviewed) | 7 | 8m 17s | 563k (23%) | 3 (Bash) |\n| Execution | 5 | 1 (limit) | 4 | 10m 45s | 771k (31%) | 7 (Bash) |\n| Handover | 5 | 1 (limit) | 2 | 3m 01s | 432k (18%) | 0 |\n| Main session | – | – | – | – | 291k (12%) | 0 |\n| **Total** | 22 | 4 | 18 | 27m 55s | 2.4M (100%) | 10 (Bash) |\n\n\"Unreviewed\" means that the fix of the last finding in the Task and Plan stages was not reviewed again.",
+  "permission_denials": [],
+  "total_cost_usd": 10.297866999999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 340,
+      "outputTokens": 152885,
+      "cacheReadInputTokens": 12559855,
+      "cacheCreationInputTokens": 890979,
+      "webSearchRequests": 0,
+      "costUSD": 10.297866999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 51610,
+      "cacheCreationEphemeral5mInputTokens": 800332,
+      "cacheCreationEphemeral1hInputTokens": 90647,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

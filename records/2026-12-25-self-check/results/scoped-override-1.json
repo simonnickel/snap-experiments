@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "done",
+  "permission_denials": [],
+  "total_cost_usd": 2.2288728000000004,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 80,
+      "outputTokens": 23788,
+      "cacheReadInputTokens": 2091979,
+      "cacheCreationInputTokens": 223533,
+      "webSearchRequests": 0,
+      "costUSD": 2.2288728000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7115,
+      "cacheCreationEphemeral5mInputTokens": 151289,
+      "cacheCreationEphemeral1hInputTokens": 72244,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
