@@ -183,7 +183,7 @@
 - **Location**: `Dependencies+Container.swift` of `snap-dependencies`
 - **Problem**: The cache lookup casts a missing instance with `as? Dependency`, which succeeds with `nil` for an optional type. Neither the definition nor an override is ever built. `scoped-override-11` recorded it as an idea, and a test in `probe/` confirms it for the start commit.
 - **Suggestion**: Add it as an idea to `snap-dependencies`.
-- **Resolution**: open
+- **Resolution**: Fixed. Added to the TODO list of `snap-dependencies` as the item `optional-dependencies` instead of an idea, so it holds the cause and the tried fix.
 
 ### 1.23 How to test a `Layout` is not documented
 
