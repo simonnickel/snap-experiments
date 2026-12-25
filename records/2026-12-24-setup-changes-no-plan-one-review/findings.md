@@ -134,7 +134,7 @@
 - **Location**: `inputs/flow-layout.md`
 - **Problem**: All 16 runs pass every check, and none introduces a problem. The input only shows differences in cost and in how large the change gets, 4 to 96 lines.
 - **Suggestion**: Keep it to measure cost. For questions about quality, use a second input with design decisions instead. The rounding problem is no useful check, since the start commit has it and the idea does not name it.
-- **Resolution**: open
+- **Resolution**: Rejected. The input shows whether the effort fits a small change, and the size of the changes differed. Phase 1 of the skill now asks whether a measure had room to improve in earlier experiments, which rules out this input for a question about quality. Reconsider when the runs of an experiment differ neither in cost nor in size.
 
 ### 1.17 The check of a release in `deinit` is the only one that separates runs
 
@@ -312,7 +312,7 @@
 - **Location**: `inputs/flow-layout.md`
 - **Problem**: In 9 of 16 runs, a review of the task found that this case is not mentioned or that leaving it out is not recorded as a decision.
 - **Suggestion**: Leave the idea as it is, so later runs stay comparable, and name the case as a known gap that the Task stage should close.
-- **Resolution**: open
+- **Resolution**: Rejected. An input should have a question that its idea does not mention, and the checks cover this one.
 
 ### 2.12 A scoped override inside of a factory never ends, and 5 runs do not document it
 
