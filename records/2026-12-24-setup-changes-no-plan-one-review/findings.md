@@ -245,7 +245,7 @@
 - **Location**: `snap/docs/todo/ideas.md`, "Findings not worth a fix"
 - **Problem**: The reviews of all runs recorded 356 findings and doubted 209 of them. Only 2 were rejected. The last experiments showed the same.
 - **Suggestion**: Add the numbers to the idea.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the numbers of all experiments to the idea.
 
 ### 2.4 Reviews of the handover mostly correct the learnings
 
