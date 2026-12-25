@@ -19,7 +19,7 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
 - For a new experiment:
   - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
   - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
-  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional serious or medium problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs.
+  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional serious or medium problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs, and that a measure that has to improve had room for it in earlier experiments.
   - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
   - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
 - For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `docs/experiment-design.md`.
@@ -56,7 +56,7 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
 - Tell all of these subagents not to read this repository, since it can reveal the option.
 - Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
-- Record the answer in `notes.md`.
+- Record the answer in `notes.md`, with its certainty as described in `## Comparing options` of `docs/experiment-design.md`.
 
 ## Phase 4: Record
 

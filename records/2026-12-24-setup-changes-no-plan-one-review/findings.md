@@ -10,7 +10,7 @@
 - **Location**: `notes.md`, `### Question 1`
 - **Problem**: The setup counts as improved if a measure is clearly better for both inputs. For `flow-layout`, every run of `before` and `baseline` has no problem outside of the checks, and only one of 8 has a part that can be removed unnoticed. Two of the three measures could therefore not improve there. The last experiment had shown that `flow-layout` hardly leads to problems.
 - **Suggestion**: Check the rule against the results of earlier experiments before the runs, for each measure and input. Alternatively, let a measure that is at its best value for both options not count against an improvement.
-- **Resolution**: open
+- **Resolution**: Fixed in Phase 1 of the skill, which asks whether a measure had room to improve in earlier experiments.
 
 ### 1.2 One expensive run can decide which option is cheaper
 
@@ -19,7 +19,7 @@
 - **Problem**: `flow-layout-13` cost 9.74 USD and the other three runs of its option 4.53 to 6.59. With it, `one-review` is cheaper by the rule (21% ± 9%), without it, it is not (12% ± 8%). The rule compares means, and with 4 runs one outlier in the baseline moves the result of every option.
 - **Suggestion**: Let `evaluate.py` also state whether the result holds without any single run, and call an option cheaper only if it does.
 - **Doubt**: A run that costs much more is a real result of the option, so leaving it out favors the baseline.
-- **Resolution**: open
+- **Resolution**: Fixed by a rule that the answer names a result that depends on one run. `evaluate.py` was not changed, since the saving and its standard error already show it: 21% is just above the limit of 18%. The result changes without any one of 4 runs, not only without the most expensive one.
 
 ### 1.3 A wrong comment counts as much as a crash
 

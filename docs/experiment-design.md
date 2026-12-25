@@ -38,6 +38,8 @@ The skill, its script and the inputs should make these types possible. They are 
 - An experiment only leads to findings. A change to `snap/` made for it is a prototype and is not merged. One that wins is taken over as a change of its own, with the record as evidence.
 - The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
 - With equal results, an option is cheaper when its saving, as the mean over all inputs, is more than twice the standard error of that saving. A smaller one can be chance. The saving of an input is measured in percent of the mean cost of its baseline, so each input has the same weight. Name an input for which the option costs more.
+- Overlapping ranges do not show that two options are equally good. The answer states what the number of runs could not show.
+- A result that depends on one run is uncertain, such as a single failed check or a saving just above the limit. The answer says so.
 
 ## Judging a result
 

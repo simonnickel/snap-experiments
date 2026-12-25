@@ -18,7 +18,7 @@
 - **Location**: `notes.md`, `## Deciding results`
 - **Problem**: The quality counts as kept when the ranges do not separate. With 4 runs each, that also holds for an option with a higher mean, as here. The rule can find a clear loss, but does not show that two options are equally good.
 - **Suggestion**: Name the largest loss to accept before the runs, and state in the answer whether the runs could have shown it.
-- **Resolution**: open
+- **Resolution**: Fixed by a rule that the answer states what the number of runs could not show. Naming the largest loss to accept was left out, since such a limit would be arbitrary.
 
 ### 1.3 The self-review misses the same kinds of problems as the first version
 
