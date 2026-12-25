@@ -17,6 +17,7 @@ extension Dependencies {
     var hE: HBox { HBox("default") }
     var hF: HBox { HBox("default") }
     var hG: HBox { HBox("default") }
+    var hH: HBox { HBox("default") }
     var hInner: HBox { HBox("default") }
     var hOwner: HOwner { HOwner() }
     var hMain: HMain { MainActor.assumeIsolated { HMain("default") } }
@@ -64,6 +65,21 @@ func get<V: Sendable>(_ k: KeyPath<Dependencies, V>) -> V { @Dependency(k) var x
         g.go.signal()
         #expect(g.done.wait(timeout: .now() + 10) == .success, "The resolve in flight does not end")
         #expect(get(\.hG).v == "default")
+    }
+    @Test func overlapping() {
+        let secondStarted = DispatchSemaphore(value: 0), firstEnded = DispatchSemaphore(value: 0), secondEnded = DispatchSemaphore(value: 0)
+        Dependencies.withOverride(\.hH, with: { HBox("1") }) {
+            _ = get(\.hH)
+            DispatchQueue.global().async {
+                Dependencies.withOverride(\.hH, with: { HBox("2") }) { secondStarted.signal(); _ = firstEnded.wait(timeout: .now() + 10) }
+                secondEnded.signal()
+            }
+            // A design can also let the second closure wait until this one ends.
+            _ = secondStarted.wait(timeout: .now() + 5)
+        }
+        firstEnded.signal()
+        #expect(secondEnded.wait(timeout: .now() + 10) == .success, "The second closure does not end")
+        #expect(get(\.hH).v == "default")
     }
     @MainActor @Test func mainActor() {
         let v = Dependencies.withOverride(\.hMain, onMainActor: { HMain("o") }) { get(\.hMain).v }

@@ -142,7 +142,7 @@
 - **Location**: `inputs/scoped-override.md`, `## Checks`
 - **Problem**: It is the only check any of the 32 runs failed, 2 of them. `scoped-override-9` and `-13` found that an optimized build can bring the crash back.
 - **Suggestion**: Keep the check, and run its test in an optimized build as well.
-- **Resolution**: open
+- **Resolution**: Fixed. `docs/inputs.md` asks to run the test in a release build as well, and states how.
 
 ### 1.18 No check covers closures that overlap
 
@@ -150,7 +150,7 @@
 - **Location**: `inputs/scoped-override.md`, `## Checks`
 - **Problem**: In `scoped-override-9`, `-12`, `-13` and `-15`, an override can stay for good after closures that overlap without being nested. The idea asks for the opposite. All four state that overlaps are not supported, and only `-9` and `-13` name the consequence.
 - **Suggestion**: Add a check that no override stays after overlapping closures, or that the documentation states it.
-- **Resolution**: open
+- **Resolution**: Fixed by a check and the test `overlapping`. The test fails for the four runs and passes for the other 16 of this experiment and of `2026-12-25-self-review`. `scoped-override-12` and `-15` would fail the check, since their documentation does not say that an override can stay.
 
 ### 1.19 The tests of the checks assume the name of the function
 
@@ -158,7 +158,7 @@
 - **Location**: `inputs/checks/ScopedCheckTests.swift`
 - **Problem**: `scoped-override-11` adds the feature as `override(_:with:during:)`, so the tests did not compile until their calls were renamed.
 - **Suggestion**: Call the function through one helper at the top of the file, so only one place has to be adjusted.
-- **Resolution**: open
+- **Resolution**: Rejected. Replacing the name in the two files was enough to run the tests for `scoped-override-11`, and `docs/experiment-design.md` already says to adjust it. Reconsider when the API of a run needs more than another name.
 
 ### 1.20 Runs of the same setup choose between a small fix and a rewrite
 

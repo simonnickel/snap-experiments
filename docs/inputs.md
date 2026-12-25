@@ -14,7 +14,7 @@ Each file of [inputs/](../inputs/) holds one change:
 
 - `FlowCheckTests.swift` for `flow-layout` needs `SnapStyleViews` as a dependency of the test target.
 - `ScopedCheckTests.swift` for `scoped-override` runs alone, with `-only-testing:SnapDependenciesTests/ScopedCheck`. Next to the tests of the package its asynchronous test fails, since those reset the shared container.
-- `DeinitCheckTests.swift` for `scoped-override` needs `ScopedCheckTests.swift` for its helpers.
+- `DeinitCheckTests.swift` for `scoped-override` needs `ScopedCheckTests.swift` for its helpers. Run it in a release build as well, with `-configuration Release ENABLE_TESTABILITY=YES`, since the compiler can release an instance earlier there.
 
 ## Choosing inputs
 
