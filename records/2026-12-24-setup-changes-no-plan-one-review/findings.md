@@ -60,7 +60,7 @@
 - **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 2: Run`
 - **Problem**: All 32 runs finished, for 253 USD over three windows of the limit. Each call started only after `claude -p "/usage"` showed enough left, and one call waited for the reset. The last experiment lost six runs without this. With `parallel` 4, a call used 13 to 16% of a window for `flow-layout` and 24 to 27% for `scoped-override`.
 - **Suggestion**: Add the check before each call to the phase, with these numbers as a first estimate.
-- **Resolution**: open
+- **Resolution**: Fixed. The phase checks the limit before each call. The numbers stay in `notes.md`, where the phase looks for them.
 
 ### 1.8 The clones nearly filled the disk
 

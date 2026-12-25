@@ -6,6 +6,8 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 `scripts/experiment.py` of this skill starts the runs. Its docstring describes the experiment's folder, its options, the clone and the bundle of a run, what a run does and can access, and how a change to the pipeline is tested.
 
+When the user asks for an unattended experiment, ask at once for missing inputs or a missing number of runs, since they decide the cost. Then work through Phases 1 to 4 without asking: the request is the confirmation to start the runs. Take the simplest sensible choice for each open decision and record it in `notes.md`.
+
 ## Phase 1: Gather context
 
 - Take the experiment's name, the inputs of its runs and the number of runs per option from the arguments. Ask the user for what is missing.
@@ -28,7 +30,11 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 - Present the question, the deciding result, the options, the inputs, the number of runs and the estimated cost from earlier runs of the same inputs with the same model and effort, or state that the cost is unknown.
 - Ask the user to confirm before starting, since every run is a full pipeline run.
 - For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `docs/experiment-design.md`.
-- Start the script in the background, with one call per input, one after the other. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load. Then report when the last one ends, with the runs that have a problem.
+- Start the script in the background, in rounds: one call per input with `--runs 1`, one after the other, then the next round. Every input then has the same number of runs when the experiment ends early. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load.
+  - After the first round, check that each option did what it should. Fix a broken setup before continuing, and leave out the runs it affected.
+  - After each round, update the progress in `notes.md`, with the share of the usage limit each call took, so another session can continue from it.
+  - After the last round, report the runs that have a problem.
+- Before each call, check with `claude -p "/usage"` that the session limit and the weekly limit cover it, estimated from the earlier calls in `notes.md` of this or another experiment. Otherwise wait for the reset in the background. Keep enough of the limit for Phases 3 and 4.
 - When the usage limit stops a call, let its background command wait for the reset before it ends, since this session cannot work until then either. Then leave out the interrupted runs and start the missing ones again, without asking.
 
 ## Phase 3: Compare
