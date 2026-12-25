@@ -53,13 +53,14 @@ argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
 
 ## Phase 4: Record
 
-- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `comparison.md` and the final message, `metrics.md` and the findings files of the stages of each run. Read a transcript only where they point to a problem.
+- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `comparison.md`, the output of `scripts/sources.py` of this skill and the final message and `metrics.md` of each run. Read a findings file of a stage or a transcript only where they point to a problem.
   - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and steps that cost more than they bring, such as a review without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
   - **Solutions**: a decision the runs make differently because a convention leaves it open, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
+- Compare `findings.md` with the output of `scripts/sources.py` again, entry by entry and not from memory. Add what it lacks, and tell the user which kinds of entries you left out and why.
 - Update each question of `docs/questions.md` the experiment says something about, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
