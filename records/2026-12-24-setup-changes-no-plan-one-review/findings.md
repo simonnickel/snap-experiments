@@ -35,7 +35,7 @@
 - **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 3: Compare`
 - **Problem**: The review of `scoped-override-6` did not report its crash at the end of the closure. The check of the input and the comparison both found it. Most rows of the comparison were named by the reviews of only a few of the solutions that have the problem.
 - **Suggestion**: Keep the step that checks each problem in every solution. It is worth more than a more thorough single review.
-- **Resolution**: open
+- **Resolution**: Fixed. The skill keeps the step that checks each problem in every solution.
 
 ### 1.5 The removal of parts depends on how finely a tester splits them
 
@@ -44,7 +44,7 @@
 - **Problem**: Subagents tested the same kinds with a different number of parts, which gave one solution 5 unnoticed kinds and others 1 or 2. After the parts were fixed, each solution was tested again, and the others had 2 or 3. Two edits for `reset()` did not remove anything and had to be repeated.
 - **Suggestion**: When the measure is used again, list the parts per kind before the first solution is tested, let one subagent test all solutions of an input and let it show for each unnoticed edit that the behavior is gone.
 - **Doubt**: It is the most expensive measure of this experiment and did not separate the options.
-- **Resolution**: open
+- **Resolution**: Rejected, since the measure was expensive and did not separate the options. Reconsider when it is used again.
 
 ### 1.6 Solutions of later rounds cannot be added to a blind comparison
 
@@ -167,7 +167,7 @@
 - **Problem**: The new setup asks for simpler solutions. `baseline` made the 4-line fix of `flow-layout` in each run, but `no-plan` and `one-review`, which have the same conventions, rewrote the layout in 4 of 8 runs. `before` did so in 1 of 4. The rewrite removes a rounding problem that the small fix leaves, so neither is clearly better.
 - **Suggestion**: None for the conventions. It shows that the small fix is not an effect of the changed instructions alone.
 - **Doubt**: The numbers are too small to say whether the Plan stage or a second review leads to the smaller fix.
-- **Resolution**: open
+- **Resolution**: Rejected, since the finding calls for no change.
 
 ### 1.21 An optimized build can release a value while the lock is held
 
@@ -216,7 +216,7 @@
 - **Location**: `snap/docs/conventions/swift.md`, `## Testing`
 - **Problem**: `scoped-override-7` and `-8` name it. No run tests that an override outside of tests and previews stops the process, so its removal is unnoticed in each run that was tested.
 - **Suggestion**: State that a trap is exempt, or how it is tested. `scoped-override-8` tried exit tests in two ways and found neither to work.
-- **Resolution**: open
+- **Resolution**: Rejected, since only a few functions of the suite can stop the app and the exit tests tried in one run did not work. Reconsider when there is a simple way to test it.
 
 ## Review 2
 
@@ -304,7 +304,7 @@
 - **Location**: `skills/pipeline-experiment/scripts/experiment.py`, access of a run
 - **Problem**: 20 commands were denied in 16 runs, and no run stopped. 9 came from the classifier of the auto mode, mostly for long commands that only read. Most others are `diff -`, which the sandbox does not allow.
 - **Suggestion**: Allow what `diff -` needs in the sandbox, if that is possible without wider access.
-- **Resolution**: open
+- **Resolution**: Rejected, since no run stopped and wider access is the greater risk. Reconsider when a denied command stops a run.
 
 ### 2.11 The idea of `flow-layout` leaves out the case without a proposed width
 
@@ -345,7 +345,7 @@
 - **Location**: `snap/docs/conventions/naming.md`
 - **Problem**: `scoped-override-1`, `-3`, `-5` and `-14` used "Scope" next to the existing `OverrideScope`, which means something else. A review found it each time.
 - **Suggestion**: Ask to check whether a term already names another concept in the same part of the code.
-- **Resolution**: open
+- **Resolution**: Rejected, since the reviews found it each time. Reconsider when it reaches a finished change.
 
 ### 2.16 Rules for a custom `Layout`, for warnings and for platforms are missing
 
@@ -362,7 +362,7 @@
 - **Problem**: `flow-layout-11` asks whether new lines follow the conventions in a file that deviates from them. In `scoped-override-13` and `-15`, reviews flagged two sentences joined with a comma, which `writing-style.md` can be read to allow.
 - **Suggestion**: State that new lines follow the conventions and other lines stay as they are, and that a comma does not join two full sentences.
 - **Doubt**: Few runs support either.
-- **Resolution**: open
+- **Resolution**: Rejected, since few runs support either rule. Reconsider when more runs show the same gap.
 
 ### 2.18 Ideas of the runs that are not in the TODO list
 

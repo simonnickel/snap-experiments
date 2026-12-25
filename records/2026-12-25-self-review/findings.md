@@ -10,7 +10,7 @@
 - **Location**: `options.json`, `self-review`
 - **Problem**: The option adds a self-review and new review criteria. The runs cost 2.36 USD more than `one-review`, of which the self-reviews themselves are less than half. Whether the criteria cause the rest, or bring a benefit without the self-review, stays open.
 - **Suggestion**: Test the criteria alone and with the self-review as two options.
-- **Resolution**: open
+- **Resolution**: Rejected, since both parts were taken over and a separate test is not worth its cost now. Reconsider before one of them is removed.
 
 ### 1.2 Overlapping ranges are easy to reach
 
@@ -84,4 +84,4 @@
 - **Problem**: Over 12 runs of three options, the first review of the handover found no serious problem in any of three ratings and 1 to 5 medium ones of 17, mostly about inaccurate learnings. It takes about 6% of a run, without resolving and checking its findings.
 - **Suggestion**: Try a self-review instead of the fresh review for this stage. Keep the fresh review of the plan, which found the most serious problems.
 - **Doubt**: The ratings come from one input. One to three of the medium problems were found after a self-review, so it does not replace the review completely. A wrong summary misleads the user at the point where they decide about the change.
-- **Resolution**: open
+- **Resolution**: Rejected. The fresh review stays, since a wrong summary misleads the user when they decide about the change. Reconsider when the findings files of real items show only minor problems for this stage.
