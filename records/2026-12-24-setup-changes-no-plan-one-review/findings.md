@@ -110,7 +110,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/1-task.md`, `## Approach`
 - **Problem**: `scoped-override-2`, `-4`, `-8`, `-12` and `-13` name it as a learning, as two runs of the last experiment did. In at least 15 of the 16 runs, the first review of the task found that an existing override or a reset in the closure is not covered or contradicts another requirement. What applies when a factory calls the new function was only found in later stages.
 - **Suggestion**: Ask in the Task stage for the interaction with the existing features it touches, including nested, repeated and concurrent use.
-- **Resolution**: open
+- **Resolution**: Fixed in general terms instead of naming kinds of use. The Task stage asks to prefer one rule that covers several situations over a requirement for each of them. The criterion "Uncovered situation" asks for the ones that are left out.
 
 ### 1.14 An accepted limit does not reach the documentation for users
 
@@ -271,7 +271,7 @@
 - **Location**: `snap/agents/workflow/resolving-findings.md`, `## Resolve`, and `stages/1-task.md`, `## Approach`
 - **Problem**: In `scoped-override-12`, a fix introduced a race that the check after it found. In `scoped-override-1`, 3 of 5 findings of the task are requirements that contradict each other, one of them added by a fix. In `scoped-override-15`, a fix repeated a problem of wording that an earlier finding had named.
 - **Suggestion**: Ask for a check of the fix against the rest of the subject, and of the requirements against each other.
-- **Resolution**: open
+- **Resolution**: Fixed for the requirements. The Task stage asks to prefer one rule that covers several situations over a requirement for each of them. A fix is already checked against the rest of the subject after each review.
 
 ### 2.7 A plan misses documentation that the change makes wrong
 

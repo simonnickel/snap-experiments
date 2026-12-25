@@ -34,7 +34,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/1-task.md`, `## Approach`
 - **Problem**: In all four runs, the review of the task found requirements that contradict each other, or a gap between them, for nested or overlapping closures, an override or a reset in the closure. The added criterion for an uncovered situation did not prevent it. `scoped-override-2` names it as a learning. It is the same problem as 1.13 of the last experiment.
 - **Suggestion**: Ask in `## Approach` to check requirements on the same state against each other in combined situations, and to prefer one rule over one requirement per situation.
-- **Resolution**: open
+- **Resolution**: Fixed with the second part of the suggestion. The Task stage asks to prefer one rule that covers several situations over a requirement for each of them. A check of the requirements against each other was left out, since the authors already reviewed them for contradictions without finding these.
 
 ### 1.5 Trying out faulty variants finds gaps in the tests
 
