@@ -287,7 +287,7 @@
 - **Location**: `snap/agents/workflow/pipeline/pipeline-overview.md`, `### Research`
 - **Problem**: In `flow-layout-13`, the scripts of two research files read the current source, so repeating them after the change gives other results. Reviews in four more runs asked for measurements or trials that can be repeated.
 - **Suggestion**: Ask for the commit the results belong to.
-- **Resolution**: open
+- **Resolution**: Rejected. Both files state that they measured before the change, and `metrics.md` names the start commit. A review of the run got the same results with it. The existing rule already asks for research that can be repeated. Reconsider when results cannot be repeated because their commit is unknown.
 
 ### 2.9 Unquoted patterns make commands fail in zsh
 
