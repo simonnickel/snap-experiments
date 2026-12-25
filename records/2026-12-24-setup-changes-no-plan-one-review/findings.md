@@ -237,7 +237,7 @@
 - **Location**: `snap/docs/todo/ideas.md`, "Formatting check"
 - **Problem**: The rule is in `formatting.md`, which every step loads, but the subagent that writes the code does not follow it. A review of the Execution stage found it in `flow-layout-3`, `-8`, `-9`, `-11` and `-12` and `scoped-override-1`, `-3`, `-6`, `-9`, `-12`, `-14` and `-15`.
 - **Suggestion**: Add the number to the idea. A tool that checks or fixes it in the Execution stage saves the reviews from it.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested. The idea also names the check of the commas as a first step that does not depend on its open questions.
 
 ### 2.3 Nearly every finding is fixed, also the doubtful ones
 
