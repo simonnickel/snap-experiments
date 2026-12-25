@@ -337,7 +337,7 @@
 - **Location**: `snap/docs/conventions/code-comments.md`, `## Content`
 - **Problem**: Reviews found it in `scoped-override-1`, `-11` and `-15`, in the first case only the third one. The existing override functions have the same gap.
 - **Suggestion**: Ask that the doc comment of a public function states when it traps.
-- **Resolution**: open
+- **Resolution**: Rejected as a rule, since only a few public functions of the suite can stop the app. The criterion "Undocumented limit" of the Execution stage covers it in a run. The doc comments of the existing override functions now state it.
 
 ### 2.15 A new name gives an existing term a second meaning
 
