@@ -44,7 +44,7 @@ If the quality holds but the cost does not, the self-review is no replacement. I
 
 ## Answer
 
-By the rule set before the runs, a self-review can replace the later fresh reviews: no run fails a check, the 3 to 5 problems overlap with the 2 to 5 of `baseline`, and it is cheaper by three times the standard error.
+**A self-review is worth adding, but it does not replace the later fresh reviews.** By the rule set before the runs it could: no run fails a check, the 3 to 5 problems overlap with the 2 to 5 of `baseline`, and it is cheaper by three times the standard error. The rule did not ask what the later reviews find, which decided against it.
 
 The rules count problems and do not weigh them. So the 148 findings of the first reviews were rated by severity afterwards: by the session that ran the experiment and by two subagents that did not know the options. The definition of the levels was refined in between. [severity.md](severity.md) holds the last rating, which is closest to the definition in [Severity](../../docs/experiment-design.md#severity).
 
@@ -61,5 +61,8 @@ All three agree on 116 of the 148 findings. They differ most in whether an undoc
 - **The self-review improves the output it reviews.** In each stage, the authors corrected real problems, not only wording: untested behavior, claims about a prototype that it had not shown, a missing decision and a wrong or missing statement in the README.
 - **The added criteria find serious problems.** Most or all serious findings of `self-review` came from them in every rating.
 - **The fresh review of the plan is the most valuable one**, over the 12 runs of the three options. It found 8 of 9, 10 of 12 and 10 of 23 serious problems. The review of the handover found none in any rating.
+- **Later fresh reviews still find serious problems.** For `scoped-override`, over the last three experiments, the second review found something in 14 of 14 plans and 20 of 22 executions, such as endless recursion and a crash that only an optimized build showed. The third one did in 10 of 20 executions. What they find after a self-review was not tested, since its runs had one fresh review per stage.
 
 The result is a positive sign with low certainty: one input, 4 runs, and a self-review that was tested together with the added criteria. `one-review` is 2.36 USD cheaper, and only the crash at the end of a closure, in none instead of one of 4 runs, speaks for the higher cost.
+
+The self-review and the added criteria were taken over into `snap/`, with the limits of the fresh reviews unchanged. This combination was not tested.

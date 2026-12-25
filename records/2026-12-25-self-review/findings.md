@@ -26,7 +26,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md` on `experiment/self-review`, `## Phase 1: Make`
 - **Problem**: The fresh review still found 13 to 16 problems per run, although both use the same criteria. 19 of the 58 fall under one the option added. In `scoped-override-1`, four of the seven findings of the plan were of kinds the author had just reviewed for. In `-1` and `-4`, trailing commas were still missing.
 - **Suggestion**: Keep the fresh review of each stage. Leave formatting to the idea "Formatting check" in `snap/docs/todo/ideas.md`.
-- **Resolution**: open
+- **Resolution**: Fixed. The self-review was added to the pipeline, and the fresh reviews keep their limits. Formatting is left to the idea.
 
 ### 1.4 Requirements contradict each other when situations are combined
 
