@@ -68,7 +68,7 @@
 - **Location**: `skills/pipeline-experiment/scripts/experiment.py`
 - **Problem**: A run leaves 0.4 to 0.6 GB behind. Together with the copies of the evaluation, 12 GB were left at times, and a full disk would have stopped the runs.
 - **Suggestion**: Let the script state the free space before a call and warn when it is low, or delete the build output of a finished run.
-- **Resolution**: open
+- **Resolution**: Rejected. Phase 5 of the skill deletes what the runs leave behind, and no run was lost. Reconsider when a full disk stops a run.
 
 ### 1.9 The runs without a Plan stage are cheaper and pass every check
 
