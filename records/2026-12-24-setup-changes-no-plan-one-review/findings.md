@@ -200,7 +200,7 @@
 - **Location**: `AGENTS.md` of `snap-dependencies`
 - **Problem**: 15 of the 16 runs of `scoped-override` name it as a learning, and the last one as an idea. Each run spends time to find out that `swift test` traps at the first override. The idea "Tests with `swift test`" covers it.
 - **Suggestion**: Do the idea, and start later experiments from the commit after it.
-- **Resolution**: open
+- **Resolution**: Fixed. `AGENTS.md` of `snap-dependencies` states the command and links to the idea, which stays open.
 
 ### 1.25 The rule about `GeometryReader` can be read in two ways
 
@@ -378,4 +378,4 @@
 - **Location**: `AGENTS.md` of `snap-dependencies` and `snap-style`
 - **Problem**: 21 calls in 15 runs failed since they named a scheme that does not exist, such as `SnapDependencies` instead of `snap-dependencies`. Neither package names its scheme.
 - **Suggestion**: State the test command with the scheme, together with 1.24.
-- **Resolution**: open
+- **Resolution**: Fixed. `AGENTS.md` of both packages names the scheme that has the tests.
