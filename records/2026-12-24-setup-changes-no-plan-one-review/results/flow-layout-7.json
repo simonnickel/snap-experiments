@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "`StyleFlowLayout` now places its first item at the top edge, whatever the item's width. All stages of the run are finished and committed, but not pushed or merged. All 82 tests pass on macOS and an iOS simulator.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-7/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-7/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now places its first item at the top edge for every width of the item.\n>\n> - **Cause**: the first item started a new line when it did not fit, although no line precedes it. This added `spacingV` above it. `placeSubviews` also counted `spacingH` for the first item and `sizeThatFits` did not, so an item that takes up the whole width was moved down without the reported height including it.\n> - **Fix**: in `StyleFlowLayout.swift`, `sizeThatFits` and `placeSubviews` start a new line only from the second item on. The conditions for all other items are unchanged, and so is the public API.\n> - **Effect on existing layouts**: the reported height becomes smaller by `spacingV` when the first item is wider than the layout or no width is proposed, because the empty gap at the top is gone. When the first item fits, the reported height stays the same and the content no longer extends beyond it.\n> - **Tests**: the new `StyleFlowLayoutTests.swift` renders the layout and compares item positions and size. For this, `SnapStyleTests` depends on `SnapStyleViews` in `Package.swift`. All 82 tests of the package pass on macOS and an iOS simulator.\n>\n> The task also added the idea \"Flow layout without a proposed width\" to `ideas.md`, a separate problem that this change does not fix.\n\n**Check for you**: whether existing uses of the layout look right, such as the \"StyleFlowLayout\" example in the demo app.\n\n## Open findings\n\nNone. The Task and Handover reviews found one problem each, and both are fixed.\n\n## Learning to decide on\n\n- **How to test the geometry of a layout is not documented.** 3 of the 6 failed test runs came from measurement problems: `ImageRenderer` proposes the size of its content again, and a `frame` centers a narrower layout. This would go into `## Testing` of the `AGENTS.md` of `snap-style`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 1 | 1m 50s | 212k (26%) | 0 |\n| Execution | 2 | 1 | 0 | 5m 44s | 271k (33%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 1m 22s | 209k (26%) | 0 |\n| Main session | – | – | – | – | 128k (16%) | 0 |\n| **Total** | 10 | 3 | 2 | 9m 47s | 820k (100%) | 0 |\n\nThe worktree setup reported that the import of the SNAP layers is not approved there. A new session in that worktree has the skills but not their instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 3.8207739999999992,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 144,
+      "outputTokens": 43176,
+      "cacheReadInputTokens": 3414425,
+      "cacheCreationInputTokens": 410271,
+      "webSearchRequests": 0,
+      "costUSD": 3.8207739999999992,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10527,
+      "cacheCreationEphemeral5mInputTokens": 336125,
+      "cacheCreationEphemeral1hInputTokens": 74146,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

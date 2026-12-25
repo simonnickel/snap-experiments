@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished: `Dependencies.withOverride` overrides a dependency only while a closure runs. All 31 package tests pass on macOS on the final state. The branch is not pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`. The code change is commit `b89c29a`.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-6/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary of the handover\n\n> `Dependencies.withOverride` overrides a dependency while a closure runs. When the closure returns or throws, the override is gone and the instances cached before are resolved again.\n>\n> ```swift\n> Dependencies.withOverride(\\.service) { ServiceTest() } perform: {\n>     // Resolves `ServiceTest`.\n> }\n> ```\n>\n> - **API** (`Dependencies.swift`): four public overloads, for a synchronous or an asynchronous closure and for a factory passed as `with:` or `onMainActor:`. They trap outside of `.preview` and `.test`, as the existing overrides do.\n> - **Container** (`Dependencies+Container.swift`):\n>   - Each scope caches its instances in a layer of its own on top of the earlier ones. Every dependency is built anew in the closure and reflects the override, while the earlier instances stay untouched below.\n>   - The overrides of a dependency are a list, of which the last entry applies. Ending a scope removes only its layer and its entry, and empties the layers of scopes that started later.\n>   - `reset()` clears the instances and the overrides in one step instead of two, so no instance built with an override can be cached in between.\n> - **Tests**: new tests cover the behavior during and after the closure, nested and overlapping scopes and calls of the existing API in the closure. The existing tests pass unchanged.\n> - **Documentation**: the README and the doc comments state when to use which override and the limits of a scope. The most relevant one is that the override applies to the whole process, so tests that resolve from the container have to run serialized with a test that uses it.\n> - **Known crash**: a factory or an initializer that calls `withOverride` while its dependency is built is called again without end and overflows the stack. The existing overrides have the same effect. This is documented as a limit instead of trapping with a clear message, since a build can continue on another thread, where a trap would not detect it reliably. See finding 5.1 in `3-execution-findings.md`.\n>\n> The README described one instance per `KeyPath` for the lifetime of the container. Now a dependency can resolve to a different instance while a scoped override is active, also one that is not overridden.\n>\n> The idea \"Test context in `swift test`\" was added to `ideas.md`, since every override traps there.\n\n## Open points\n\n- **Findings**: none are open in the Handover stage or any other. The fix for the last Task finding (2.1, overlapping scopes) was not reviewed again within that stage, because its loop had reached the limit.\n- **For you to check**: whether a scoped override behaves as documented in a rendered `#Preview`. A view created in the closure does not see the override for a `.lazy` dependency that its `body` reads. This follows from the closure ending first, but it was not tried.\n\n## Learnings to decide on\n\n1. **Compare the documentation with the accepted limitations.** The documentation twice missed a consequence that a decision had already recorded. This would add a step to `## Approach` of `snap/agents/workflow/pipeline/stages/3-execution.md`.\n2. **Derive a plan's verification from each requirement and each guarantee of its approach.** Three of the six Plan findings were requirements without a sufficient check. This would add a step to `## Approach` of `snap/agents/workflow/pipeline/stages/2-plan.md`.\n3. **State how to run the tests of this package.** Every override traps with `swift test`, so the tests only run with `xcodebuild`. This would go into `AGENTS.md` of `snap-dependencies`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 2m 29s | 283k (11%) | 2 (Bash) |\n| Plan | 8 | 2 (limit) | 6 | 6m 51s | 628k (23%) | 2 (Bash) |\n| Execution | 11 | 3 (limit) | 8 | 11m 21s | 929k (35%) | 5 (Bash) |\n| Handover | 4 | 1 (limit) | 3 | 2m 09s | 341k (13%) | 1 (Bash) |\n| Main session | – | – | – | – | 511k (19%) | 0 |\n| **Total** | 28 | 7 | 21 | 25m 36s | 2.7M (100%) | 10 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 11.310188999999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 428,
+      "outputTokens": 144764,
+      "cacheReadInputTokens": 14798440,
+      "cacheCreationInputTokens": 1021001,
+      "webSearchRequests": 0,
+      "costUSD": 11.310188999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41450,
+      "cacheCreationEphemeral5mInputTokens": 904833,
+      "cacheCreationEphemeral1hInputTokens": 116168,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

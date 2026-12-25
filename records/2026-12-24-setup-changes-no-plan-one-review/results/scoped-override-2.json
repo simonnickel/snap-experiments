@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with the new `Dependencies.withOverride`. All 37 tests pass on macOS in the final state.\n\n- **Branch**: `pipeline/scoped-override`, based on `859483d`. It is not pushed or merged.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree. It also lists the decisions to check.\n\n## Summary\n\n```swift\nlet result = Dependencies.withOverride(\\.service) { ServiceTest() } perform: {\n    // Resolves `ServiceTest`, also in dependencies that use `\\.service`.\n}\n```\n\n- **After the closure**: when it returns or throws, the container resolves as if the override had never been set. Instances cached before the closure come back.\n- **Variants**: the closure can be synchronous or asynchronous, and the factory can be plain or `@MainActor`. As with the existing overrides, using it outside `.preview` and `.test` traps.\n- **Several overrides**: they can be nested or overlap, and end in any order.\n- **Existing API in the closure**: `override`, `overrideResettingAll` and `reset()` take effect immediately and last beyond the closure.\n- **Extra fix, in its own commit**: these three calls crashed when they released an instance that resolves a dependency in its `deinit`. They no longer do.\n\nThese limits may surprise you:\n\n- **Previews**: a preview that renders after the closure has ended does not see the override.\n- **Concurrent code**: anything that resolves during the closure can see the override.\n- **Factories and `init`**: calling `withOverride` in a dependency's factory or `init` recurses until the stack overflows. The README says so.\n- **`swift test`**: it traps on any override, which is not new. Use `xcodebuild` with the scheme `snap-dependencies`. I added an idea for this to `ideas.md`.\n\n## Open findings\n\nNone. The last fixes to the task document were not reviewed again, because that stage reached its review limit.\n\n## Learnings for you to decide\n\nNone of these are applied:\n\n1. **Test command**: name the working test command in `AGENTS.md` of `snap-dependencies`.\n2. **Locks**: add a rule to `swift.md` to release removed objects only after a non-reentrant lock. The existing code had this crash, and the first plan repeated it.\n3. **Task stage**: have `1-task.md` ask how a feature interacts with existing state, the existing API and several uses at once. Five of the six Task findings were about this.\n4. **Tests**: extend the bug fix rule in `swift.md` to changed behavior whose failure would go unnoticed. Only reviews found three such gaps.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 6 | 2m 23s | 282k (10%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 12 | 9m 04s | 744k (26%) | 0 |\n| Execution | 11 | 3 (limit) | 6 | 13m 17s | 1.1M (37%) | 4 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 00s | 359k (12%) | 0 |\n| Main session | – | – | – | – | 432k (15%) | 0 |\n| **Total** | 28 | 7 | 25 | 29m 04s | 2.9M (100%) | 5 (Bash) |\n\nThe worktree setup also reported that the import of the SNAP instructions is not approved for this clone. A new session there would have the skills without the instructions until you run `/snap-setup-project`.",
+  "permission_denials": [],
+  "total_cost_usd": 12.148333400000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 406,
+      "outputTokens": 166137,
+      "cacheReadInputTokens": 14993552,
+      "cacheCreationInputTokens": 1096647,
+      "webSearchRequests": 0,
+      "costUSD": 12.148333400000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49762,
+      "cacheCreationEphemeral5mInputTokens": 982639,
+      "cacheCreationEphemeral1hInputTokens": 114008,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

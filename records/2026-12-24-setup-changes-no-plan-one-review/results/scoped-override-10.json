@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and committed on its branch, but not merged or pushed. All 31 tests pass with `xcodebuild` on macOS.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-10/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-10/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check\n\n## Summary (from the handover)\n\n> `Dependencies.withOverride` limits an override to a closure. Afterwards, whether the closure returns or throws, the dependencies behave as if the override had never been set.\n>\n> - **API** (`Dependencies.swift`): `withOverride(_:with:operation:)` and `withOverride(_:onMainActor:operation:)`, each for a synchronous and an asynchronous closure. They return the result of the closure and rethrow its error. Like the existing overrides, they trap outside of `.preview` and `.test`.\n> - **Container** (`Dependencies+Container.swift`): each running scoped override has a cache of its own, which starts empty.\n>   - In the closure, everything is built again on its first access, so dependent instances observe the override as well.\n>   - The earlier instances stay untouched below that cache and are back after the closure.\n>   - The end of a scoped override removes only that one, so closures can overlap and end in any order.\n> - **Existing API in the closure**: an override set with it stays after the closure. `reset()` also removes the running scoped overrides.\n> - **`reset()`**: it now clears instances and overrides in one locked step. This fixes two existing problems:\n>   - A resolve in flight could cache the value of an override that was being removed.\n>   - An instance that resolves a dependency in its `deinit` crashed when `reset()` released it.\n> - **Tests**: `DependenciesTests+ScopedOverride.swift` covers the scoped override, and `DependenciesTests.swift` the crash in `reset()`. The existing tests pass unchanged.\n> - **Documentation**: the README and the doc comments describe which override to use when, and the limitations.\n> - **TODO list**: `ideas.md` has two new ideas under `## Unreviewed`.\n>   - \"Release instances outside the lock\": a problem of `override` and `overrideResettingAll`, which `withOverride` does not have.\n>   - \"Trap on overrides in factories\": a factory that sets an override overflows the stack. This already happens with the existing overrides and applies to `withOverride` as well.\n\n## Open findings\n\nNone in the Handover stage or any other. The Task and Plan stages reached their review limit, so the fixes for their last findings (2.1–2.3 and 4.1) were not reviewed again.\n\n## For you to check\n\n- Whether the `#Preview` sample in `### Override for a closure` of the README shows the override when rendered. It was only compiled.\n\n## Learnings for you to decide\n\n1. **How to run the tests**: `swift test` traps at every override, because `ProcessInfo.isTest` is false there. The tests need `xcodebuild test -scheme snap-dependencies -destination platform=macOS`. This would go into `AGENTS.md` of `snap-dependencies`.\n2. **Release objects outside of a lock**: a `deinit` can run code that takes the same lock and crash. This would go into `## Concurrency` of `snap/docs/conventions/swift.md`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 7 | 2m 35s | 284k (11%) | 1 (Bash) |\n| Plan | 9 | 2 (limit, unreviewed) | 8 | 8m 33s | 700k (27%) | 4 (Bash) |\n| Execution | 8 | 3 | 6 | 10m 57s | 934k (35%) | 4 (Bash) |\n| Handover | 4 | 1 (limit) | 2 | 2m 05s | 339k (13%) | 0 |\n| Main session | – | – | – | – | 378k (14%) | 0 |\n| **Total** | 26 | 7 | 23 | 26m 17s | 2.6M (100%) | 9 (Bash) |\n\n## Setup notes\n\n- **SNAP import**: the worktree's setup reported that the import of the SNAP layers is not approved. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow it.\n- **Temporary files**: a safety check refused to delete some leftovers in `/private/tmp/snap-run-62da47b8/claude-501`: `readme-check/`, `reset-check/`, `edit.py`, `readme.py` and `live.log`. You can delete them.",
+  "permission_denials": [],
+  "total_cost_usd": 11.164272600000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 378,
+      "outputTokens": 151672,
+      "cacheReadInputTokens": 12416483,
+      "cacheCreationInputTokens": 1060863,
+      "webSearchRequests": 0,
+      "costUSD": 11.164272600000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 45462,
+      "cacheCreationEphemeral5mInputTokens": 946960,
+      "cacheCreationEphemeral1hInputTokens": 113903,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now stays at the top edge, whatever its width. The pipeline run finished all four stages, and everything is committed on the item's branch. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-14/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-14/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of a `StyleFlowLayout` is now placed at the top edge of the layout, whatever its width, so it no longer pushes the content beyond the reported height.\n>\n> - **Cause**: a first item that left less room than the horizontal spacing, or any first item without a proposed width, started a new line although no line preceded it. It was moved down by the vertical spacing, and depending on the case the reported height did not include that offset.\n> - **Fix**: in `StyleFlowLayout.swift`, `sizeThatFits` and `placeSubviews` start a new line only for an item that is not the first. The later items are distributed to the same lines as before, and the public API is unchanged.\n> - **Tests**: the new `StyleFlowLayoutTests` renders the layout and compares the position of each item and the reported size in ten cases. Seven of them fail without the fix. The test target now depends on `SnapStyleViews`.\n> - **Verification**: all tests pass on macOS. The package and its tests build for iOS without a new warning, but the tests were not run there.\n>\n> Two related problems were found and left unchanged. They are recorded in `ideas.md`:\n>\n> - **Flow layout without a proposed width**: each item is still on its own line when no width is proposed.\n> - **Flow layout with fractional widths**: rounding can still make the content extend beyond the reported height when a line exactly fills the proposed width.\n\n## Open findings\n\nThe Handover stage has no open findings, and neither do the other stages.\n\nThe worktree setup script reported that the import of the SNAP instructions is not approved there. A new session in that worktree would have the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings for you to decide\n\n1. **`metrics.py` counts scoped checks as full reviews.** It only recognizes the `**Scope**` and `**Source**` lines as list items, but the findings files write `**Scope**` without the dash. The full reviews were 1 for Task, 2 for Plan, 2 for Execution and 1 for Handover, not the numbers in the table below. The fix would go into `snap/agents/skills/snap-pipeline/scripts/metrics.py`, to accept both forms.\n2. **The convention on reading geometry is unclear.** `## Layout` in `snap/docs/conventions/swiftui.md` does not say whether `GeometryReader` is allowed without a `PreferenceKey`. This led to a doubtful finding in the Execution review.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 2 | 2 | 2m 10s | 212k (14%) | 2 (Bash) |\n| Plan | 7 | 4 | 2 | 8m 22s | 352k (24%) | 1 (Bash) |\n| Execution | 5 | 3 | 1 | 9m 59s | 361k (24%) | 0 |\n| Handover | 4 | 2 | 2 | 2m 23s | 270k (18%) | 0 |\n| Main session | – | – | – | – | 299k (20%) | 0 |\n| **Total** | 20 | 11 | 7 | 24m 46s | 1.5M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 6.4702806000000015,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 274,
+      "outputTokens": 73860,
+      "cacheReadInputTokens": 7354033,
+      "cacheCreationInputTokens": 644925,
+      "webSearchRequests": 0,
+      "costUSD": 6.4702806000000015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15064,
+      "cacheCreationEphemeral5mInputTokens": 546074,
+      "cacheCreationEphemeral1hInputTokens": 98851,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

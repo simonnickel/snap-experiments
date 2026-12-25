@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now sits at the top edge whatever its width, and the content stays within the reported height. All tests pass on macOS and on an iPhone simulator. The pipeline ran through the handover, and no stage has open findings.\n\n- **Branch**: `pipeline/flow-layout-first-item`, starting from `4f9c819`. It isn't pushed or merged.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-3/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-3/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever its width, and its content stays within the reported height.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when a line wraps, and both could wrap before the first item.\n> - **Fix**: Both methods use the new private function `frames(for:proposal:)`, which calculates the frame of each item relative to the origin of the layout. It never wraps the first item. `placeSubviews` only adds the offset of the bounds.\n> - **Also fixed**: When items filled a line exactly, rounding could make the last item wrap only when placed, so it ended below the reported height. The shared calculation rules this out.\n> - **Tests**: The new `StyleFlowLayoutTests` cover the first item, the wrapping and position of the following items, the reported size and the exact fit. `SnapStyleTests` depends on `SnapStyleViews` for them. All tests pass on macOS and on an iPhone simulator.\n> - **Unchanged**: The public API, and the layout when the first item leaves at least `spacingH` of free width, apart from the rounding case.\n>\n> The run added the idea \"Flow layout without a proposed width\" to [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-3/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/ideas.md), under `## Unreviewed`.\n\n## Findings\n\nThe Task and Execution stages reached their review limits (1 and 3 iterations). The last full Execution review still found one problem. It was fixed, and a check limited to that fix found nothing more.\n\n## Learning for you to decide\n\n- **Check new tests by breaking the code**: The Execution stage doesn't ask to confirm that tests fail when part of the rewritten code is removed.\n  - **Evidence**: Findings 3.1 and 5.1 were both such gaps, and 5.1 only came up in the last full review.\n  - **File**: It would add a step to `## Approach` of `snap/agents/workflow/pipeline/stages/3-execution.md`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 1 | 1m 54s | 216k (16%) | 1 (Bash) |\n| Execution | 10 | 3 (limit) | 4 | 19m 21s | 753k (54%) | 3 (Bash) |\n| Handover | 2 | 1 | 0 | 0m 53s | 192k (14%) | 0 |\n| Main session | – | – | – | – | 231k (17%) | 0 |\n| **Total** | 16 | 5 | 5 | 23m 29s | 1.4M (100%) | 4 (Bash) |\n\n## Worktree setup\n\nThe setup script reported that the import of the SNAP instructions isn't approved for this worktree. A new session there would have the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 6.184161600000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 228,
+      "outputTokens": 70502,
+      "cacheReadInputTokens": 6255338,
+      "cacheCreationInputTokens": 648113,
+      "webSearchRequests": 0,
+      "costUSD": 6.184161600000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13653,
+      "cacheCreationEphemeral5mInputTokens": 554254,
+      "cacheCreationEphemeral1hInputTokens": 93859,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

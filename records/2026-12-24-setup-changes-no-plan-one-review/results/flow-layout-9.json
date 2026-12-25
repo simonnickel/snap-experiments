@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now stays at the top edge, and the item has gone through all four stages of the pipeline.\n\n- **Branch**: `pipeline/flow-layout-first-item`, five commits from `4f9c819`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-9/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-9/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now keeps its first item at the top edge, whatever the width of the item, and the content stays within the reported height.\n>\n> - **Cause**: an item wrapped when it did not fit the line, even when no item preceded it. The first item then moved down by `spacingV`, and the reported height did not always include that spacing.\n> - **Fix**: `sizeThatFits` and `placeSubviews` in `Sources/5-Views/Container/StyleFlowLayout.swift` wrap an item only when it is not the first one. This also covers a layout without a proposed width, such as with `fixedSize()`.\n> - **Unchanged**: how later items wrap, and the public API.\n> - **Tests**: the new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` checks the item positions and the reported size, with and without a proposed width. For this, the test target in `Package.swift` depends on `SnapStyleViews`.\n>\n> All tests pass on macOS and on an iOS simulator. The tests fail when the condition is missing from either method.\n\n## Open findings\n\nNone. The Handover review had one finding, which is resolved and checked.\n\n## Setup of the worktree\n\nThe setup script reported that the import of the SNAP layers is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 1m 50s | 212k (17%) | 0 |\n| Plan | 2 | 1 | 0 | 5m 18s | 247k (19%) | 2 (Bash) |\n| Execution | 5 | 2 | 1 | 9m 09s | 381k (30%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 1m 32s | 211k (17%) | 1 (Bash) |\n| Main session | – | – | – | – | 216k (17%) | 0 |\n| **Total** | 15 | 5 | 4 | 19m 34s | 1.3M (100%) | 4 (Bash) |\n\n## Learning to decide\n\nHow to test a custom `Layout` is not documented. The plan had to compare three ways, and found that `ImageRenderer.proposedSize` gives wrong results. The handover proposes adding the approach of the new tests to `snap/docs/conventions/swiftui.md`:\n\n- Render with `ImageRenderer`.\n- Propose the width with a frame around the layout.\n- Read the frames with `onGeometryChange`.\n\nShould I add this to `snap/docs/conventions/swiftui.md`?",
+  "permission_denials": [],
+  "total_cost_usd": 5.5725208,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 218,
+      "outputTokens": 61512,
+      "cacheReadInputTokens": 5339309,
+      "cacheCreationInputTokens": 604697,
+      "webSearchRequests": 0,
+      "costUSD": 5.5725208,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11777,
+      "cacheCreationEphemeral5mInputTokens": 521343,
+      "cacheCreationEphemeral1hInputTokens": 83354,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

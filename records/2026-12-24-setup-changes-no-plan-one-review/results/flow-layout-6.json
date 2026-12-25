@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always sits at the top edge of the layout, and the reported height matches the placed content. All four pipeline stages are finished and committed on the item's branch. Nothing is pushed or merged.\n\n- **Branch**: `pipeline/flow-layout-first-item`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-6/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom `docs/todo/done/flow-layout-first-item/4-handover.md` in the worktree:\n\n> The first item of `StyleFlowLayout` is now always placed at the top edge of the layout, and the reported height matches the placed content.\n>\n> - **Cause**: the first item could trigger a line break although no line precedes it, which moved it down by `spacingV`. `placeSubviews` and `sizeThatFits` did this under different conditions, so the content could also extend beyond the reported height.\n> - **Fix**: in `Sources/5-Views/Container/StyleFlowLayout.swift`, both methods break a line only before an item that is not the first one. The other line breaks, the spacing and the public API are unchanged.\n> - **Tests**: the new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and checks its size and the position of every item. It covers first items that are slightly narrower than, as wide as and wider than the proposed width, a single item without a proposed width and the line breaks before other items. The test target in `Package.swift` depends on `SnapStyleViews` for this.\n> - **Verification**: the tests for the faulty cases failed before the fix, and all tests pass on macOS with it. The package and the tests build for the iOS Simulator, but the tests were not run there.\n> - **New ideas**: \"Flow layout without a proposed width\" and \"Missing imports in the list row\" in `ideas.md` hold problems found along the way that are out of scope.\n\n## Open findings and learnings\n\n- **Open findings of the Handover stage**: none. The Task and Handover stages reached their limit of one review iteration, also with nothing open.\n- **Learnings**: `4-handover.md` lists none.\n- **Worktree setup**: the setup script reported that the import of the SNAP instructions is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 2m 27s | 206k (17%) | 1 (Bash) |\n| Plan | 2 | 1 | 0 | 3m 01s | 201k (17%) | 0 |\n| Execution | 5 | 2 | 1 | 6m 53s | 413k (35%) | 1 (Bash) |\n| Handover | 2 | 1 | 0 | 0m 54s | 168k (14%) | 1 (Bash) |\n| Main session | – | – | – | – | 191k (16%) | 0 |\n| **Total** | 13 | 5 | 3 | 14m 34s | 1.2M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 5.184968600000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 186,
+      "outputTokens": 54398,
+      "cacheReadInputTokens": 4516523,
+      "cacheCreationInputTokens": 589524,
+      "webSearchRequests": 0,
+      "costUSD": 5.184968600000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10544,
+      "cacheCreationEphemeral5mInputTokens": 507744,
+      "cacheCreationEphemeral1hInputTokens": 81780,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

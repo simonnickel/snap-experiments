@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished: `Dependencies.withOverride(_:with:operation:)` overrides a dependency for the duration of a closure. All 29 tests pass, 20 of them new. Nothing was pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, four commits from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-3/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\nThe text of `## Summary` in `4-handover.md`:\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency for the duration of a closure. It has a variant for `@MainActor` factories and an asynchronous overload of both. It is public and traps outside of `.preview` and `.test`, as the existing overrides do.\n>\n> - **During the closure**: each scoped override adds a `Scope` with a cache of its own to the container. Every dependency is built again on its first access, so none holds the previous value.\n> - **After the closure**: the scope is removed with everything built in it, also when the closure throws. The overrides and cached instances from before apply again, including the state of the instances.\n> - **Several closures**: the end of a closure removes only its own override, whether the closures are nested or only overlap.\n> - **Existing overrides**: they keep their behavior. One set during the closure replaces a scoped override of the same dependency and stays after the closure.\n> - **Builds in flight**: the start and end of a scope bump `overrideVersion`, so a dependency that is still being built does not cache a stale value.\n>\n> Next to the new API:\n>\n> - The internal `OverrideScope` is now `Invalidation`, since \"scope\" stands for a scoped override.\n> - The `README.md` describes the new override and its limits. It also advises to put all tests that use the container into one `.serialized` suite, which applies to the existing overrides as well.\n> - The idea \"Release instances outside the lock\" was added to `ideas.md`. It covers an existing crash: `reset()`, `override` and `overrideResettingAll` release instances while holding the lock, so an instance that resolves a dependency in its `deinit` takes the lock again.\n>\n> All 29 tests pass, 20 of them new. The details are in `3-execution.md`.\n\n## For you to check\n\n- **Preview limit**: a view returned from the closure in a `#Preview` reads its `.lazy` dependencies after a synchronous closure has ended, so it gets the definition, not the override. An override for a whole preview still needs the existing `override`. Please confirm this in Xcode, since the tests only cover the `.lazy` owner behind it.\n- **Decisions**: `4-handover.md` lists eight decisions made without you. The one with the widest effect is that code running outside the closure at the same time also sees the override.\n\n## Findings\n\n- **Open findings**: none in the Handover stage or the earlier ones. The Task and Execution loops reached their limits.\n- **Not reviewed again**: the fix of the last Task finding, 2.1.\n\n## Learning for you to decide\n\nThe package does not document how to run its tests. With `swift test` every override traps with \"Override is not allowed!\", so they need `xcodebuild test`. This would go into the `AGENTS.md` of `snap-dependencies`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 2m 51s | 287k (15%) | 1 (Bash) |\n| Execution | 11 | 3 (limit) | 12 | 17m 04s | 1.2M (59%) | 8 (Bash) |\n| Handover | 2 | 1 | 0 | 1m 11s | 262k (13%) | 0 |\n| Main session | – | – | – | – | 256k (13%) | 0 |\n| **Total** | 18 | 5 | 16 | 22m 38s | 2.0M (100%) | 9 (Bash) |\n\nThe setup of the worktree reported one problem: the import of the SNAP instructions is not approved there. A session started in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 8.434537,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 280,
+      "outputTokens": 115884,
+      "cacheReadInputTokens": 9827385,
+      "cacheCreationInputTokens": 773463,
+      "webSearchRequests": 0,
+      "costUSD": 8.434537,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 37887,
+      "cacheCreationEphemeral5mInputTokens": 679148,
+      "cacheCreationEphemeral1hInputTokens": 94315,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

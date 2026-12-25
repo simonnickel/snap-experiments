@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and committed on its branch, with no open findings. Nothing was merged or pushed. All 31 tests pass on macOS in a debug and an optimized build. For iOS I only built it; the tests did not run there.\n\n- **Branch**: `pipeline/scoped-override`, from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-11/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-11/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md)\n\n## Summary of the handover\n\n> A test or a preview can now limit an override to a closure:\n>\n> ```swift\n> try await Dependencies.override(\\.service) { ServiceTest() } during: {\n>     try await FeatureModel().load()    // resolves `ServiceTest`\n> }\n> // `service` resolves as before\n> ```\n>\n> - **API**: `override(_:with:during:)` and `override(_:onMainActor:during:)` in `Dependencies.swift`, each for a synchronous and an asynchronous closure. The closure can throw and return a value. Like the existing overrides, they trap in `.live`.\n> - **How it works**: each scoped override in `Dependencies+Container.swift` has a cache of its own, which starts empty.\n>   - During the closure, every dependency is built anew, so one that resolves the overridden one in its `init` uses the override.\n>   - When the closure ends, also by an error, its override and cache are dropped. The instances and overrides from before apply again.\n>   - Calls of the existing override methods during the closure stay in effect afterwards.\n> - **Changes to existing code**:\n>   - `reset()` removes instances and overrides in one step instead of two.\n>   - The existing overrides and `reset()` release dropped instances outside the lock. Before, the process crashed when the `deinit` of such an instance resolved a dependency.\n>   - The doc comment of `override(_:onMainActor:)` called the factory safe in every case. It now states that a first resolve off the main actor traps. The behavior is unchanged.\n> - **Tests and documentation**: the new tests are in `DependenciesTests+ScopedOverride.swift`. The README describes the scoped override, its limits and when to use it in a preview.\n> - **New ideas**: \"Overrides with `swift test`\" and \"Optional dependencies\" in `ideas.md`, under `## Unreviewed`. Both describe problems that existed before the change.\n\n## For you to check\n\n- **Preview**: try the README's preview example in Xcode. The view should show the override, while a view that reads a `.lazy` dependency in its `body` should not.\n- **Worktree setup**: the setup script reported that the import of the SNAP instructions is not approved for the new worktree. A session you start there has the skills but not the instructions until you run `/snap-setup-project` and allow the import. The subagents of this run were pointed to the instruction files directly.\n\n## Learnings to decide on\n\n1. **State how to run the tests**, in `AGENTS.md` of `snap-dependencies`. With `swift test`, the first override traps, so the file should name the `xcodebuild test` command.\n2. **Document an accepted limitation where the consumer reads it**, as a review criterion in `snap/agents/workflow/pipeline/stages/3-execution.md`. Only the last full review noticed that the doc comment left out such a limitation.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 4m 06s | 300k (13%) | 1 (Bash) |\n| Execution | 11 | 3 (limit) | 8 | 23m 56s | 1.4M (61%) | 5 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 01s | 321k (14%) | 0 |\n| Main session | – | – | – | – | 267k (12%) | 0 |\n| **Total** | 19 | 5 | 12 | 31m 29s | 2.3M (100%) | 6 (Bash) |\n\nEvery stage stopped at its review limit. The fixes from each last review were checked, and those checks found nothing.",
+  "permission_denials": [],
+  "total_cost_usd": 9.77500100000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 302,
+      "outputTokens": 135354,
+      "cacheReadInputTokens": 10718860,
+      "cacheCreationInputTokens": 922262,
+      "webSearchRequests": 0,
+      "costUSD": 9.77500100000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40492,
+      "cacheCreationEphemeral5mInputTokens": 818385,
+      "cacheCreationEphemeral1hInputTokens": 103877,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is done: the first item of `StyleFlowLayout` is now always placed at the top edge, and the reported height matches the placed lines. All 85 tests pass on macOS and on an iOS simulator. Everything is committed on the item's branch, and nothing is pushed or merged.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` is now always placed at the top edge, and the reported height matches the placed lines.\n>\n> - **Cause**: The layout could start a new line before the first item, which added `spacingV` above it. The two methods did so under different conditions:\n>   - `placeSubviews` moved the items down when the first item and `spacingH` did not fit the proposed width. If the item alone did fit, the reported height did not contain the spacing, and the content extended beyond the bottom.\n>   - `sizeThatFits` added the spacing only when the first item alone did not fit. The content then stayed within the reported height, with empty space above the first item.\n> - **Fix**: In `Sources/5-Views/Container/StyleFlowLayout.swift`, `sizeThatFits` and `placeSubviews` start a new line only for an item that is not the first one. Later items wrap at the same widths as before, and the public API is unchanged.\n> - **Tests**: `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` is new and renders the layout to check its size and the frames of its items. It covers a first item narrower than, as wide as and wider than the proposed width, one without a proposed width and the wrapping of a later item. `SnapStyleTests` depends on `SnapStyleViews` for it in `Package.swift`.\n> - **Verification**: The four affected cases fail without the fix. All tests pass with it on macOS and on an iOS simulator.\n>\n> The run added two ideas to `## Unreviewed` of [ideas.md](docs/todo/ideas.md): \"Ideal size of `StyleFlowLayout`\" and \"Build warnings in `StyleListRow+Navigation.swift`\".\n\n## Open findings and learnings\n\n- **Open findings**: none in the Handover stage.\n- **Learnings**: none recorded.\n- **Worktree setup**: the setup script reported that the import of the SNAP layers is not approved in the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 2 | 2m 09s | 213k (19%) | 2 (Bash) |\n| Plan | 2 | 1 | 0 | 4m 15s | 214k (19%) | 1 (Bash) |\n| Execution | 2 | 1 | 0 | 7m 01s | 303k (27%) | 0 |\n| Handover | 4 | 1 (limit) | 2 | 1m 32s | 228k (20%) | 0 |\n| Main session | – | – | – | – | 172k (15%) | 0 |\n| **Total** | 12 | 4 | 4 | 16m 09s | 1.1M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 5.1929022,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 188,
+      "outputTokens": 57390,
+      "cacheReadInputTokens": 4699876,
+      "cacheCreationInputTokens": 563932,
+      "webSearchRequests": 0,
+      "costUSD": 5.1929022,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12590,
+      "cacheCreationEphemeral5mInputTokens": 469027,
+      "cacheCreationEphemeral1hInputTokens": 94905,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

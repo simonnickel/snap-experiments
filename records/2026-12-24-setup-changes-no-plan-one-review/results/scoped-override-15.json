@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "`Dependencies.withOverride(_:with:operation:)` now overrides a dependency only for the duration of a closure. All 28 tests pass with `xcodebuild test` on macOS, 19 of them new. The work is committed on the branch and has not been pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-15/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary from the handover\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency for the duration of a closure. It is public, so a test or a preview no longer needs the `internal` `reset()` to get rid of an override.\n>\n> - **API** (`Dependencies.swift`): Four overloads cover synchronous and `async` closures, each with a `with:` or an `onMainActor:` factory. The return value and the error of the closure reach the caller. An `async` closure runs in the isolation of the caller. Outside of `.preview` and `.test`, `withOverride` traps like the existing overrides.\n> - **Start of the closure** (`Dependencies+Container.swift`): The container sets aside the earlier override and the cached instance of the dependency. Other cached instances stay.\n> - **End of the closure**, also when it throws: The container restores what it set aside and drops every instance built since the closure began, since it does not know which of them used the override. To tell them apart, each cached instance now stores the `overrideVersion` it was built at. A build that is still running when the closure ends is discarded and resolved again.\n> - **Overrides set in the closure**: One for another dependency stays in effect. One for the same dependency is undone. Instances dropped by an `overrideResettingAll` or a `reset()` in the closure do not return.\n> - **Tests**: 19 new tests, 18 of them in `DependenciesTests+ScopedOverride.swift`, which works without `@testable import`. The 9 existing tests pass unchanged.\n> - **Documentation**: `README.md` has a section about the scoped override with its limits. It also states now that all tests that resolve dependencies from the container have to run serialized, and its example for `reset()` uses `@Suite(.serialized)`.\n>\n> The review found that `override`, `overrideResettingAll` and `reset()` crash when they drop an instance whose `deinit` resolves a dependency. The scoped override avoids this. The existing methods are out of scope and recorded as the idea \"Release instances outside the lock\" in `ideas.md`.\n\n## Open points\n\n- **Findings**: None are open in any stage. The Task and Execution stages reached their review limit, so the fixes for their last findings (Task 2.1, Execution 6.1) were not reviewed again. Both are wording changes.\n- **Overrides are not isolated**: Code running at the same time as the closure sees the override too. Instances cached before the closure keep the dependencies they were built with. Both are recorded as decisions in `1-task.md`.\n- **Check for you**: Render a `#Preview` that returns a view with a `.lazy` dependency from the closure. It should not show the override, but no preview was rendered.\n- **Setup**: The setup script reported that the import of the SNAP instructions is not approved for this worktree. To load them in a session there, run `/snap-setup-project` and allow the import.\n\n## Learnings to decide\n\n1. **Document how to run the tests** in `AGENTS.md` of `snap-dependencies`. Plain `swift test` traps with \"Override is not allowed!\", also without this change. I recommend adding this.\n2. **Rule out joining two sentences with a comma** in `## Language` of `writing-style.md`. The handover itself calls the evidence weak, so I would skip it.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 3m 02s | 297k (14%) | 1 (Bash) |\n| Execution | 12 | 3 (limit, unreviewed) | 9 | 25m 31s | 1.2M (56%) | 2 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 00s | 308k (15%) | 2 (Bash) |\n| Main session | – | – | – | – | 326k (15%) | 1 (Bash) |\n| **Total** | 21 | 5 | 14 | 32m 53s | 2.1M (100%) | 6 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 8.9528608,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 322,
+      "outputTokens": 116501,
+      "cacheReadInputTokens": 10927854,
+      "cacheCreationInputTokens": 829006,
+      "webSearchRequests": 0,
+      "costUSD": 8.9528608,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 37546,
+      "cacheCreationEphemeral5mInputTokens": 732022,
+      "cacheCreationEphemeral1hInputTokens": 96984,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

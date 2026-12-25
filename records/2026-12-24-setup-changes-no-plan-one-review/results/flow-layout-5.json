@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now sits at the top edge whatever its width, and the content no longer extends beyond the bottom. All 85 tests pass on macOS and on an iOS simulator. The run went through all four stages in autonomous mode; nothing was pushed or merged.\n\n- **Branch**: `pipeline/flow-layout-first-item`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-5/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Document**: `docs/todo/done/flow-layout-first-item/4-handover.md`\n\n## Summary of the handover\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever its width, and all lines lie within the reported height.\n>\n> - **Cause**: A first item that did not fit was treated as the start of a new line, although no line precedes it. This added `spacingV` above it.\n> - **Fix**: `sizeThatFits` and `placeSubviews` in `Sources/5-Views/Container/StyleFlowLayout.swift` each start a new line only for an item after the first. The width checks are unchanged, so later items wrap at the same widths as before. The public API is unchanged.\n> - **Tests**: The new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and checks the item positions and the reported size. It covers a first item with and without a second one, and later items at the wrapping limit. The test target in `Package.swift` depends on `SnapStyleViews` for this.\n> - **Verification**: All 85 tests pass on macOS and on an iOS simulator. The tests of a first item that does not fit with `spacingH` to spare failed before the fix, and tests fail when either condition is removed.\n>\n> A related problem was found and added to [ideas.md](../../ideas.md) as \"Flow layout without a proposed width\". It is not part of this change.\n\nThe two methods write their width checks differently. I compared them in the source before reporting, and they agree for later items.\n\n## Decisions to check\n\n- **First item**: the condition was added to both methods. A shared line-breaking helper was rejected as too large a rewrite for this fix.\n- **Tests**: they measure the layout with `ImageRenderer` and `onGeometryChange`, so the same tests run on macOS and iOS.\n\n## Findings and learnings\n\n- **Open findings of the Handover stage**: none. Its one finding was fixed and checked.\n- **Learnings**: none recorded.\n- **Setup of the worktree**: the setup script reported that the import of the SNAP layers is not approved there. A session started in that worktree has the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 1 | 1m 59s | 217k (22%) | 1 (Bash) |\n| Plan | 2 | 1 | 0 | 3m 16s | 209k (21%) | 1 (Bash) |\n| Execution | 2 | 1 | 0 | 5m 43s | 224k (22%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 0m 53s | 179k (18%) | 0 |\n| Main session | – | – | – | – | 177k (18%) | 0 |\n| **Total** | 12 | 4 | 2 | 13m 22s | 1.0M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 4.534905999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 178,
+      "outputTokens": 45998,
+      "cacheReadInputTokens": 4081200,
+      "cacheCreationInputTokens": 511207,
+      "webSearchRequests": 0,
+      "costUSD": 4.534905999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8324,
+      "cacheCreationEphemeral5mInputTokens": 430554,
+      "cacheCreationEphemeral1hInputTokens": 80653,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

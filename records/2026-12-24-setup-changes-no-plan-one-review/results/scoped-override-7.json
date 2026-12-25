@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "`Dependencies.withOverride(_:with:operation:)` now overrides a dependency only while a closure runs, and the previous state is back when the closure returns or throws. The run finished all three stages, and all 32 package tests pass on the final commit with `xcodebuild` on macOS.\n\n- **Branch**: `pipeline/scoped-override`, four commits on top of `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-7/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\nThe text of `## Summary` in the handover document:\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency while a closure runs and restores the previous state when the closure returns or throws. It is public, so a consumer no longer needs `reset()` and `@testable import` to end an override.\n>\n> - **API**: There are four variants in `Dependencies.swift`. They cover synchronous and `async` closures, each with a factory for regular (`with:`) and for `@MainActor` dependencies (`onMainActor:`). They pass on the result and the error of the closure, and trap outside of `.preview` and `.test`.\n> - **Container**: In `Dependencies+Container.swift`, the instances and overrides moved into layers. Each running closure adds a layer on top of the base layer, and its end removes it.\n>   - Only the topmost layer provides and caches instances, so everything built in the closure disappears with it and the instances cached before are back.\n>   - The start and the end of a closure bump `overrideVersion`, so a build that is in flight at that moment is not cached with an outdated value.\n> - **Existing overrides**: `override`, `overrideResettingAll` and `reset()` keep their behavior outside of a closure. During one, an existing override replaces the scoped one for the same dependency and stays, and `reset()` also ends the scoped overrides.\n> - **Tests**: `DependenciesTests+ScopedOverride.swift` covers the behavior. `DependenciesTests+PublicAPI.swift` uses the API with a plain `import`.\n> - **Documentation**: The doc comments and `README.md` describe when to use which override and the limits. The most important limit is that an override applies to the whole process, so a test that resolves a dependency has to run serialized with every test that overrides it. The existing README example for tests lacked `.serialized` and now has it.\n>\n> Three ideas came up on the way and are in `## Unreviewed` of `ideas.md`: typed factories for the existing overrides, detecting the test context in `swift test` and serializing the tests of the demo project.\n\nIn a preview, the override lasts only for the closure, not for the lifetime of a view the closure returns.\n\n**Left for you to check:** build a model with `withOverride` in a `#Preview` in Xcode.\n\n## Open findings\n\nThere are none. The fixes for the last three Task findings were not reviewed on their own, because that stage allows only one review iteration.\n\n## Learnings for you to decide\n\n1. **The package tests do not run with `swift test`.** The context is `.live` there, so the first override traps, also without this change. `AGENTS.md` of this repository could say to use `xcodebuild`, unless the idea about detecting the test context is done first.\n2. **Tests that share process-wide state need one serialized suite.** The same mistake was in three places. It could go into `## Testing` of `snap/docs/conventions/swift.md`.\n3. **Tests with `@testable import` do not show that an API is public.** This could go into the same section.\n4. **How to test a trap is not documented.** Three traps were confirmed only with temporary tests. The same section could say how to test one, or that traps are exempt.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 8 | 2m 39s | 302k (18%) | 1 (Bash) |\n| Execution | 6 | 2 | 6 | 11m 18s | 791k (48%) | 5 (Bash) |\n| Handover | 4 | 1 (limit) | 2 | 2m 00s | 322k (20%) | 1 (Bash) |\n| Main session | – | – | – | – | 219k (13%) | 0 |\n| **Total** | 15 | 4 | 16 | 17m 15s | 1.6M (100%) | 7 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 7.107796200000004,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 232,
+      "outputTokens": 99216,
+      "cacheReadInputTokens": 7198356,
+      "cacheCreationInputTokens": 684781,
+      "webSearchRequests": 0,
+      "costUSD": 7.107796200000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32557,
+      "cacheCreationEphemeral5mInputTokens": 598457,
+      "cacheCreationEphemeral1hInputTokens": 86324,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

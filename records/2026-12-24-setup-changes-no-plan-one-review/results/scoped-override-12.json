@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: a test or a preview can now override a dependency for the duration of a closure. All 29 tests pass on macOS with `xcodebuild` on the final state, and no findings are open.\n\n- **Branch**: `pipeline/scoped-override`, starting from `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-12/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary of the handover\n\n```swift\nDependencies.withOverride(\\.service, with: { ServiceTest() }) {\n    ...    // resolves ServiceTest\n}\n...        // resolves the same instance as before the closure\n```\n\n- **API**: `Dependencies.withOverride` is public and has four variants, for a synchronous or an asynchronous closure, each with a factory labeled `with:` or `onMainActor:`. The closure can throw and return a value. Like the existing overrides, it traps outside of `.preview` and `.test`.\n- **During the closure**: the container keeps the overrides of a key as a stack, of which the last one applies. A scoped override adds an entry and sets the cached instance aside in it.\n- **After the closure**: the entry is removed and the instance set aside is cached again. Each cached instance carries the version it was built with, so every instance built since the beginning of the closure is discarded. No dependent keeps the value of the override in the container.\n- **Existing API in the closure**: `override(_:with:)`, `overrideResettingAll(_:with:)` and `reset()` take effect immediately and last after the closure.\n- **Fix of the existing API**: overriding or resetting crashed when it released an instance whose `deinit` resolves a dependency. The container now releases removed instances after its lock. `Dependencies.reset()` clears the instances and the overrides in a single step.\n- **Documentation**: the README has a new section `### Override for a closure`. It and the doc comments cover when to use the scoped override and its limitations.\n- **Tests**: new tests cover each behavior the plan lists, and the existing tests pass unchanged.\n- **TODO list**: the idea \"Tests with `swift test`\" is added to `ideas.md` under `## Unreviewed`.\n\nThe document also lists the decisions to check. These limits are the most likely to surprise you:\n- Dependents that were already resolved before the closure are not rebuilt.\n- The override does not reach a view that a preview returns from the closure.\n- Behavior with code that runs concurrently is undefined.\n- A factory cannot use a scoped override.\n\n## Points to know\n\n- **`swift test` fails**: it traps with \"Override is not allowed!\", and the start commit fails the same way. The tests need `xcodebuild`.\n- **Last fixes not reviewed**: Task, Plan and Execution reached their limit of one iteration, so the fixes from their final checks had no further review. For Execution, that includes the fix that makes `reset()` a single step.\n- **Worktree setup**: the script reported that the import of the SNAP instructions is not approved there. A session started in that worktree has the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings for you to decide\n\nNone of these is applied:\n\n1. **A fix is not checked for problems of its own.** The check after the first resolve found a problem in a fix in the Task, Plan and Execution stages. The handover says \"in each stage\", but its own check found nothing. This would change `snap/agents/workflow/resolving-findings.md`.\n2. **An accepted limitation does not reach the documentation for users.** Two findings reported limitations that were decided but missing from what the README has to cover. This would change `snap/agents/workflow/recording-decisions.md`.\n3. **A plan does not try out where code of the consumer runs inside the mechanism.** Reviews found three such failures, in factories and in a `deinit`. This would change `snap/agents/workflow/pipeline/stages/2-plan.md`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 7 | 4m 10s | 333k (16%) | 0 |\n| Plan | 5 | 1 (limit, unreviewed) | 5 | 6m 28s | 482k (23%) | 3 (Bash) |\n| Execution | 5 | 1 (limit, unreviewed) | 6 | 9m 35s | 664k (32%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 27s | 324k (15%) | 0 |\n| Main session | – | – | – | – | 296k (14%) | 0 |\n| **Total** | 19 | 4 | 19 | 24m 05s | 2.1M (100%) | 4 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 9.107622199999994,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 296,
+      "outputTokens": 130124,
+      "cacheReadInputTokens": 10381466,
+      "cacheCreationInputTokens": 823646,
+      "webSearchRequests": 0,
+      "costUSD": 9.107622199999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41202,
+      "cacheCreationEphemeral5mInputTokens": 720501,
+      "cacheCreationEphemeral1hInputTokens": 103145,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

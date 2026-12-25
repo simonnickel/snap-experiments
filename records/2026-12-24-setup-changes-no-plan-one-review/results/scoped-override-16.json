@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "`scoped-override` has gone through all four stages: tests and previews can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The macOS tests pass (26, including the existing ones unchanged), and the package builds for macOS and the iOS Simulator.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-16/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\nWhen the closure returns or throws, the override ends, and the overrides and cached instances from before it apply again. A test or a preview no longer has to call `Dependencies.reset()`.\n\n- **Public API**: there are four variants, for a factory `with:` or `onMainActor:` and for a synchronous or an asynchronous closure. Each returns the closure's result and rethrows its error.\n- **Container**: it keeps a stack of open scopes. Every dependency is built anew in the closure, and everything built there is dropped at the end.\n- **Nested calls**: `override`, `overrideResettingAll` and `reset` keep their effect after the closure if called inside it.\n- **Existing overrides**: their behavior is unchanged.\n\nThese limits are the ones to know before merging:\n- **Previews**: the override covers only what is resolved while the closure runs, not what a view resolves later in its `body`.\n- **Held references**: an object created in the closure with `resolve: .captured` keeps the overridden dependency afterwards.\n- **Overlapping closures**: the override applies to the whole process. Closures that overlap without being nested are not supported, and nothing checks for it.\n\nThe handover document lists all the recorded decisions to check.\n\n## Left for you\n\n- **Check in Xcode**: does a preview with a scoped override show the overridden value? Only its build was checked.\n- **Open findings of the Handover stage**: none.\n- **Setup**: the script reported that the SNAP import is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow it.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 2m 00s | 254k (17%) | 1 (Bash) |\n| Plan | 2 | 1 | 0 | 5m 18s | 355k (24%) | 1 (Bash) |\n| Execution | 2 | 1 | 0 | 5m 49s | 412k (28%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 2m 01s | 270k (18%) | 0 |\n| Main session | – | – | – | – | 197k (13%) | 0 |\n| **Total** | 12 | 4 | 4 | 16m 27s | 1.5M (100%) | 2 (Bash) |\n\n## Learning to decide\n\n`swift test` does not work for this package. It doesn't set the environment variable that `ProcessInfo.isTest` reads, so the first override ends the test process with \"Override is not allowed!\". The package's documentation doesn't mention this. I recommend a line in the `AGENTS.md` of `snap-dependencies` saying to run the tests with `xcodebuild test` and the scheme `snap-dependencies`.\n\nShould I add that line?",
+  "permission_denials": [],
+  "total_cost_usd": 6.418512200000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 192,
+      "outputTokens": 91478,
+      "cacheReadInputTokens": 5199861,
+      "cacheCreationInputTokens": 660680,
+      "webSearchRequests": 0,
+      "costUSD": 6.418512200000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24634,
+      "cacheCreationEphemeral5mInputTokens": 579076,
+      "cacheCreationEphemeral1hInputTokens": 81604,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

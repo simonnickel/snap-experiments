@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: `StyleFlowLayout` now places its first item at the top edge, whatever its width. I ran the tests once more on the final branch on macOS, and all 82 pass.\n\n- **Branch**: `pipeline/flow-layout-first-item`, from `4f9c819`, 5 commits, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-8/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary of the handover\n\nFrom `docs/todo/done/flow-layout-first-item/4-handover.md` in the worktree:\n\n> `StyleFlowLayout` places its first item at the top edge, whatever its width, and its content ends at the bottom edge of the size it reports.\n>\n> - **Cause**: a first item wider than the available width minus `spacingH` was treated as if it wrapped to a new line. It moved down by `spacingV`, together with all items after it. When it was wider than the available width, or no width was proposed, the reported height contained this `spacingV` as well. The reported size and the placement also used separate conditions for a new line.\n> - **Fix**: in `Sources/5-Views/Container/StyleFlowLayout.swift`, the private method `arrangement(for:in:)` distributes the items to lines and returns their frames and the total size. `sizeThatFits` reports the size, `placeSubviews` places the items at the positions of their frames, offset by the origin of the layout. The first item never starts a new line.\n> - **Smaller height**: where the reported height contained the additional `spacingV`, it is now smaller by it, so the content below the layout moves up.\n> - **Unchanged**: the public API, the spacing and the lines the reported size is based on. Where the placement used other lines because of rounding, it now follows the reported size, so an item that exactly fits stays on its line.\n> - **Tests**: `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and checks the position of each item and the reported size in nine cases. Six of them fail with the previous layout. `SnapStyleTests` depends on `SnapStyleViews` for this in `Package.swift`.\n> - **Verified**: all tests pass on macOS and in an iOS simulator, without a new warning.\n\n## Open findings\n\nThere are none in any stage. The fix for the last Execution finding, a wording change in `3-execution.md`, was not reviewed again.\n\n## Learnings for you to decide\n\n1. **Tests for rewritten behavior**: the planned tests missed existing behavior that the fix rewrites. `## Testing` in `snap/docs/conventions/swift.md` could name rewritten behavior as well.\n2. **Intended test failures**: all 4 failed test runs in the metrics were deliberate checks. `snap/agents/workflow/pipeline/stages/3-execution.md` could leave such failures out.\n3. **Time zones in `metrics.md`**: \"Begin\" is in local time and \"End\" in UTC, so the run seems to end before it begins. `metrics.py` could use one offset for both.\n\nThe run also added an idea to `docs/todo/ideas.md` under `## Unreviewed`: without a proposed width, the layout puts each item on its own line, where a single line could fit better.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 2m 08s | 234k (16%) | 3 (Bash) |\n| Plan | 4 | 1 (limit) | 2 | 6m 19s | 308k (21%) | 0 |\n| Execution | 5 | 1 (limit, unreviewed) | 4 | 7m 25s | 394k (26%) | 0 |\n| Handover | 5 | 1 (limit) | 2 | 1m 41s | 265k (18%) | 1 (Bash) |\n| Main session | – | – | – | – | 289k (19%) | 1 (Bash) |\n| **Total** | 18 | 4 | 11 | 19m 25s | 1.5M (100%) | 5 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 6.4062348,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 262,
+      "outputTokens": 75791,
+      "cacheReadInputTokens": 7409089,
+      "cacheCreationInputTokens": 627247,
+      "webSearchRequests": 0,
+      "costUSD": 6.4062348,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15723,
+      "cacheCreationEphemeral5mInputTokens": 536809,
+      "cacheCreationEphemeral1hInputTokens": 90438,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

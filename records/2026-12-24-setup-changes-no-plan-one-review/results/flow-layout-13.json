@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always starts at the top edge of the layout. The pipeline went through all four stages, everything is committed, and all 82 tests pass on macOS. The Execution stage also ran them on an iOS simulator.\n\n- **Branch**: `pipeline/flow-layout-first-item`, starting from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-13/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nThis is condensed from [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-13/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md).\n\nBefore, a wide first item wrapped into a new line although there was no line above it, which moved it down by `spacingV`. This had one of two effects:\n\n- **First item up to the proposed width, but more than that width minus `spacingH`**: the content extended beyond the bottom of the layout, as you described.\n- **First item wider than the proposed width, or no proposed width**: the reported height was too large, which left a gap above the first item.\n\nWhat changed:\n\n- **Layout**: `sizeThatFits` and `placeSubviews` only wrap an item after the first one. The same items share a line as before, and the public API is unchanged.\n- **Tests**: the new `StyleFlowLayoutTests.swift` checks positions and reported size in 11 cases, six of which failed before the change. The test target now depends on `SnapStyleViews`.\n- **Beyond the plan**: the tests also cover some existing behavior: the height of a third line, a layout away from the origin and the reported width.\n- **TODO list**: two limitations that remain were added to `ideas.md` under `## Unreviewed`: \"Flow layout without a proposed width\" and \"Rounding in the flow layout\".\n\n## Open findings\n\nThere are none in any stage. The fix for the last Task finding was not reviewed again, because that stage reached its limit.\n\n## Learnings for you to decide\n\n1. **`2-plan.md` (stage definition)**: for code without tests, `## Verification` could state which existing behavior the new tests cover. Six of the ten Plan and Execution findings were gaps of this kind, found one at a time.\n2. **`docs/conventions/swift.md`**: tests that depend on platform behavior, such as rendering, could be required to run on each supported platform. The plan only asked for macOS.\n3. **`pipeline-overview.md`**: `### Research` could ask for the commit the results belong to. The scripts of both research files give other results after the change.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 4 | 3m 40s | 295k (13%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 5 | 11m 08s | 540k (23%) | 0 |\n| Execution | 11 | 3 (limit) | 5 | 13m 43s | 724k (32%) | 4 (Bash) |\n| Handover | 4 | 1 (limit) | 3 | 3m 04s | 319k (14%) | 0 |\n| Main session | – | – | – | – | 419k (18%) | 0 |\n| **Total** | 28 | 7 | 17 | 33m 57s | 2.3M (100%) | 5 (Bash) |\n\n## Also worth knowing\n\n- **Import not approved**: the setup script reported that the import of the SNAP layers is not approved in the new worktree. A session started there has the skills without the instructions until you run `/snap-setup-project` and allow it. The subagents read the instructions by path instead.\n- **Accidental edit**: a reviewer briefly edited `StyleFlowLayout.swift` in the worktree instead of a copy and restored it. I confirmed that the source matched the commit afterwards.",
+  "permission_denials": [],
+  "total_cost_usd": 9.740377400000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 404,
+      "outputTokens": 115145,
+      "cacheReadInputTokens": 12544932,
+      "cacheCreationInputTokens": 918469,
+      "webSearchRequests": 0,
+      "costUSD": 9.740377400000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23057,
+      "cacheCreationEphemeral5mInputTokens": 806959,
+      "cacheCreationEphemeral1hInputTokens": 111510,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

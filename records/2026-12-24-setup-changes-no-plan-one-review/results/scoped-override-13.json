@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: `Dependencies.withOverride` now overrides a dependency for the duration of a closure. I reran the tests at the end in a debug build on macOS, and all 28 pass. Nothing was merged or pushed.\n\n- **Branch**: `pipeline/scoped-override`, 5 commits from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-13/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-13/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check\n\n## Summary of the handover\n\n> `Dependencies.withOverride` overrides a dependency for the duration of a closure and returns the closure's result:\n>\n> ```swift\n> let title = Dependencies.withOverride(\\.service) { ServiceTest() } perform: {\n> \tModel().title\n> }\n> ```\n>\n> - **How it works**: the start saves the cached instances and overrides, empties the cache and sets the override. The end puts the saved state back, also when the closure throws. Every dependency is built anew during the closure, so one that was cached before and uses the overridden one sees the override too.\n> - **API**: four public overloads, for a factory given as `with:` or `onMainActor:`, each with a synchronous or an `async` closure. They need neither `reset()` nor `@testable import`, and trap outside of `.preview` and `.test`.\n> - **Resolutions in flight**: the start and the end each bump `overrideVersion`, so the existing check discards a value that was built across either boundary.\n> - **Existing API**: `override` and `overrideResettingAll` behave as before outside of the closure. Set inside of it, their override ends with it.\n> - **Limitations**: the README lists them in `### Override for a closure`. The ones most likely to surprise:\n>   - No other test that uses the container may run at the same time, even one without a scoped override. `.serialized` on a suite is not enough to ensure that.\n>   - `withOverride` called while a dependency is built, such as in a factory, recurses until the stack overflows.\n> - **Verification**: all 28 tests pass on macOS, in a debug and a release build, and the package builds for iOS. Removing any part of the save and restore logic makes a test fail, for one part only in a release build. The tests are in `DependenciesTests+ScopedOverride.swift`.\n>\n> Two problems of the existing code came up and were added to `## Unreviewed` of `ideas.md`: \"Overrides with `swift test`\" and \"Release instances after the lock\".\n\n## Left for you\n\n- **Preview check**: confirm that a rendered preview shows the override. Build a model with a `.captured` dependency inside `withOverride` in a `#Preview` and show one of its values.\n- **Open findings of the Handover stage**: none. The last one (2.1, a small wording fix of doubtful value) was fixed, but that fix was not reviewed again.\n- **Running the tests**: a plain `swift test` traps at the first override. Use `xcodebuild`, or set `XCTestConfigurationFilePath` as I did.\n- **SNAP import**: the worktree setup reported that the import of the SNAP instructions is not approved there. Run `/snap-setup-project` before you start a session in it.\n\n## Learnings to decide\n\n1. **Feature combinations are found late**: have the Plan stage check how a change behaves together with the existing features it touches. This would go into `## Approach` of `snap/agents/workflow/pipeline/stages/2-plan.md`.\n2. **Object lifetimes need a release build**: a debug build does not show when an object is released. This would go into `## Testing` of `snap/docs/conventions/swift.md`.\n3. **Plain `swift test` does not work here**: note it in this repository's `AGENTS.md` until the idea is done.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 1m 58s | 247k (9%) | 1 (Bash) |\n| Plan | 7 | 2 (limit) | 5 | 9m 33s | 696k (25%) | 9 (Bash) |\n| Execution | 10 | 3 | 6 | 25m 01s | 1.1M (40%) | 0 |\n| Handover | 5 | 1 (limit, unreviewed) | 3 | 2m 18s | 323k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 380k (14%) | 0 |\n| **Total** | 26 | 7 | 17 | 41m 19s | 2.8M (100%) | 11 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 11.633410200000004,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 402,
+      "outputTokens": 154600,
+      "cacheReadInputTokens": 14056381,
+      "cacheCreationInputTokens": 1079239,
+      "webSearchRequests": 0,
+      "costUSD": 11.633410200000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40490,
+      "cacheCreationEphemeral5mInputTokens": 968462,
+      "cacheCreationEphemeral1hInputTokens": 110777,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The run is complete and committed. Every full review round and follow-up check ended with no open findings, and the last full review of the code found nothing.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`, not pushed or merged\n- **Worktree**: `.worktrees/pipeline/scoped-override` in the `snap-dependencies` clone\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\n`Dependencies.withOverride` overrides a dependency while a closure runs. Afterwards, also when the closure throws, the dependencies behave as if the override had never been set.\n\n```swift\nDependencies.withOverride(\\.service, with: { ServiceTest() }) {\n\t// Every resolution uses the override.\n}\n```\n\n- **Public API** in `Dependencies.swift`: there are four variants, with a factory passed as `with` or `onMainActor` and a synchronous or an asynchronous closure. They return the closure's value and pass on its error. Outside of `.preview` and `.test` they trap like the existing overrides.\n- **Container** in `Dependencies+Container.swift`:\n  - The start of a scope sets the cached instances and overrides aside, so everything resolved in the closure is built with the override.\n  - The end of a scope puts them back and drops everything else, including the effects of an `override` or a `reset()` called in the closure.\n  - A build in flight when a scope starts or ends is discarded and repeated instead of being cached.\n- **Tests** are in `DependenciesTests+ScopedOverride.swift`. The README and doc comments describe the feature, when to use which override and its limitations.\n\nThe existing overrides and `reset()` behave as before.\n\nTwo documented limitations can cause failures that are hard to trace:\n- Scopes of concurrent tasks must not overlap, since an override can otherwise remain after its closure.\n- `withOverride` must not be called while a dependency is being built, since the build then repeats until the stack overflows.\n\n## For you to check\n\n- **README preview**: check in Xcode that the `#Preview` example under \"Override for the duration of a closure\" shows the override. It was only compiled.\n- **Decisions**: the handover document lists 11. The two that shape behavior most are that every dependency resolved in the closure is rebuilt with the override, and that nothing done inside the closure remains after it.\n- **New idea**: \"Release instances outside the lock\" is now under `## Unreviewed` in `ideas.md`. The existing `reset()` crashes the process when an instance resolves a dependency in its `deinit`. The existing overrides release instances under the lock too.\n- **Worktree setup**: the setup script reported that the import of the SNAP instructions is not approved for this worktree. A new session there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings for you to decide\n\nNone of these is applied:\n\n1. **`AGENTS.md` of this repository**: document the test command. With a plain `swift test`, every test with an override traps, also before this change. `XCTestConfigurationFilePath= swift test --disable-xctest` works.\n2. **`## Testing` in `swift.md`**: ask for a test run in the release configuration when the lifetime of a value matters. All debug runs passed while an optimized build crashed, and only the second full review found it.\n3. **`## Testing` in `swift.md`**: ask for a time limit when a test waits for other code. With a broken container, the test run hung without a result.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 5 | 2m 48s | 308k (11%) | 0 |\n| Plan | 7 | 2 (limit) | 5 | 9m 03s | 705k (25%) | 2 (Bash) |\n| Execution | 8 | 3 | 3 | 19m 58s | 1.1M (39%) | 0 |\n| Handover | 4 | 1 (limit) | 1 | 3m 10s | 384k (14%) | 0 |\n| Main session | – | – | – | – | 335k (12%) | 0 |\n| **Total** | 23 | 7 | 14 | 37m 01s | 2.8M (100%) | 2 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 11.881195600000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 358,
+      "outputTokens": 160180,
+      "cacheReadInputTokens": 12197818,
+      "cacheCreationInputTokens": 1180681,
+      "webSearchRequests": 0,
+      "costUSD": 11.881195600000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 43532,
+      "cacheCreationEphemeral5mInputTokens": 1069616,
+      "cacheCreationEphemeral1hInputTokens": 111065,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

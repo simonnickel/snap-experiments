@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and committed: a test or preview can now override a dependency for the duration of a closure. All 32 tests pass on macOS with no warnings from the package, and it builds for iOS. Nothing was pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-4/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md`\n\n## Summary of the handover\n\n`Dependencies.withOverride(_:with:operation:)` overrides a dependency for the duration of a closure. When the closure returns or throws, the override ends and the dependencies behave as if it had never been set.\n\n- **Public API** (`Dependencies.swift`): there are four overloads, for a synchronous or an asynchronous closure and for a factory passed as `with:` or `onMainActor:`. An asynchronous closure runs in the isolation of the caller. Like the lasting override methods, they trap outside of `.preview` and `.test`.\n- **Container** (`Dependencies+Container.swift`): instances and overrides are stored in layers instead of one pair of dictionaries.\n  - The base layer holds what the container held before. Each active scoped override adds a layer on top, with its factory and the instances cached while it is the topmost one.\n  - A lookup goes from the topmost layer down. An override hides an instance cached below it, without removing it.\n  - The end of a scoped override removes its layer, so the earlier instance is visible again and nothing built with the override is left. Layers of overlapping scoped overrides above it lose their cached instances.\n  - The start and the end bump `overrideVersion`, so a build in progress is discarded and resolved again.\n  - `override(_:with:)`, `overrideResettingAll(_:with:)` and `reset()` change the base layer and every active scoped layer, so their effect lasts after the closure. Without an active scoped override, they behave as before.\n- **Tests**: there are 22 new tests in `DependenciesTests+ScopedOverride.swift` and one for `reset()`.\n- **README**: a new section covers the scoped override, when to use it instead of the lasting methods, and its limitations.\n\nThe work also turned up a crash that exists without this change: an override method that discards an instance whose `deinit` resolves a dependency. It is not fixed here, but added to `docs/todo/ideas.md` as \"Release instances outside the lock\".\n\n## Check for you\n\nRender a `#Preview` that uses `withOverride`, since it was only compiled. A model with a `.captured` dependency created in the closure should show the override. A view that reads a `.lazy` dependency in its `body` does not, because the override ends with the closure. The handover also lists 11 recorded decisions to check.\n\n## Open findings\n\nNone. The fix for the last Handover finding, a reworded headline, was not reviewed again because the stage reached its limit of one iteration.\n\n## Learnings to decide\n\n1. **How to run the tests of this package is not documented.** Plain `swift test` traps with \"Override is not allowed!\". This caused the only build failure of the execution, through a wrong scheme name in the plan. The file to change is this repository's `AGENTS.md`, with both ways that work:\n   - `xcodebuild test` with the scheme `snap-dependencies`\n   - `XCTestConfigurationFilePath=x swift test --disable-xctest`\n2. **Tests miss behavior that only shows in combination with itself, another key or work in progress.** This was the case for 4 of the 9 findings before the handover. The files to change are `2-plan.md` and `3-execution.md` in `snap/agents/workflow/pipeline/stages/`, each under `## Approach`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 2m 33s | 285k (14%) | 1 (Bash) |\n| Plan | 4 | 1 (limit) | 4 | 6m 09s | 461k (23%) | 3 (Bash) |\n| Execution | 4 | 1 (limit) | 2 | 18m 03s | 663k (33%) | 1 (Bash) |\n| Handover | 5 | 1 (limit, unreviewed) | 3 | 2m 37s | 364k (18%) | 0 |\n| Main session | – | – | – | – | 246k (12%) | 0 |\n| **Total** | 17 | 4 | 12 | 30m 55s | 2.0M (100%) | 5 (Bash) |\n\n## Worktree setup\n\nThe setup script reported one problem: \"Import of the layers is not approved, so a session has the skills of SNAP without its instructions.\" To open a session in this worktree with the SNAP instructions, run `/snap-setup-project` there and allow the import. In this run, the prompts of the steps pointed to the instruction files directly.",
+  "permission_denials": [],
+  "total_cost_usd": 8.641037599999995,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 264,
+      "outputTokens": 116388,
+      "cacheReadInputTokens": 8472318,
+      "cacheCreationInputTokens": 868165,
+      "webSearchRequests": 0,
+      "costUSD": 8.641037599999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 34078,
+      "cacheCreationEphemeral5mInputTokens": 775854,
+      "cacheCreationEphemeral1hInputTokens": 92311,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

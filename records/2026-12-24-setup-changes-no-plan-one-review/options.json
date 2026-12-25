@@ -1,0 +1,6 @@
+[
+  {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium", "commit": "aa3c939b942165eef6accbd9d45de9cd49b8db3f"},
+  {"label": "before", "model": "claude-opus-5-6", "effort": "medium", "commit": "13f7523a213ab40cb4415682b4034de39f17954c"},
+  {"label": "no-plan", "model": "claude-opus-5-6", "effort": "medium", "commit": "aea07b63fbb7ceeb9bdc472f75cda0e1c2ec3f92"},
+  {"label": "one-review", "model": "claude-opus-5-6", "effort": "medium", "commit": "cda088dacb4a7c10f25d88553806f3822b10d8f9"}
+]

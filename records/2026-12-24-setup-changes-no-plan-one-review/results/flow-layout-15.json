@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is done: the first item of `StyleFlowLayout` now always starts at the top edge, whatever its width. I ran the 86 tests again on macOS at the end and they pass. The Execution stage also ran them on the iOS simulator, where they passed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, 4 commits from `4f9c819`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-15/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-15/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` now starts at the top edge of the layout, whatever its width, and the reported height matches the height of the lines.\n>\n> - **Cause**: `sizeThatFits(proposal:subviews:cache:)` and `placeSubviews(in:proposal:subviews:cache:)` could both treat the first item as wrapped, although no line precedes it. This added `spacingV` above it, so the content extended beyond the bottom of the layout or left a gap at the top.\n> - **Fix**: Both methods exclude the first item from the condition for a line break. The condition is unchanged for all later items, so they keep their line breaks and only move up with the first item. The public API is unchanged.\n> - **Tests**: The new `StyleFlowLayoutTests` render the layout and check its size and the positions of its items. They cover a first item narrower than, as wide as and wider than the available width, a proposal without a width and the line breaks of later items. The test target now depends on `SnapStyleViews`, which contains the layout.\n>\n> The Execution stage found a related problem that is not fixed: rounding can make the size and the placement disagree about the line break of a later item. It is recorded as the idea \"Same line breaks in size and placement of `StyleFlowLayout`\" in `ideas.md`.\n\n## Open findings\n\nNone in the Handover stage or the earlier ones.\n\n## Learning for you to decide\n\n**How to test a layout by rendering it is not documented.** The first version of the tests did not control the available width, because `ImageRenderer` proposes the content's own size. `snap/docs/conventions/swiftui.md` could state that such a test sets the available size with a `frame` inside the content.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 2m 05s | 223k (22%) | 1 (Bash) |\n| Execution | 5 | 2 | 2 | 12m 01s | 457k (45%) | 3 (Bash) |\n| Handover | 2 | 1 | 0 | 0m 59s | 182k (18%) | 0 |\n| Main session | – | – | – | – | 153k (15%) | 0 |\n| **Total** | 11 | 4 | 5 | 16m 21s | 1.0M (100%) | 4 (Bash) |\n\nThe Task stage reached its limit of one review. Its three findings were fixed and the fixes checked.\n\nThe setup of the worktree also reported that the import of the SNAP layers is not approved there. A session started in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 4.5555656,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 174,
+      "outputTokens": 49460,
+      "cacheReadInputTokens": 4341763,
+      "cacheCreationInputTokens": 494620,
+      "webSearchRequests": 0,
+      "costUSD": 4.5555656,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9765,
+      "cacheCreationEphemeral5mInputTokens": 419881,
+      "cacheCreationEphemeral1hInputTokens": 74739,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride(_:with:operation:)`. The item went through all four stages of the pipeline, and no findings are open. All 34 tests pass on the final branch.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md)\n\n## Summary from the handover\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency while a closure runs. When the closure returns or throws, the dependencies resolve to what they resolved to before, without a reset.\n>\n> - **API** (`Dependencies.swift`): four public functions, for synchronous and `async` closures, each with a variant for `@MainActor` dependency types (`onMainActor`). They pass on the result and the error of the closure, and trap outside of `.preview` and `.test`, as the existing overrides do.\n> - **Container** (`Dependencies+Container.swift`): the container keeps a list of active scopes, each with its override and a cache of its own.\n>   - While a scope is active, only the cache of the last one is used. Every dependency is built again, so one that uses the overridden dependency gets the override, and the instances from before stay untouched.\n>   - When a scope ends, it is removed with its cache. The caches of scopes that started after it are cleared, since they can hold instances built with its override.\n>   - The start and the end of a scope increase `overrideVersion`, so a dependency that is still building is discarded and built again.\n> - **Existing functions**: `override`, `overrideResettingAll` and `reset()` keep their behavior. When called during a scope, they also apply to it, and their effect stays after the closure. `reset()` now clears everything under one lock instead of two. The internal `OverrideScope` is renamed to `Invalidation`, so \"scope\" has one meaning.\n> - **README**: examples for a preview and a test, the limitations of a scoped override and the advice to put all tests that use the container into one serialized suite. The existing test example uses `.serialized` for the same reason.\n> - **Tests**: 25 new tests. The 9 existing ones pass unchanged.\n>\n> The idea \"Releasing instances under the lock\" was added to [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/ideas.md). It covers a crash in the existing functions that this change does not fix.\n\n## For you to check\n\n- **Process-wide override**: an override applies to the whole process while its closure runs, so code running at the same time sees it too.\n- **Previews**: an override covers only what is resolved while the closure runs, not a preview that renders afterwards.\n- **Xcode canvas**: nobody has confirmed yet that the README's preview example shows the override there.\n- **Task document**: the fix for its last finding was not reviewed again, because that stage allows only one review round.\n- **Running the tests**: a plain `swift test` traps, as it did before this change. Use `XCTestConfigurationFilePath= swift test --disable-xctest`.\n\n## Learnings to decide\n\nNone of these are applied yet:\n\n1. **Test commands**: state how to run the package's tests in `AGENTS.md` of `snap-dependencies`.\n2. **Traps in doc comments**: ask that the doc comment of a public function states when it traps, in `code-comments.md`, `## Content`.\n3. **Conflicting requirements**: ask the author of a task to check its requirements against each other, in `1-task.md` of the pipeline, `## Approach`.\n4. **Planned checks**: ask the author of a plan whether its checks would notice an incomplete solution, in `2-plan.md` of the pipeline, `## Approach`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 5 | 2m 53s | 315k (12%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 5 | 9m 07s | 712k (26%) | 1 (Bash) |\n| Execution | 9 | 3 | 7 | 14m 33s | 1.0M (37%) | 4 (Bash) |\n| Handover | 4 | 1 (limit) | 1 | 2m 13s | 341k (12%) | 0 |\n| Main session | – | – | – | – | 354k (13%) | 0 |\n| **Total** | 26 | 7 | 18 | 30m 48s | 2.7M (100%) | 6 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 11.562517400000006,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 374,
+      "outputTokens": 169776,
+      "cacheReadInputTokens": 12825582,
+      "cacheCreationInputTokens": 1057974,
+      "webSearchRequests": 0,
+      "costUSD": 11.562517400000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 57769,
+      "cacheCreationEphemeral5mInputTokens": 954469,
+      "cacheCreationEphemeral1hInputTokens": 103505,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

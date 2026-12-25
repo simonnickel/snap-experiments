@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is finished: `StyleFlowLayout` now places its first item at the top edge, whatever its width. The reported height matches the placed lines. All 85 tests pass on macOS and the iOS simulator. No review findings are open, and nothing was pushed or merged.\n\n- **Branch**: `pipeline/flow-layout-first-item`, starting from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-11/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Handover document**: `docs/todo/done/flow-layout-first-item/4-handover.md` in the worktree\n\n## Summary from the handover\n\n- **Cause**: `sizeThatFits` and `placeSubviews` each computed the lines on their own, with different conditions. Both could start a new line before the first item, which added `spacingV` above it.\n- **Fix**: Both methods use a new private method, `arrangement(of:proposedWidth:)`, which returns the origin of each item and the total size. It never starts a new line before the first item.\n- **Side effect**: The position of the layout in its parent no longer affects the wrapping. Before, a rounding error could wrap an item that fills its line exactly, while the reported height did not include the additional line.\n- **Unchanged**: The public API, the wrapping of later items apart from that rounding error, and the spacing.\n- **Tests**: The new `StyleFlowLayoutTests` renders the layout and checks the item frames and the layout size. The test target now depends on `SnapStyleViews`.\n\nThe build still shows older warnings from a missing import in `StyleListRow.swift` and `StyleListRow+Navigation.swift`. I added that to `docs/todo/ideas.md`.\n\n**Left for you to check**: the previews of `StyleFlowLayout`, including the animation when the spacing is toggled.\n\n**Setup problem**: the setup script reported that the import of the SNAP layers is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings for you to decide\n\n1. **Reading geometry** (`snap/docs/conventions/swiftui.md`, `## Layout`): the rule only names `GeometryReader` with a `PreferenceKey`. It could cover a plain `GeometryReader` too.\n2. **Files that deviate from conventions** (`snap/docs/conventions/formatting.md`): it could state that new lines follow the conventions and unrelated lines stay as they are.\n3. **Testing a `Layout`** (`snap/code-reference/`): there is no example yet. One is only worth adding if another layout needs tests.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 3 | 1m 30s | 202k (16%) | 0 |\n| Execution | 8 | 3 | 4 | 16m 29s | 670k (53%) | 3 (Bash) |\n| Handover | 2 | 1 | 0 | 0m 54s | 185k (15%) | 0 |\n| Main session | – | – | – | – | 202k (16%) | 0 |\n| **Total** | 14 | 5 | 7 | 20m 11s | 1.3M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 5.486239000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 214,
+      "outputTokens": 65341,
+      "cacheReadInputTokens": 5749135,
+      "cacheCreationInputTokens": 557875,
+      "webSearchRequests": 0,
+      "costUSD": 5.486239000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14315,
+      "cacheCreationEphemeral5mInputTokens": 478088,
+      "cacheCreationEphemeral1hInputTokens": 79787,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

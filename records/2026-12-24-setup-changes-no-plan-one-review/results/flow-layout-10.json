@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The fix is done and committed: `StyleFlowLayout` now places its first item at the top edge, whatever its width. All 86 tests pass on macOS and on an iOS simulator. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, five commits from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-10/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Setup problem**: the script reported that the import of the SNAP instructions is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-10/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever the width of the item, and the reported height matches the placed lines.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when a line wraps, and both could wrap the first item, which added `spacingV` above it.\n> - **Fix**: Both methods use a new private function `arrangement(of:in:)` in `Sources/5-Views/Container/StyleFlowLayout.swift`. It returns the position of each item and the size of the layout, and only wraps an item that has another one before it. The public API is unchanged.\n> - **Side effect**: The width check of later items rounds differently than before. An item can change its line when fractional widths fill the line exactly. Rows of whole widths and rows that do not fill the line exactly break as before.\n> - **Remaining limit**: An item wider than the proposed width makes the layout report a larger width than proposed, as before. A parent that places the layout with this width can get fewer lines than were measured.\n> - **Tests**: `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and checks the positions and the height. Without the fix, the tests fail for each first item width that was misplaced and for the exact fit with fractional widths. The test target `SnapStyleTests` now depends on `SnapStyleViews`. All tests pass on macOS and on an iOS simulator.\n\n## Open findings\n\nThe Handover stage has none. The three findings of the earlier stages are resolved.\n\n## Learnings for you to decide\n\n1. **A custom `Layout` calculates its arrangement in one place.** The two methods of the layout disagreed on when a line wraps, and the first version of the plan kept them separate. This would add a rule to `## Layout` of `snap/docs/conventions/swiftui.md`.\n2. **Compiler warnings are checked with a clean build.** The Execution stage first described the warnings of an incremental build, which leaves out files it does not compile again. This would change `## Approach` of `snap/agents/workflow/pipeline/stages/3-execution.md`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 2 | 1 | 0 | 1m 21s | 174k (11%) | 1 (Bash) |\n| Plan | 6 | 2 | 2 | 11m 37s | 541k (35%) | 2 (Bash) |\n| Execution | 5 | 2 | 1 | 7m 10s | 395k (26%) | 0 |\n| Handover | 2 | 1 | 0 | 1m 10s | 212k (14%) | 0 |\n| Main session | – | – | – | – | 222k (14%) | 0 |\n| **Total** | 15 | 6 | 3 | 22m 43s | 1.5M (100%) | 3 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 6.7286841999999965,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 230,
+      "outputTokens": 84662,
+      "cacheReadInputTokens": 6268546,
+      "cacheCreationInputTokens": 700342,
+      "webSearchRequests": 0,
+      "costUSD": 6.7286841999999965,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17789,
+      "cacheCreationEphemeral5mInputTokens": 607307,
+      "cacheCreationEphemeral1hInputTokens": 93035,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

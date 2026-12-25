@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now starts at the top edge whatever its width, and the reported height matches the placed content. All 83 tests pass on macOS and an iPhone simulator, and no findings are open.\n\n- **Branch**: `pipeline/flow-layout-first-item`, 5 commits, not pushed or merged\n- **Worktree**: `.worktrees/pipeline/flow-layout-first-item` in the `snap-style` clone\n\n## Summary\n\nThis is the text of [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-12/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` now starts at the top edge whatever its width, and the reported height matches the placed content.\n>\n> - **Cause**: The layout could start a new line before the first item, which added `spacingV` above it. `sizeThatFits` and `placeSubviews` checked this with different conditions, so the reported height could also differ from the placement.\n> - **Fix**: In `Sources/5-Views/Container/StyleFlowLayout.swift`, both methods start a new line only for an item after the first one. Later items wrap at the same widths as before, and the public API is unchanged.\n> - **Tests**: The new `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` renders the layout and compares its size and the frames of its items with the expected lines. The cases that were wrong failed before the fix, and all tests pass on macOS and an iPhone simulator. For this, the test target in `Package.swift` depends on `SnapStyleViews`.\n> - **TODO list**: `ideas.md` has a new unreviewed idea, \"Flow layout without a width proposal\". Without a width proposal, the layout still places each item on a line of its own, which the new tests expect.\n\nThe fix also covers a first item wider than the layout, which your description did not mention. It has the same cause.\n\n## Check for you\n\nLook at the previews of `StyleFlowLayout.swift`, including the animation when the spacing is toggled. The tests do not cover how it looks.\n\n## Learning to decide\n\n**How to test a `Layout` is not documented.** The run had to find out two pitfalls of `ImageRenderer`:\n- `proposedSize` hides the case under test.\n- A centering frame shifts a layout of odd width by half a point, which made correct cases fail in the first test run.\n\n`snap/docs/conventions/swiftui.md` could recommend setting the available width with a fixed frame aligned to the leading edge. This is not applied.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 4 | 1 (limit) | 1 | 1m 47s | 211k (20%) | 3 (Bash) |\n| Plan | 2 | 1 | 0 | 5m 21s | 233k (22%) | 1 (Bash) |\n| Execution | 4 | 1 (limit) | 1 | 7m 23s | 294k (28%) | 0 |\n| Handover | 2 | 1 | 0 | 0m 53s | 170k (16%) | 0 |\n| Main session | – | – | – | – | 160k (15%) | 0 |\n| **Total** | 12 | 4 | 2 | 16m 35s | 1.1M (100%) | 4 (Bash) |\n\nSetting up the worktree reported that the import of the SNAP instructions is not approved there. A new session in that worktree would have the skills without the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 4.885132199999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 184,
+      "outputTokens": 49836,
+      "cacheReadInputTokens": 4595751,
+      "cacheCreationInputTokens": 542695,
+      "webSearchRequests": 0,
+      "costUSD": 4.885132199999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10049,
+      "cacheCreationEphemeral5mInputTokens": 457678,
+      "cacheCreationEphemeral1hInputTokens": 85017,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

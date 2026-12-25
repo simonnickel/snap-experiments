@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always starts at the top edge, and the reported height matches the placed lines. The item is finished and committed on its branch. I ran the tests again on the final commit, and all 86 pass on macOS.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`. It is not pushed or merged.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-24-setup-changes-no-plan-one-review/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> The first item of `StyleFlowLayout` now always starts at the top edge, and the reported height matches the placed lines.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when a line wraps. Both could wrap before the first item, and their sums could round differently for an item that exactly fills its line.\n> - **Fix**: Both methods now use one private method, `arrangement(of:proposedWidth:)`, which returns the position of each item and the total size. It keeps the wrap condition of the previous `sizeThatFits`, but never wraps before the first item.\n> - **Visible effect**:\n>   - A first item as wide as the layout, or narrower by less than `spacingH`, no longer moves down by `spacingV`, so the content no longer extends beyond the bottom.\n>   - A first item wider than the layout, or a layout without a proposed width, no longer has a gap at the top. The reported height is lower by `spacingV`.\n>   - Each item is now placed on the line `sizeThatFits` counts it on. Due to rounding, an item that exactly fills its line could be placed on the next line instead, or in rare cases stay on a line although it was counted on the next one. An item of the second kind now moves down.\n> - **Unchanged**: the public API, the line `sizeThatFits` counts each item on, the spacing and the reported width.\n> - **Tests**: The new `StyleFlowLayoutTests` render the layout and check the item positions and the reported size. The test target now depends on `SnapStyleViews`. All 86 tests of the package pass on macOS and in the iOS simulator.\n>\n> The wrapping without a proposed width stays as it was. It is recorded as the idea \"Flow layout without a proposed width\" in `ideas.md`.\n\n**Left for you to check**: the preview \"Example\" of `StyleFlowLayout` with the spacing toggled on and off, to confirm that it looks and animates as before.\n\n## Open findings\n\nThe Handover stage has none, and neither do the other stages. In the Task stage, the fixes for the last two findings were not reviewed again, because the stage reached its limit of one iteration.\n\n## Learnings for you to decide\n\n1. **Rewritten code needs tests of the behavior it keeps.** Two reviews found kept behavior that was barely tested or not tested at all. The proposal is to add to `## Approach` in `snap/agents/workflow/pipeline/stages/2-plan.md`: when a step rewrites existing code, list the behavior it keeps and plan a test for each part that has none.\n2. **Layout tests with `ImageRenderer` need a matching scale.** The default scale of 1 snaps positions to whole points, which caused all three unexpected test failures. The proposal is to add to `## Testing` in `snap/docs/conventions/swift.md`: a test that reads frames from `ImageRenderer` sets a `scale` at which the expected positions fall on whole pixels.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit, unreviewed) | 5 | 2m 52s | 296k (18%) | 2 (Bash) |\n| Plan | 4 | 1 (limit) | 2 | 12m 56s | 431k (27%) | 1 (Bash) |\n| Execution | 4 | 1 (limit) | 1 | 7m 50s | 375k (23%) | 1 (Bash) |\n| Handover | 4 | 1 (limit) | 3 | 1m 53s | 261k (16%) | 1 (Bash) |\n| Main session | – | – | – | – | 250k (15%) | 0 |\n| **Total** | 17 | 4 | 11 | 27m 06s | 1.6M (100%) | 5 (Bash) |\n\n**Setup problem**: the setup of the worktree reported that the import of the SNAP instructions is not approved there. A new session in the worktree would have the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 6.934021400000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 260,
+      "outputTokens": 83353,
+      "cacheReadInputTokens": 7254522,
+      "cacheCreationInputTokens": 709475,
+      "webSearchRequests": 0,
+      "costUSD": 6.934021400000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17662,
+      "cacheCreationEphemeral5mInputTokens": 620261,
+      "cacheCreationEphemeral1hInputTokens": 89214,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
