@@ -19,7 +19,7 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
 - For a new experiment:
   - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
   - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
-  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs.
+  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional serious or medium problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs.
   - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
   - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
 - For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `docs/experiment-design.md`.
@@ -50,16 +50,17 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
   - The checks left to the user, from `4-handover.md`.
   - The learnings, from `4-handover.md`.
   - What makes it hard to compare, such as a time from runs with another number in `parallel`, a failed or resumed session, a missing document that the final message does not explain, another start commit than recorded, an instruction of its option that it did not follow or a run that saw earlier runs or this repository, as described in `docs/experiment-design.md`.
+- Rate the findings of the first reviews by severity, as described in `## Judging a result` of `docs/experiment-design.md`. Let `scripts/severity.py` of this skill list them in a temporary folder. If `notes.md` compares with runs of an earlier experiment, include them. Give a subagent only the list and the levels, then let the script write `severity.md` from its ratings.
 - Let a subagent review each solution, code and written content, by the criteria of `snap/docs/conventions/review.md`. Give it only the idea and the folder of its solution. It also reports the decisions of the solution on behavior, API, tests and documentation.
 - Then let a subagent per input compare its solutions, starting from their reviews. It reports where they differ and what follows from it for someone who uses or maintains the code, and checks each problem in all of them.
-- Tell these subagents not to read this repository, since it can reveal the option.
-- Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, and keep problems of style apart from the rest.
+- Tell all of these subagents not to read this repository, since it can reveal the option.
+- Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
 - Record the answer in `notes.md`.
 
 ## Phase 4: Record
 
-- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `comparison.md`, the output of `scripts/sources.py` of this skill and the final message and `metrics.md` of each run. Read a findings file of a stage or a transcript only where they point to a problem.
+- Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `severity.md`, `comparison.md`, the output of `scripts/sources.py` of this skill and the final message and `metrics.md` of each run. Read a findings file of a stage or a transcript only where they point to a problem.
   - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
   - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and steps that cost more than they bring, such as a review without a finding.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.

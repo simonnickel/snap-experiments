@@ -47,3 +47,15 @@ The finished change is judged, not how good the documents of the stages are. Jud
 - **Preference** — Everything else, such as which API is nicer. It differs between runs of the same option as well, so it does not decide an experiment and the user is not asked to judge it.
 
 New problems a change introduces count as well, and so does the work a run leaves to the user in `## Checks for the user` of its handover.
+
+### Severity
+
+The number of problems says little on its own, since a review finds something in every version. So each problem of the finished change is rated by what happens if nobody fixes it. The findings of the first review of each stage are rated the same way. They show how good the first version of a stage was, which explains a result but does not decide it, unless the experiment asks about the first version.
+
+- **Serious** — The change gives a wrong result, crashes or loses data in a situation its user can get into. This includes a limit that leads to it without the user being told.
+- **Medium** — A real gap that does not break the change itself, such as contradicting requirements, new behavior without a test, another limit the user is not told about or an instruction that does not work.
+- **Minor** — Everything else, such as wording, naming, a convention, a weak reason or a record that is not exact.
+
+The rating does not depend on how the problem is worded, how easy it is to fix or whether its finding is doubted. Between two levels, the lower one applies.
+
+One subagent rates the findings of all runs that are compared, without knowing the options. Two raters draw the line between the levels differently, so a small difference between options is no result, and ratings of different raters are not compared.
