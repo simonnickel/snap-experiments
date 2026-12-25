@@ -77,7 +77,7 @@
 - **Problem**: `no-plan` costs 25% ± 8% less, and still 18% ± 7% without the most expensive run of the baseline. Each of its 8 runs passes every check. For `flow-layout`, no solution of any option introduces a problem. For `scoped-override`, `no-plan` has the most problems outside of the checks, 5.5 per run against 3.5, and twice as many of behavior, 14 against 7. The ranges overlap, 4 to 6 against 2 to 5, so this can be chance.
 - **Suggestion**: Add the numbers to the idea. Let small items skip the Plan stage first, and test it for items with design decisions with about 4 more runs of `baseline` and `no-plan` on `scoped-override`, which cost about 80 USD.
 - **Doubt**: The saving for `flow-layout` alone is not certain. Its ranges overlap.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the result to the idea "Item size triage". Further runs were left out, since the pipeline has changed since then.
 
 ### 1.10 With one review per stage, a crash reached the finished change
 
@@ -94,7 +94,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`, **Limit**
 - **Problem**: For `flow-layout`, 9 of 16 later full reviews found nothing. The others asked for tests of existing behavior, for trailing commas or for a clearer text. In `flow-layout-13`, they raised the cost to 9.74 USD. For `scoped-override`, 24 of 30 found something, mostly limits missing in the documentation, but also a crash and a race.
 - **Suggestion**: Add it to the idea "Item size triage", with the correction that later reviews of the small item can find something. End a small item after one review and its check.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the result to the idea "Item size triage" and correcting what it said about later reviews of the small item. When a small item ends is left to the idea.
 
 ### 1.12 Reviews ask for tests of behavior the change does not touch
 
