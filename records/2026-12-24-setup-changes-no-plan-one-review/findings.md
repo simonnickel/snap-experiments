@@ -175,7 +175,7 @@
 - **Location**: `snap/docs/todo/ideas.md` and `ideas.md` of `snap-dependencies`, "Release instances outside of the lock"
 - **Problem**: Returning the removed instances from the lock is not enough. `scoped-override-9` and `-13` saw the crash in an optimized build and kept the value alive with `withExtendedLifetime`. All debug runs passed.
 - **Suggestion**: Add it to the idea in `snap-dependencies`. A rule in `swift.md` would tell later runs a part of the solution.
-- **Resolution**: open
+- **Resolution**: Fixed. The idea in `snap-dependencies` is now the item `release-outside-lock`, with a reproduction and the tried fix. Nothing was added to `swift.md`.
 
 ### 1.22 A dependency of an optional type always resolves to `nil`
 
