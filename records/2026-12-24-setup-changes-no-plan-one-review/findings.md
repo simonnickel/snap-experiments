@@ -208,7 +208,7 @@
 - **Location**: `snap/docs/conventions/swiftui.md`, `## Layout`
 - **Problem**: It names `GeometryReader` only together with a `PreferenceKey`. In `flow-layout-11` and `-14`, a review doubted its own finding about a `GeometryReader` without one.
 - **Suggestion**: Name `GeometryReader` alone, if that is what the rule means.
-- **Resolution**: open
+- **Resolution**: Fixed. The rule covers every `GeometryReader` that measures a view from its background or overlay. It does not name `GeometryReader` alone, since a view that passes its size to its own content is fine.
 
 ### 1.26 The conventions do not say whether a trap needs a test
 
