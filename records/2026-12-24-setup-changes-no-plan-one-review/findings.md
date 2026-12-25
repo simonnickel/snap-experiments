@@ -320,7 +320,7 @@
 - **Location**: `docs/todo/ideas.md` of `snap-dependencies`
 - **Problem**: The container discards the build and starts it again until the process crashes. This happens in all 16 solutions, and with the existing overrides as well. `scoped-override-3`, `-4`, `-11`, `-15` and `-16` do not document it. In the others, it was mostly a review that noticed it. `-5` and `-10` recorded an idea to trap with a clear message.
 - **Suggestion**: Add this idea to `snap-dependencies`.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the item `override-during-build` to `snap-dependencies`, since the existing overrides have the same problem. It leaves open whether to trap or to return a value.
 
 ### 2.13 The conventions leave open how tests with shared state are written
 
