@@ -370,7 +370,7 @@
 - **Location**: `docs/todo/ideas.md` of `snap-dependencies`
 - **Problem**: `scoped-override-7` suggests factories with a type for the existing overrides, so a wrong type is a compile error, and a serialized suite for the tests of the demo project. `scoped-override-8` suggests an override that lasts as long as a preview shows its view, since a scoped one ends before SwiftUI builds the content.
 - **Suggestion**: Add the three as ideas. The other ideas of the runs are already in the list of their package or named in another finding.
-- **Resolution**: open
+- **Resolution**: Fixed. The typed factories are an idea of `snap-dependencies`, and the tests of the demo project are serialized. The override for a preview was left out, since it solves a limit of a scoped override, which the package does not have. Reconsider it when the package gets one.
 
 ### 2.19 Runs guess the name of the Xcode scheme
 
