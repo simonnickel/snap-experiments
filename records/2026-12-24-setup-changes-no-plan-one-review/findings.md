@@ -279,7 +279,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/2-plan.md`, `## Approach`
 - **Problem**: In `scoped-override-14`, two reviews of the plan each found a statement of the README that the change makes wrong, and a review of the Execution stage found a code sample that does not compile with the types of the README. In `scoped-override-3`, a limitation in the documentation was outdated.
 - **Suggestion**: Ask to search the documentation for statements about the changed behavior, and to compile code samples together with the types their document defines.
-- **Resolution**: open
+- **Resolution**: Fixed by the criterion "Outdated documentation" of the Plan stage, which the author and the reviewer use. Compiling code samples was left out, since it was a single case.
 
 ### 2.8 Research does not name the commit it belongs to
 
