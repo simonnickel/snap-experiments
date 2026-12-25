@@ -296,7 +296,7 @@
 - **Problem**: About 200 tool calls failed, some of them on purpose, such as a test before the fix. 49 of them, in 27 of 32 runs, failed since zsh stops at a pattern without a match, such as `--include=*.swift`.
 - **Suggestion**: Add a rule to quote patterns, if a short trial shows that it helps.
 - **Doubt**: Each failure costs only one more call.
-- **Resolution**: open
+- **Resolution**: Fixed by a rule in `AGENTS-global.md`, without a trial. The failed calls of the next experiment show whether it helps.
 
 ### 2.10 Harmless commands are denied
 
