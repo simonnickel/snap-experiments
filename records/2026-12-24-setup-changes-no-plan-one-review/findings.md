@@ -52,7 +52,7 @@
 - **Location**: `skills/pipeline-experiment/scripts/evaluate.py`, `--solutions`
 - **Problem**: The script assigns new letters on each call, but the evaluation started while later rounds were still running. New solutions had to be moved in by hand under new letters. The checks, the optimized build and the count of the source lines needed scripts of their own as well.
 - **Suggestion**: Let the script keep the letters of an existing folder and add only new runs. Add a command that runs the checks of an input for given runs.
-- **Resolution**: open
+- **Resolution**: Rejected. The skill compares the solutions after the last run, so none are added later. `evaluate.py` already writes a copy of the repository for each solution, and running the checks there takes a few lines that differ per input. Only this experiment counted the source lines. Reconsider when solutions have to be compared while other runs are still going.
 
 ### 1.7 Checking the limit before each call lost no run
 
