@@ -102,7 +102,7 @@
 - **Location**: `snap/docs/conventions/swift.md`, `## Testing`
 - **Problem**: `StyleFlowLayout` had no tests. In `flow-layout-13`, six findings in six reviews asked for tests of its existing behavior, one part at a time, and five of them carried a doubt. The change stayed at 4 lines, with 194 lines of tests. `flow-layout-4` and `-8` name the related gap for rewritten code, where such tests do protect something.
 - **Suggestion**: State that existing behavior needs a test only where the change rewrites its code.
-- **Resolution**: open
+- **Resolution**: Fixed by a rule in `swift.md`: a change does not have to add tests for existing behavior, unless it changes the code behind it. It covers any change to the code, not only a rewrite. The packages without tests got an idea to add them.
 
 ### 1.13 No stage asks how a feature combines with the existing ones
 
