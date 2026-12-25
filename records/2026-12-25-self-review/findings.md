@@ -51,7 +51,7 @@
 - **Location**: `snap/docs/conventions/swift.md`, `## Testing`
 - **Problem**: `.serialized` only covers its own suite. The first version of the README of `scoped-override-3` and `-4` left it out until a review noticed it, and the comparison tests of this experiment gave wrong results for the same reason at first.
 - **Suggestion**: Add that suites that share global state are nested in one serialized suite.
-- **Resolution**: open
+- **Resolution**: Fixed in the README of `snap-dependencies`, which now says that `.serialized` only covers its own suite. No rule was added to `swift.md`, since only this package has shared state of this kind.
 
 ### 1.7 The end of a closure is only safe in an optimized build by chance
 

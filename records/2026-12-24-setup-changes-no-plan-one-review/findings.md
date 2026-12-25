@@ -329,7 +329,7 @@
 - **Problem**: In 6 runs of `scoped-override`, a review found that the documentation does not say which tests have to run serialized, or says it wrongly. `-7` names two gaps as learnings: tests that share state need one serialized suite, and a test with `@testable import` does not show that an API is public. `-9` adds that a test that waits needs a limit, since a regression otherwise hangs.
 - **Suggestion**: Add the three rules.
 - **Doubt**: Only `snap-dependencies` has shared state of this kind so far.
-- **Resolution**: open
+- **Resolution**: Fixed in the README of `snap-dependencies`, whose test example failed with asynchronous tests. No rule was added to `swift.md`, since only this package has shared state of this kind. The rules about `@testable import` and about tests that wait were left out, since one run each supports them.
 
 ### 2.14 The documentation of a function does not state when it traps
 
