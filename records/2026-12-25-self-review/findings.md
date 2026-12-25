@@ -43,7 +43,7 @@
 - **Problem**: `scoped-override-4` ran its tests against 17 faulty variants of the container. Two were not noticed, which led to two more tests. The review of the plan had not found these gaps. `swift.md` asks for tests that fail when a part is removed, but not to try it out.
 - **Suggestion**: Ask for it in the Execution stage.
 - **Doubt**: It can cost much for a change with many parts.
-- **Resolution**: open
+- **Resolution**: Fixed by the criterion "Untested part" of the Execution stage. The authors tried it out without being asked to, so it needs no instruction of its own.
 
 ### 1.6 Serialized suites still run in parallel with each other
 
@@ -59,7 +59,7 @@
 - **Location**: `scoped-override-1`, `-2` and `-4`, `Dependencies+Container.swift`
 - **Problem**: They return the removed instances from the lock and discard them with `_ =`. In the existing functions, the same approach crashed in a release build. Here it did not in five situations, but nothing guarantees it.
 - **Suggestion**: Mention it in the item on releasing instances outside of the lock in `snap-dependencies`, or keep it as a result.
-- **Resolution**: open
+- **Resolution**: Fixed. The item `release-outside-lock` of `snap-dependencies` describes the problem and how to keep the instances alive.
 
 ### 1.8 One run fixed dependencies of an optional type
 
@@ -67,7 +67,7 @@
 - **Location**: `scoped-override-4`, `State.instance(for:)`
 - **Problem**: It checks that an instance is cached before casting it and has a test. The item `optional-dependencies` of `snap-dependencies` describes the same fix.
 - **Suggestion**: Nothing to take over, since the item already holds the fix.
-- **Resolution**: open
+- **Resolution**: Rejected, since the item `optional-dependencies` of `snap-dependencies` already holds the fix.
 
 ### 1.9 The deciding results count problems without weighing them
 

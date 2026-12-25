@@ -86,7 +86,7 @@
 - **Problem**: The end of the closure crashes in `scoped-override-16`. Its reviews of Plan and Execution found nothing at all. `scoped-override-6` has the same crash after three full reviews of Execution, so more reviews do not rule it out. In `scoped-override-9`, only the second full review of Execution found that the crash returned in an optimized build.
 - **Suggestion**: Keep the limits. A cheaper way to test is a later review only when the review before it found a problem of behavior.
 - **Doubt**: One run of 4 can be chance.
-- **Resolution**: open
+- **Resolution**: Fixed by keeping the limits. The cheaper way was not tested.
 
 ### 1.11 Later full reviews of the small item find only gaps in tests and wording
 
@@ -118,7 +118,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/3-execution.md`, `## Review criteria`
 - **Problem**: `scoped-override-6`, `-11` and `-12` name it as a learning. A decision accepted a limit, but the README and the doc comment did not mention it until a review noticed it. In the finished changes, the most common counted problem of behavior is an undocumented crash, in 12 of 16 runs: a dependency that needs the main actor, resolved off it in an unrelated closure.
 - **Suggestion**: Add a criterion for a limit that a decision accepts, a user can meet and the documentation leaves out.
-- **Resolution**: open
+- **Resolution**: Fixed by the criterion "Undocumented limit" of the Execution stage. It covers every limit a user can run into, not only one a decision accepts.
 
 ### 1.15 `metrics.py` writes the begin and the end in different time zones
 
@@ -254,7 +254,7 @@
 - **Problem**: By their headlines, 26 of the 40 findings of the stage are about a learning, such as evidence that claims too much or a rule that already covers it. None concerns the change itself.
 - **Suggestion**: Ask the author to check the evidence of each learning and whether a rule covers it. Consider a single check instead of a full review for this stage.
 - **Doubt**: The learnings are a source for the findings of an experiment, so their accuracy has a value.
-- **Resolution**: open
+- **Resolution**: Fixed. The author reviews the learnings before the fresh review, and the criterion "Unsupported learning" also asks whether a rule or an idea covers them. The fresh review stays, since the learnings have a value.
 
 ### 2.5 Authors do not check whether their tests notice missing behavior
 
@@ -263,7 +263,7 @@
 - **Problem**: `flow-layout-3` and `scoped-override-1`, `-4` and `-6` name it as a learning. The rule in `swift.md` asks for such tests, but a review has to find that they are missing, often one part at a time.
 - **Suggestion**: Ask the Execution stage to remove each part of the changed behavior once and to check that a test fails.
 - **Doubt**: It makes the stage more expensive, and 1.12 shows that tests can also go too far.
-- **Resolution**: open
+- **Resolution**: Fixed by the self-review and the criterion "Untested part" of the Execution stage, instead of a step of its own.
 
 ### 2.6 A fix or a requirement is not checked for problems of its own
 
