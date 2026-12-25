@@ -192,7 +192,7 @@
 - **Problem**: Six runs of `flow-layout` name it, as two of the last experiment did. `ImageRenderer` proposes its own size, uses a scale of 1 and centers a narrower layout, which led to failed tests in several runs.
 - **Suggestion**: Add an example to `snap/code-reference/`, or a rule to set the available width with a fixed frame that is aligned to the leading edge.
 - **Doubt**: It would help later runs of this input, so their results would not compare to earlier ones.
-- **Resolution**: open
+- **Resolution**: Rejected. The suite has a single custom `Layout`, so a convention would hardly apply. Reconsider when a second one is added.
 
 ### 1.24 How to run the tests of `snap-dependencies` is still not documented
 
@@ -353,7 +353,7 @@
 - **Location**: `snap/docs/conventions/swiftui.md` and `swift.md`
 - **Problem**: `flow-layout-10` suggests that `sizeThatFits` and `placeSubviews` share one calculation, which prevents the problem of this input and its rounding problem. It also found that warnings only show in a clean build. `flow-layout-13` ran its tests only on macOS until a review asked for iOS.
 - **Suggestion**: Decide on each. The rule about the shared calculation reveals the solution of `flow-layout`, so add it only when the input is no longer used.
-- **Resolution**: open
+- **Resolution**: Rejected. The suite has a single custom `Layout`, and its rounding problem is an idea of `snap-style`. The points about warnings and platforms come from one run each, and a review found both. `AGENTS.md` of `snap-style` states how to run the tests for iOS. Reconsider when one of them reaches a finished change.
 
 ### 2.17 Small gaps in the formatting and writing conventions
 
