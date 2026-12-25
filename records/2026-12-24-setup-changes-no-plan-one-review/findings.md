@@ -27,7 +27,7 @@
 - **Location**: `docs/experiment-design.md`, `## Judging a result`
 - **Problem**: Of the 63 counted problems of `scoped-override`, 29 are wrong statements in documentation or comments. The list of what counts had to be made during the experiment, since nothing defines it, and two of its rows are debatable. No option is separated by any version of the count.
 - **Suggestion**: Define before the runs which kinds of problems count, and count behavior and documentation apart.
-- **Resolution**: open
+- **Resolution**: Fixed by rating each problem by severity instead of counting behavior and documentation apart, as described in `docs/experiment-design.md`. A wrong comment no longer counts as much as a crash.
 
 ### 1.4 A single blind review misses problems that a check of all solutions finds
 

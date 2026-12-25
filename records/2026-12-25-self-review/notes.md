@@ -46,16 +46,20 @@ If the quality holds but the cost does not, the self-review is no replacement. I
 
 By the rule set before the runs, a self-review can replace the later fresh reviews: no run fails a check, the 3 to 5 problems overlap with the 2 to 5 of `baseline`, and it is cheaper by three times the standard error.
 
-The rules count problems and do not weigh them. So the findings of the first reviews were rated afterwards, as serious (a wrong result or a crash), medium (a real gap) or minor (wording, conventions, naming), in a shuffled list without their origin. The rating was done by the session that ran the experiment and had seen some of the headlines, so it is not fully blind.
+The rules count problems and do not weigh them. So the 148 findings of the first reviews were rated by severity afterwards: by the session that ran the experiment and by two subagents that did not know the options. The definition of the levels was refined in between. [severity.md](severity.md) holds the last rating, which is closest to the definition in [Severity](../../docs/experiment-design.md#severity).
 
-| Mean per run | Serious | Medium | Minor |
+| Serious findings in the 4 runs of an option | Session | First subagent | Second subagent |
 |---|---|---|---|
-| `self-review` | 0.75 | 8.75, 4.75 without the added criteria | 5 |
-| `baseline` | 0.75 | 5.75 | 5.25 |
-| `one-review` | 0.75 | 4.5 | 5.5 |
+| `self-review` | 3 | 2 | 9 |
+| `self-review`, without the added criteria | 0 | 0 | 3 |
+| `baseline` | 3 | 6 | 8 |
+| `one-review` | 3 | 4 | 6 |
 
+All three agree on 116 of the 148 findings. They differ most in whether an undocumented limit is serious.
+
+- **Whether fewer serious problems are left after a self-review stays open.** Only the first subagent saw fewer. Without the added criteria, every rating has fewer, but a finding under an added criterion could also have been found without it.
 - **The self-review improves the output it reviews.** In each stage, the authors corrected real problems, not only wording: untested behavior, claims about a prototype that it had not shown, a missing decision and a wrong or missing statement in the README.
-- **The fresh review does not find fewer serious problems after it.** The higher number of medium ones comes from the added criteria, so it is no sign of a worse first version. All three serious ones were found by an added criterion, which speaks for the criteria.
-- **The fresh reviews differ in what they bring**, over the 12 runs of the three options: 8 of the 9 serious findings came from the review of the plan and one from that of the execution. The review of the handover found one medium problem and otherwise minor ones.
+- **The added criteria find serious problems.** Most or all serious findings of `self-review` came from them in every rating.
+- **The fresh review of the plan is the most valuable one**, over the 12 runs of the three options. It found 8 of 9, 10 of 12 and 10 of 23 serious problems. The review of the handover found none in any rating.
 
 The result is a positive sign with low certainty: one input, 4 runs, and a self-review that was tested together with the added criteria. `one-review` is 2.36 USD cheaper, and only the crash at the end of a closure, in none instead of one of 4 runs, speaks for the higher cost.

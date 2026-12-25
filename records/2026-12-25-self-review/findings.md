@@ -73,15 +73,15 @@
 
 - **Kind**: Experiment
 - **Location**: `notes.md`, `## Deciding results`
-- **Problem**: The number of findings hardly changes, since a review finds something in every version. A wrong comment counts as much as a crash, so the count said little about whether the self-review helps. Rating the findings and reading what the authors corrected gave a clearer answer, but only afterwards. It is the same problem as 1.3 of the last experiment.
+- **Problem**: The number of findings hardly changes, since a review finds something in every version. A wrong comment counts as much as a crash, so the count said little about whether the self-review helps. Rating the findings and reading what the authors corrected showed more, but only afterwards. It is the same problem as 1.3 of the last experiment.
 - **Suggestion**: Define serious, medium and minor problems before the runs, rate the findings without their origin and let the serious and medium ones decide.
-- **Resolution**: open
+- **Resolution**: Fixed. `docs/experiment-design.md` defines the three levels, and `severity.py` lets a subagent rate the findings without knowing their run. The example of a deciding result in the skill names the levels that count. Three ratings of the same findings differed, so a small difference is no result.
 
-### 1.10 The fresh review of the handover finds almost only minor problems
+### 1.10 The fresh review of the handover finds no serious problem
 
 - **Kind**: Pipeline
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`
-- **Problem**: Over 12 runs of three options, the first review of the handover found one medium problem, a wrong test command, and 16 minor ones, mostly about the wording of learnings. It takes about 6% of a run, without resolving and checking its findings.
-- **Suggestion**: Try a self-review instead of the fresh review for this stage. Keep the fresh review of the plan, which found 8 of the 9 serious problems.
-- **Doubt**: The ratings come from one input. A wrong summary misleads the user at the point where they decide about the change.
+- **Problem**: Over 12 runs of three options, the first review of the handover found no serious problem in any of three ratings and 1 to 5 medium ones of 17, mostly about inaccurate learnings. It takes about 6% of a run, without resolving and checking its findings.
+- **Suggestion**: Try a self-review instead of the fresh review for this stage. Keep the fresh review of the plan, which found the most serious problems.
+- **Doubt**: The ratings come from one input. One to three of the medium problems were found after a self-review, so it does not replace the review completely. A wrong summary misleads the user at the point where they decide about the change.
 - **Resolution**: open
