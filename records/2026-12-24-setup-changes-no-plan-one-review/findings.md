@@ -126,7 +126,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline/scripts/metrics.py`
 - **Problem**: The begin has the local offset and the end is in UTC, so a run seems to end before it begins. `flow-layout-8` names it. It also counts test failures that a check intends as failures in the documents of the stage.
 - **Suggestion**: Write both with the same offset.
-- **Resolution**: open
+- **Resolution**: Fixed. Both times have the local offset. The count of failures was left as it is, since the run writes it into its document itself and only one run mentions it.
 
 ### 1.16 `flow-layout` does not separate the options in quality
 
