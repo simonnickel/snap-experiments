@@ -1,34 +1,24 @@
 ---
 name: pipeline-experiment
-description: Run an experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its result. Use for requests to run, continue or compare a pipeline experiment, or to test a change to the pipeline by its runs.
-argument-hint: [experiment] [inputs] [--runs n] [--parallel n]
+description: Run a planned experiment that compares pipeline runs of the same input under different options, such as other instructions, models or efforts, and record the comparison and its result. Use for requests to run, continue or compare a pipeline experiment. Not for choosing or planning one.
+argument-hint: <experiment> [--parallel n]
 ---
 
 `scripts/experiment.py` of this skill starts the runs. Its docstring describes the experiment's folder, its options, the clone and the bundle of a run, what a run does and can access, and how a change to the pipeline is tested.
 
-When the user asks for an unattended experiment, ask at once for missing inputs or a missing number of runs, since they decide the cost. Then work through Phases 1 to 4 without asking: the request is the confirmation to start the runs. Take the simplest sensible choice for each open decision and record it in `notes.md`.
+The skill `pipeline-experiment-plan` plans an experiment and writes its `options.json` and `notes.md`. When `notes.md` states that it runs unattended, work through Phases 1 to 4 without asking: starting it is the confirmation to start the runs. Take the simplest sensible choice for each open decision and record it in `notes.md`.
 
 ## Phase 1: Gather context
 
-- Take the experiment's name, the inputs of its runs and the number of runs per option from the arguments. Ask the user for what is missing.
-- Without an experiment in the arguments, recommend a question of `docs/questions.md`.
-- For a recurring question, start from its experiment and its evidence. Recommend other questions that can share the baseline.
-- Unless the user names other inputs, recommend prepared ones of `inputs/`. Choose them and check them against the current code as described in `## Choosing inputs` of `docs/inputs.md`.
+- Take the experiment from the arguments and read its `options.json`, `notes.md` and, if they exist, `runs.jsonl`, `comparison.md` and `findings.md`. If only findings are open, continue with Phase 6.
+- If one of the first two is missing, tell the user to plan the experiment with `pipeline-experiment-plan` first.
+- Keep the questions, the options and the deciding results as planned. Changing one needs the user.
 - Call the script from the checkout whose commit the runs start from, for a prepared input a checkout of its `Package:`. Use the same commit for every call with the same input.
-- For an existing experiment, read its `options.json`, `runs.jsonl`, `notes.md`, `comparison.md` and `findings.md`. If only findings are open, continue with Phase 6.
-- For a new experiment:
-  - Name its folder `<date>-<name>`, such as `2026-12-22-setup-test`, so repeating it later does not add to the old runs.
-  - Draft `options.json` from the user's request, with a baseline option unless the user says otherwise.
-  - Draft `notes.md` with the question the experiment answers and the result that would decide it, such as "no additional serious or medium problems in the final change, at a lower cost". Check that the difference you expect could reach it with the planned runs, and that a measure that has to improve had room for it in earlier experiments.
-  - Unless it is already committed, make a change to `snap/` that the experiment tests on a branch `experiment/<label of its option>` in a worktree of `snap/`.
-  - Name the commit of a tested change in its option, as described in the docstring, and in `notes.md`.
-- For an input that is not a prepared one, write its checks into `notes.md` before its first run, as described in `## Judging a result` of `docs/experiment-design.md`.
-- Recommend at least two inputs with two runs per option when the result decides about a change to the pipeline, since a single run shows only a large difference.
 
 ## Phase 2: Run
 
 - Present the question, the deciding result, the options, the inputs, the number of runs and the estimated cost from earlier runs of the same inputs with the same model and effort, or state that the cost is unknown.
-- Ask the user to confirm before starting, since every run is a full pipeline run.
+- Unless it runs unattended, ask the user to confirm before starting, since every run is a full pipeline run.
 - For a prepared input, pass the text of its idea to the script, not the name of its file, as described in `## Starting a run` of `docs/experiment-design.md`.
 - Start the script in the background, in rounds: one call per input with `--runs 1`, one after the other, then the next round. Every input then has the same number of runs when the experiment ends early. Use `--parallel 3`, unless the user names another number or the experiment compares times with runs that had another load.
   - After the first round, check that each option did what it should. Fix a broken setup before continuing, and leave out the runs it affected.
