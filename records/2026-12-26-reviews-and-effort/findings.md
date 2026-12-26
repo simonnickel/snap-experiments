@@ -101,7 +101,7 @@
 - **Location**: `snap/docs/documentation.md`, `## Adding and changing entries`
 - **Problem**: In 6 runs the first Execution review found samples that compiled but failed: a test example that failed in 29 of 30 runs, one that resolved the wrong dependency, a way to keep a store that left an override behind and a `withWeak` sample that can crash in three runs. `core-readme-2` shipped such a crash. Four runs name it as a learning: `scoped-override-1`, `-2`, `core-readme-4` and `-7`. It is the clearest shared learning of this experiment. Finding 2.7 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) left out compiling the samples as a single case. Here, compiling was not enough.
 - **Suggestion**: Ask to run a sample in the context a reader would use it in, not only to compile it, and add it to "Wrong effect" in `snap/docs/conventions/review.md`.
-- **Resolution**: open
+- **Resolution**: Fixed by extending "Wrong effect" in `review.md`, which the author and the reviewer use. A rule in `documentation.md` was left out, since it would repeat it.
 
 ### 1.13 Tested statements are written more general than the test
 
