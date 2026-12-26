@@ -250,7 +250,7 @@
   - `GeometryViewSizeKey` can deliver `.zero` (1), and `onGeometryChange` could replace it (2).
   - `AGENTS.md` says that the Feedback numbers are in source comments, which holds for two of four types (3).
 - **Suggestion**: Add those that hold to the ideas of `snap-core`. The full text is in the branches of the runs.
-- **Resolution**: open
+- **Resolution**: Fixed. All points still hold and are in the ideas of `snap-core`, those about workarounds without an effect as one idea and `onDismiss` as a part of the idea about `modalPresentation`.
 
 ### 1.29 `swift test` stops at every override
 
@@ -372,4 +372,4 @@
 - **Problem**: `ModalPresentationStyle` of `snap-core` is not `Sendable`, which failed 7 builds of tests in 5 runs. `core-readme-7` recorded it as an idea, together with `ViewControlState`. In `snap-dependencies`, a `Sendable` class outside of an actor cannot have a `@Dependency` property, although the README asks for `Sendable` dependency types. `scoped-override-3` ran into it, and the README does not mention it.
 - **Suggestion**: Add the first one to the ideas of `snap-core` and the second one to the README of `snap-dependencies`.
 - **Doubt**: The second one was found by a single run.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested. A test confirmed the second one: only a `Sendable` class without a global actor is affected, and storing `Dependency` in a `let` avoids it.
