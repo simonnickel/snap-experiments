@@ -53,7 +53,7 @@ When a new result disagrees with an earlier one:
 ## Which model and effort give the best result for their cost?
 
 - **Experiment**: one option per model or effort for the whole run, on `flow-layout` and `scoped-override`.
-- **Answer**: Not decided for effort `high` against `medium` with Opus 5.6. `high` left fewer problems for both inputs, but the difference can be chance, and it costs 62% more. About 3 more runs per option and input could show a difference of this size. Other models and efforts are not tested.
+- **Answer**: Not decided for effort `high` against `medium` with Opus 5.6. `high` left fewer problems for both inputs, but the difference can be chance, and it costs 62% more. A difference of this size takes about 9 runs per option and input to show reliably, 7 more than so far, for about 450 USD. Other models and efforts are not tested.
 - **Evidence**:
   - [2026-12-26](../records/2026-12-26-reviews-and-effort/notes.md#answers), Opus 5.6: `high` is 42% more expensive for `scoped-override` and 83% for `core-readme`, with 2 runs per input. 6 instead of 7 and 7 instead of 11 serious and medium problems per run, together 2.5 fewer with a standard error of 1.9. No more failed checks.
 
