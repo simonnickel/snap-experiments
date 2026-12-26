@@ -93,7 +93,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`
 - **Problem**: The first reviews of the 12 handovers found nothing serious, 2 medium and 10 minor problems. They took about 6% of the cost with their resolve and check. The record of 2026-12-25 had the same result. Finding 1.10 there kept the review until the findings of real items show only minor problems for this stage. These runs are no real items.
 - **Suggestion**: Test the pipeline without the review of the Handover stage, or limit it to the self-review.
-- **Resolution**: open
+- **Resolution**: Rejected. The decision of 1.10 of 2026-12-25 stays, since both medium findings are wrong summaries, which mislead the user when they decide about the change. Of the real items, only `agent-setup` has a findings file for this stage so far, without a finding.
 
 ### 1.12 Code samples are compiled but not run
 
