@@ -48,7 +48,7 @@ The finished change is judged, not how good the documents of the stages are. Jud
 - **Checks** — Facts that hold for any design, taken from the idea, the source or the conventions. They are written before the experiment runs their input, so its results do not influence them. A check that only holds for one solution does not belong there.
 - **Preference** — Everything else, such as which API is nicer. It differs between runs of the same option as well, so it does not decide an experiment and the user is not asked to judge it.
 
-New problems a change introduces count as well, and so does the work a run leaves to the user in `## Checks for the user` of its handover.
+New problems a change introduces count as well, and so does the work a run leaves to the user in `## Checks for the user` of its handover. A problem that makes a check fail counts too, since the check does not show how many there are.
 
 ### Severity
 

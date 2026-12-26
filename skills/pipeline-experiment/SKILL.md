@@ -46,7 +46,7 @@ The skill `pipeline-experiment-plan` plans an experiment and writes its `options
 - Let a subagent review each solution, code and written content, by the criteria of `snap/docs/conventions/review.md`. Give it only the idea and the folder of its solution. It also reports the decisions of the solution on behavior, API, tests and documentation.
 - Then let a subagent per input compare its solutions, starting from their reviews. It reports where they differ and what follows from it for someone who uses or maintains the code, and checks each problem in all of them.
 - Tell all of these subagents not to read this repository, since it can reveal the option.
-- Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
+- Confirm each problem yourself, by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
 - Compare `comparison.md` with the list of values above and with each check of the inputs, and add what is missing, since a missing check can change the answer.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
 - Record the answer in `notes.md`, with its certainty as described in `## Comparing options` of `docs/experiment-design.md`. Also record what the evaluation had to correct or work around.
