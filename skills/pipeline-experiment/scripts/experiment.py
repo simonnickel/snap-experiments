@@ -111,6 +111,10 @@ RESULT_FIELDS = ["subtype", "is_error", "errors", "api_error_status", "terminal_
 RUN_WORKTREES = os.path.join(".worktrees", "experiments")
 # The number of failed sessions after which a call starts no further run.
 FAILED_SESSIONS = 2
+# How long a session waits for a background subagent after its last turn, in milliseconds. The default of 10 minutes
+# stops a run while a step still works, which mostly affects the slower options and so biases the comparison. Without a
+# limit, a subagent that is stuck would block the call.
+SUBAGENT_WAIT = 60 * 60 * 1000
 # The branches of a run that its bundle holds, named as described in `snap-pipeline-branch`.
 RUN_BRANCHES = "pipeline/*"
 # The servers the shell commands of a run reach, for the dependencies of the packages.
@@ -487,7 +491,8 @@ def run(arguments):
         result_path = os.path.join(folder, "results", f"{name}.json")
         with open(result_path, "w") as result:
             status = subprocess.run(command, cwd=worktree, stdin=subprocess.DEVNULL, stdout=result,
-                                    env={**os.environ, "CLAUDE_CODE_TMPDIR": temporary}).returncode
+                                    env={**os.environ, "CLAUDE_CODE_TMPDIR": temporary,
+                                         "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": str(SUBAGENT_WAIT)}).returncode
         reduce_result(result_path)
         if status != 0:
             with lock:

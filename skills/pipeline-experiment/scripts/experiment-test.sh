@@ -26,6 +26,7 @@ test_experiment() {
 [ -n "$REPORT" ] && { echo "$REPORT"; exit; }
 readlink .snap/AGENTS-global.md .claude/skills/snap-pipeline
 printf '%s\n' "$@" > "$(dirname "$0")/arguments"
+echo "$CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS" > "$(dirname "$0")/subagent-wait"
 # Makes the change of a run in the clone, the folder after `--add-dir`.
 while [ "$1" != --add-dir ]; do shift; done
 [ -n "$NO_CHANGE" ] && exit
@@ -87,6 +88,7 @@ CLAUDE
         grep -qF "Do not read or search the repository \`snap-experiments\`" "$ROOT/bin/arguments"
     check "A run is told where its skills lie" \
         grep -qF "they refer to in \`$SNAP/.worktrees/experiments/test/" "$ROOT/bin/arguments"
+    check "A run waits longer than 10 minutes for its subagents" test "$(cat "$ROOT/bin/subagent-wait")" -gt 600000
     grep '^{' "$ROOT/bin/arguments" > "$ROOT/settings.json"
     check "A run starts without hooks" json "$ROOT/settings.json" '.disableAllHooks'
     check "A run does not start without its sandbox and does not leave it" \
