@@ -35,7 +35,7 @@
 - **Location**: `skills/pipeline-experiment/scripts/experiment.py`
 - **Problem**: The replacement of a single lost run needs a call with one option, but the script always starts all options of `options.json`. The file was replaced for a few seconds and then restored.
 - **Suggestion**: Add an argument `--option <label>`.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested.
 
 ### 1.5 The evaluation needed scripts of its own
 
@@ -43,7 +43,7 @@
 - **Location**: `skills/pipeline-experiment/scripts/`
 - **Problem**: The evaluation started while later rounds were still running, to use the time. `evaluate.py --solutions` needs a new folder on each call, so solutions were prepared by a script of the session. `severity.py` does not know the findings of later reviews, and nothing rates the problems of the finished changes or counts them by the rules. All of this was written by hand in this experiment. The record of 2026-12-24 rejected a part of this until solutions have to be compared while other runs are going, which was the case here.
 - **Suggestion**: Let `evaluate.py --solutions` add runs to an existing folder, and let `severity.py` read the later reviews with an argument. Decide on a script for the problems of the finished changes once another experiment needs it.
-- **Resolution**: open
+- **Resolution**: Fixed in part. `evaluate.py --solutions` adds runs to an existing folder and keeps its solutions. Reading later reviews in `severity.py` was left out, since the skill rates only the first reviews. A script for the problems of the finished changes waits until another experiment needs it.
 
 ### 1.6 A single test of a blind reviewer was wrong
 
@@ -60,7 +60,7 @@
 - **Problem**: Auto mode denied 17 commands in 9 runs that count or were lost. Most of them only read files, such as the template of a package README in the run's own worktree of `snap/`. Most denials name no rule. `core-readme-1` and `-6` were denied this template and are the two whose README does not say how to add the package. `core-readme-2` and `-3` were denied it as well, and `-2` has the section. Finding 2.10 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) accepted such denials until one stops a run. None did here.
 - **Suggestion**: Check why reading the worktree of `snap/` is denied, and allow it in the settings of a run.
 - **Doubt**: Two runs are no proof that the denial caused the gap.
-- **Resolution**: open
+- **Resolution**: Rejected. The decision of 2.10 of 2026-12-24 stays, since no denial stopped a run and more access is the greater risk.
 
 ### 1.8 One failed check decides whether an option is worse
 
