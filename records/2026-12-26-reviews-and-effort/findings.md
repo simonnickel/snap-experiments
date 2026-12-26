@@ -18,7 +18,7 @@
 - **Location**: `notes.md`, `### Does effort `high` lead to better results than `medium`?`
 - **Problem**: The difference of 2.5 problems per run has a standard error of 1.9. About 5 runs per option and input would be needed for a clear difference of this size. The 3 that are missing would cost about 190 USD for `baseline` and `high-effort`. The rule was set without checking which difference 3 or 4 runs could show, which Phase 1 of the skill asks for.
 - **Suggestion**: Decide whether the answer is worth this price. If so, run more rounds of `baseline` and `high-effort` with the same commits and add them to these runs.
-- **Resolution**: open
+- **Resolution**: Rejected, since a confirmed result would leave open whether `high` is worth 62% more. The estimate was too optimistic as well: in a simulation with the spread of these runs, 5 runs per option and input show a difference of this size in 55% of the cases and 9 runs, for about 450 USD more, in 78%. `questions.md` names the corrected number.
 
 ### 1.3 The estimate of the usage limit was too high and cost a round
 
