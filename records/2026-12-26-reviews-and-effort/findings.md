@@ -142,7 +142,7 @@
 - **Problem**: The first review of the task found this in 3 of 6 runs of `core-readme` (`-1`, `-4` and `-7`). The task was made from the text of the request, and its decisions argue with "the description", which a later reader cannot find.
 - **Suggestion**: Ask the Task stage to quote what the request asks for in `## Motivation` when no idea or item holds it, and add it to the self-review.
 - **Doubt**: Each case was found and fixed in the first review.
-- **Resolution**: open
+- **Resolution**: Rejected. The first review found and fixed each case, and a rule would make the Task stage more formal.
 
 ### 1.18 New limitations do not link to their ideas
 
@@ -166,7 +166,7 @@
   - Finding 2.13 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) already left out the rules on shared state, since only `snap-dependencies` has it, and on tests that wait, since a single run supported it. `scoped-override-2` is now a second one.
 - **Suggestion**: Decide on each when resolving the findings.
 - **Doubt**: One run each is weak evidence.
-- **Resolution**: open
+- **Resolution**: Rejected. Existing rules cover the unverified claim, the idea for another repository and the removal of each part. The lock and the shared state only concern `snap-dependencies`, where an item and the README cover them. `@ViewBuilder` is an idea of `snap-core`. The others come from one or two runs each and are too specific for a rule.
 
 ### 1.20 Repeated failed tool calls
 
@@ -175,7 +175,7 @@
 - **Problem**: The most frequent failures over all runs are a wrong scheme name for `xcodebuild` (21 calls in 9 runs), a pattern without a match in zsh (12 calls in 9 runs), although the instructions name it, and reads outside of the working directories (10 calls in 4 runs). `AGENTS.md` of two packages has named the scheme since finding 2.19 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md). `scoped-override` starts from an older commit, and `AGENTS.md` of `snap-core` does not name it. Some of the calls were for packages that the runs made for their own tests.
 - **Suggestion**: Name how to find the scheme of a package in the instructions, such as with `xcodebuild -list`.
 - **Doubt**: Each failure costs one call.
-- **Resolution**: open
+- **Resolution**: Fixed for the scheme: `AGENTS-suite.md` states that it is named like the repository. Xcode generates it from the name in `Package.swift`, so the schemes are correct and stay as they are. The rule about patterns in zsh already exists, and the reads outside of the working directories are the intended limit of a run.
 
 ### 1.21 Two checks of `core-readme` fail for every run
 
