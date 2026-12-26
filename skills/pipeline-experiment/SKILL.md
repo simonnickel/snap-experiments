@@ -49,19 +49,20 @@ The skill `pipeline-experiment-plan` plans an experiment and writes its `options
 - Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
 - Compare `comparison.md` with the list of values above and with each check of the inputs, and add what is missing, since a missing check can change the answer.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
-- Record the answer in `notes.md`, with its certainty as described in `## Comparing options` of `docs/experiment-design.md`.
+- Record the answer in `notes.md`, with its certainty as described in `## Comparing options` of `docs/experiment-design.md`. Also record what the evaluation had to correct or work around.
 
 ## Phase 4: Record
 
 - Collect the findings of the experiment over all of its runs, also when some were collected earlier: the learnings the runs report about the setup, and the problems in it that a comparison of the runs shows. Start from `measures.md`, `severity.md`, `comparison.md`, the output of `scripts/sources.py` of this skill and the final message and `metrics.md` of each run. Read a findings file of a stage or a transcript only where they point to a problem.
-  - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, and work that failed because of the limited access of a run.
-  - **Pipeline**: failed tool calls, instructions that were not followed, findings an earlier stage should have caught and steps that cost more than they bring, such as a review without a finding.
+  - **Experiment**: whether the options, inputs and number of runs could answer the question, why runs were lost, what made the runs hard to compare or had to be collected by hand, what the evaluation had to correct or work around, and work that failed because of the limited access of a run.
+  - **Pipeline**: failed tool calls, findings an earlier stage should have caught, steps that cost more than they bring, such as a review without a finding, and evidence for or against an idea in the TODO list of `snap/`.
+  - **Rules**: a rule of `snap/` that is missing, unclear or was not followed, in its instructions, skills, documentation or conventions.
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
-  - **Solutions**: a decision the runs make differently because a convention leaves it open, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
+  - **Solutions**: a decision the runs make differently, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
 - Check each finding against the current `main` of the repository it would change, including its TODO list, and against the findings of earlier records. Leave out one that is already covered or decided, unless there is new evidence. In that case, name the item or the decision and what is new.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
-- Let a fresh subagent compare `findings.md` with `notes.md`, `measures.md`, `comparison.md` and the output of `scripts/sources.py`, entry by entry. It reports what is missing, including a kind of finding or a failure that recurs over several runs, and a finding that contradicts a decision in `notes.md`. Add what holds as a further review, after the same check against `main` and the earlier records. Tell the user which kinds of entries you left out and why.
+- Let a fresh subagent compare `findings.md` with `notes.md`, `measures.md`, `comparison.md` and the output of `scripts/sources.py`, entry by entry. Where they concern a rule of `snap/`, it reads the rule. It reports what is missing for each kind above, including a problem that recurs over several runs, and a finding that contradicts a decision in `notes.md`. Add what holds as a further review, after the same check against `main` and the earlier records. Tell the user which kinds of entries you left out and why.
 - Update each question of `docs/questions.md` the experiment says something about, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
