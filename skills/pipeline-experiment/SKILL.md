@@ -34,7 +34,9 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
   - After the first round, check that each option did what it should. Fix a broken setup before continuing, and leave out the runs it affected.
   - After each round, update the progress in `notes.md`, with the share of the usage limit each call took, so another session can continue from it.
   - After the last round, report the runs that have a problem.
-- Before each call, check with `claude -p "/usage"` that the session limit and the weekly limit cover it, estimated from the earlier calls in `notes.md` of this or another experiment. Otherwise wait for the reset in the background. Keep enough of the limit for Phases 3 and 4.
+- Before each call and before Phase 3, check with `claude -p "/usage"` that the session limit and the weekly limit cover it, estimated from `notes.md` of this or another experiment. Otherwise wait for the reset in the background. Keep enough of the limit for Phases 3 and 4.
+  - When `notes.md` states when the user is back, start no call that leaves too little time for Phases 3 and 4 until then. Estimate its time from the slowest option. If the user starts the experiment after that time, ask for a new one.
+  - When a planned round is left out, record the estimate it is based on.
 - When the usage limit stops a call, let its background command wait for the reset before it ends, since this session cannot work until then either. Then leave out the interrupted runs and start the missing ones again, without asking.
 
 ## Phase 3: Compare
@@ -73,6 +75,7 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
 - Update each question of `docs/questions.md` the experiment says something about, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
+- Add the time and the share of the usage limit that Phases 3 and 4 took to `notes.md`, so the next experiment can estimate them. Name the runs that were still going meanwhile.
 - Check the experiment's folder for private content, such as in the final message or a denied tool call in `results/`, since the repository is public. Then commit it.
 
 ## Phase 5: Clean up
