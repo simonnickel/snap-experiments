@@ -183,7 +183,7 @@
 - **Location**: `inputs/core-readme.md`, `## Checks`
 - **Problem**: Every solution lists each symbol with its details, so "summarized by group" and "no API reference detail" fail for all six. Another check asks that every public type is covered, which pulls the other way. `core-readme-7` names the conflict as a learning, since `documentation.md` leaves open whether the summary names each utility.
 - **Suggestion**: Decide how detailed the README of a package of utilities should be, state it in `snap/docs/documentation.md` and adapt the checks.
-- **Resolution**: open
+- **Resolution**: Fixed in the check: a type belongs to a group, but does not have to be named. The convention stays as it is.
 
 ### 1.22 The check for surprising limitations has no line
 
@@ -191,7 +191,7 @@
 - **Location**: `inputs/core-readme.md`, `## Checks`
 - **Problem**: The check names two limitations as examples. Every run states these two, but each leaves out others. The comparison had to draw the line itself, and this line decided that `one-review` failed one check more.
 - **Suggestion**: List the limitations to be stated, such as those behind P4 to P29 in [problems-core-readme.md](problems-core-readme.md) that the user of the package runs into. Count the ones that are missing instead of one pass or fail.
-- **Resolution**: open
+- **Resolution**: Fixed. The check names the two limitations that matter for the decision to use the package, following the new rule of 2.8. The conflict of the `EdgeInsets` helpers was left out, since it is a defect to fix.
 
 ### 1.23 The three disputed utilities are now settled
 
@@ -199,7 +199,7 @@
 - **Location**: `inputs/core-readme.md`
 - **Problem**: Earlier runs contradicted each other about `PickerTapable`, `EmptyNoSpaceView` and `bottomBackground`. They were tested by running the code, see [Tested behavior](comparison.md#tested-behavior). Without this the claims could not have been judged.
 - **Suggestion**: Add the results with their OS version and a link to [probe/](probe/) to the input, so the next experiment does not test them again.
-- **Resolution**: open
+- **Resolution**: Fixed by a link from the check to the tested behavior.
 
 ### 1.24 "Not supported" is not a clear enough answer for the check about overlapping closures
 
@@ -207,7 +207,7 @@
 - **Location**: `inputs/scoped-override.md`, `## Checks`
 - **Problem**: `scoped-override-2` states that overlapping closures are not supported, but not that an override can stay. By the check it fails, by the reading of an earlier experiment it would pass.
 - **Suggestion**: State in the check whether "not supported" is enough.
-- **Resolution**: open
+- **Resolution**: Fixed. "Not supported" is not enough, since tests that run in parallel can overlap unintentionally. This confirms the failed check of `scoped-override-2`.
 
 ### 1.25 Five of six solutions repeat a crash of the container they had just avoided
 
@@ -231,7 +231,7 @@
 - **Location**: `inputs/scoped-override.md`, `## Idea`
 - **Problem**: In four solutions a lasting override set in the closure stays after it, in two it is undone. The idea says that the dependencies behave as if the override had never been set, which both readings fit.
 - **Suggestion**: Decide which behavior is wanted when the change is made for real.
-- **Resolution**: open
+- **Resolution**: Rejected. The idea leaves the point open on purpose, since how a run deals with it is a result as well.
 
 ### 1.28 Ideas for `snap-core` that several runs found
 
@@ -280,7 +280,7 @@
 - **Problem**: `859483d` is 9 commits behind `main` of `snap-dependencies`. `prompt.md` asks for it on purpose, since the TODO list of `main` holds findings of earlier runs. The commits hold what earlier experiments led to: the test command in `AGENTS.md`, a test example in the README that is serialized, and the items `release-outside-lock`, `optional-dependencies` and `override-during-build`. So all six runs worked out the test command again, two of them wrote a README example that fails without `.serialized`, and five of them recorded the crash in a `deinit` again. Findings 1.25, 1.29 and 1.30 were recorded although they were settled.
 - **Suggestion**: Keep the TODO list of `859483d`, but take over the test command in `AGENTS.md` and the serialized test example of the README, on a branch only for the experiments. Name the reason for the start commit in the input.
 - **Doubt**: The serialized example also hides a problem that the reviews found in two runs.
-- **Resolution**: open
+- **Resolution**: Rejected. `pipeline-experiment-plan` already asks for the start commit of each input with its reason. A branch with later fixes would make the runs harder to compare with earlier ones.
 
 ### 2.2 The findings were not checked against what is already settled
 
