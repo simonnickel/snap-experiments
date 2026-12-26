@@ -109,7 +109,7 @@
 - **Location**: `snap/docs/documentation.md`, `## Adding and changing entries`
 - **Problem**: `core-readme-4` stated that `onDismiss` is not called, but had only closed the sheet through the binding and not by a swipe. `core-readme-6` had five such statements, three of them from resolving an earlier finding.
 - **Suggestion**: Ask to state the conditions a behavior was tried out in and to claim nothing beyond them.
-- **Resolution**: open
+- **Resolution**: Fixed by extending the rule about confirming behavior in `documentation.md`: only what was confirmed is stated. The conditions of a test are not asked for, since they would make the text longer and go out of date.
 
 ### 1.14 No rule for behavior that cannot be confirmed
 
@@ -117,7 +117,7 @@
 - **Location**: `snap/docs/documentation.md`, `## Adding and changing entries`
 - **Problem**: The rule asks to confirm behavior by trying it out, but not what to write when this fails. `core-readme-1` and `-5` name it as a learning. Three READMEs pass on the outdated claim about the macOS background as a report, and three present `PickerTapable` as working.
 - **Suggestion**: Ask to attribute such a statement to its source, or to leave it out when it would only make a reader unsure.
-- **Resolution**: open
+- **Resolution**: Fixed in the same rule: a claim that cannot be confirmed is marked as such or left out. Naming its source is not enough, since three runs passed on a wrong claim that way.
 
 ### 1.15 The checks of a plan miss parts of its steps
 
