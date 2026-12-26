@@ -51,7 +51,7 @@
 - **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 3: Compare`
 - **Problem**: The reviewer of `core-readme-4` reported as its most severe problem that a claim about `onDismiss` is wrong, after 24 runs of its own test. Another test and four runs saw the opposite. Without the check it would have counted as a wrong statement of the README. It was only noticed because the claim came from a finding of a later review.
 - **Suggestion**: Keep the step that confirms each problem, and test again when the finished change states a result of its own test.
-- **Resolution**: open
+- **Resolution**: Fixed in the step that confirms each problem: the session does it itself, so a test of a reviewer is not enough.
 
 ### 1.7 The auto mode blocks harmless reads of the runs
 
@@ -69,7 +69,7 @@
 - **Problem**: By the rule, more failed checks make an option worse, without a margin. For `core-readme`, 8 against 7 failed checks kept the question open although no later finding was serious. The checks are also few and coarse: a README with six wrong statements fails the same check as one with one, and by the rules none of the six counts as a problem any more.
 - **Suggestion**: Let a problem behind a failed check still count as a problem, and treat a difference of a single failed check as equal unless it is serious.
 - **Doubt**: A stricter rule protects against taking over an option that is worse.
-- **Resolution**: open
+- **Resolution**: Fixed in part. A problem behind a failed check counts as a problem. The six are limitations that `core-readme-2` leaves out, not wrong statements. A margin of one failed check was rejected, since `experiment-design.md` already calls such a result uncertain and a margin would make it easier to take over an option that is worse.
 
 ### 1.9 The later Execution reviews find limitations the documentation leaves out
 
