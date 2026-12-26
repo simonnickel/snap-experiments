@@ -350,7 +350,7 @@
 - **Problem**: Finding 1.26 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) rejected a rule for tests of traps until there is a simple way, since exit tests did not work in one run. Three runs now have working exit tests for the trap outside of tests and previews (`scoped-override-1`, `-2` and `-7`). They run on macOS only. The other three have no test for it, which their reviews did not find although "Untested part" is a criterion. It accounts for up to 2 medium problems in each of them.
 - **Suggestion**: Name exit tests as the way to test a trap, with the limit to macOS, or state that a trap is exempt.
 - **Doubt**: Only a few functions of the suite can stop the app. In `scoped-override-7`, the exit tests did not run in the sandbox with `xcodebuild`.
-- **Resolution**: open
+- **Resolution**: Rejected. The rule would load in every project, although `swift.md` prefers `assertionFailure`, so new code rarely stops the app on purpose. Exit tests work now: one for the existing override passed with `xcodebuild` on macOS and failed once the check was removed. They do not build for iOS.
 
 ### 2.10 New numbers for ideas about the pipeline
 
