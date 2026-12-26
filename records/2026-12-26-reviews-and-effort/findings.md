@@ -133,7 +133,7 @@
 - **Location**: `snap/agents/workflow/resolving-findings.md`, `## Resolve`
 - **Problem**: `core-readme-2` and `-7` had seven such cases. The rule names the "Across files" checks of `review.md`, but not those for the file itself, and does not ask to repeat a check whose result the fix changes. The check after the resolve found each case, so the gain is fewer steps and not a better result.
 - **Suggestion**: Name the "Each file" checks as well and ask to repeat the affected checks of `## Verification`.
-- **Resolution**: open
+- **Resolution**: Fixed by naming all content checks of `review.md` in the rule about fitting in a fix. Repeating the checks of `## Verification` was left out, since the check after the resolve found each case.
 
 ### 1.17 Decisions refer to a description that no document holds
 
@@ -323,7 +323,7 @@
 - **Problem**: 42 of 223 findings are from the checks, which look at what a resolve changed. Contradictions within the document and parts without a check are the most frequent ones. So fixing nearly every finding, also a minor one, causes further findings. The check itself pays off: it takes 6% of the cost, against 10% for the later full reviews with 40 findings.
 - **Suggestion**: Keep the check. Use the number as a further reason for 1.16 and 2.4.
 - **Doubt**: The findings of the checks are not rated, and some of them may have been there before the resolve.
-- **Resolution**: open
+- **Resolution**: The check after a resolve stays as it is. The number is a reason for the fix of 1.16.
 
 ### 2.7 The most frequent findings are of kinds the author has already reviewed
 
