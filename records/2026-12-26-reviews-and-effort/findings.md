@@ -223,7 +223,7 @@
 - **Location**: `snap/docs/documentation.md` and `snap/docs/suite/package-template.md`
 - **Problem**: `core-readme-1` and `-6` leave out the installation, the others add it. `documentation.md` names the install as part of a README, the template lets the section be optional. The only tag of `snap-core`, `0.1.0`, lacks a large part of the package, so adding it by version gives an old state.
 - **Suggestion**: Decide it for the suite in the template. Tag a new version or remove the old tag.
-- **Resolution**: open
+- **Resolution**: Fixed in the template: Setup is always present and starts with how to add the package, with the branch `main`. The README of `snap-style` named the version `0.1.0`, which cannot be resolved, and was corrected. The other packages do not follow the template yet. The tags stay, since a project can use them and a new one needs a release of the suite.
 
 ### 1.27 The effect of a lasting override in a closure is left open
 
