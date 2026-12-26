@@ -150,7 +150,7 @@
 - **Location**: `snap/docs/documentation.md`, `### Common files in `docs/``
 - **Problem**: Reviews found this in `scoped-override-3`, `-7` and `core-readme-2`, each time as a missed convention. The findings doubt that such a link helps a user of the package.
 - **Suggestion**: Decide whether the rule applies to a README, or only to documentation for the people who work on the package.
-- **Resolution**: open
+- **Resolution**: Rejected. The rule also applies to a README, and the READMEs of several packages already link to their items.
 
 ### 1.19 Smaller gaps in the instructions named by single runs
 
@@ -341,7 +341,7 @@
 - **Problem**: The README covers limitations that would surprise a new user, and API detail belongs in doc comments. Many limitations are both. All six solutions of `scoped-override` repeat much of the text in both places, against the rule to refer to a statement instead of repeating it. The solutions of `core-readme` describe the defects of single symbols in the README, with 12 to 21 links into the TODO list, and none adds them to the doc comments, where someone who uses the symbol would see them.
 - **Suggestion**: State it by scope: a limitation of one symbol belongs in its doc comment, one that spans several or affects the choice of the package in the README. Mention a bug only where it affects the use, and remove it with the fix.
 - **Doubt**: An idea about a README only allows a change of the README, which explains the second case.
-- **Resolution**: open
+- **Resolution**: Fixed with a more general rule in `documentation.md`: a README covers the limitations that matter for the decision to use the package. A rule by symbol was left out as too specific. The check of `inputs/core-readme.md` still uses the old wording, see 1.22.
 
 ### 2.9 Traps can be tested now
 
