@@ -77,7 +77,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/2-plan.md` and `3-execution.md`
 - **Problem**: Both serious findings of the later reviews are limitations that follow from the design and were not documented. `scoped-override-9` had five findings of this kind in three reviews, four of them stated in an earlier document of the item. `scoped-override-7`, `-8` and `-9` each suggest a change on their own. "Undocumented limit" is a review criterion of the Execution stage only, so nothing collects these limitations before. The criterion was added for finding 1.14 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md), so it finds these problems but does not prevent them.
 - **Suggestion**: Let the Plan stage list the limitations that its design puts on users, including the accepted ones of the task, and let the Execution stage compare the documentation with this list before its first review. Then test one review again.
-- **Resolution**: open
+- **Resolution**: Fixed differently. The Execution stage states the known limits in the documentation. A list of limits in the plan was left out, since the user does not want the plan to become more formal.
 
 ### 1.10 A second review does not reliably find what the first one missed
 
@@ -85,7 +85,7 @@
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`
 - **Problem**: The second Execution review of `scoped-override-1` found nothing, but the change has 8 serious and medium problems, among them the crash the second review of `scoped-override-7` found. 3 of the 10 later reviews in `baseline` found nothing. None of the 12 in `high-effort` did.
 - **Suggestion**: Prefer a more specific search, such as the list of limitations above, over more reviews of the same kind.
-- **Resolution**: open
+- **Resolution**: Rejected. The current limits of the reviews stay, since the later ones still find limits that no earlier document names.
 
 ### 1.11 The review of the handover finds nothing serious
 
@@ -125,7 +125,7 @@
 - **Location**: `snap/agents/workflow/pipeline/stages/2-plan.md`
 - **Problem**: In `scoped-override-1` five of seven and in `scoped-override-9` seven of twelve findings of the Plan stage are about a part without a check, although the self-review uses the same criterion. Both suggest the same change.
 - **Suggestion**: Ask to go through the approach part by part and to name the check that fails without each one.
-- **Resolution**: open
+- **Resolution**: Fixed the other way around. The criterion "Unverified part" was relaxed instead of asking for a check of each part, since not everything can be judged by a check. Of the 23 rated findings about missing checks in the first reviews of the Plan stage, 2 were serious.
 
 ### 1.16 A fix makes other statements of the same file outdated
 
@@ -332,7 +332,7 @@
 - **Problem**: The author reviews its output by the same criteria as the reviewer. Still, "Unverified part" and "Uncovered requirement" make up 37 of 95 findings of the Plan stage, and "Undocumented limit" 19 of 65 of the Execution stage. `scoped-override-1` names a likely reason: these criteria can be answered with an overall impression. The self-review takes 6% of the cost, and what it finds is not recorded, so its use cannot be measured. This is the common cause of 1.9 and 1.15.
 - **Suggestion**: For these criteria, ask the author for a list in the document: each part and requirement with the check that fails without it, and each limit with the place that documents it. The reviewer then only checks the list.
 - **Doubt**: Finding 1.3 of the [experiment of 2026-12-25](../2026-12-25-self-review/findings.md) already saw that the self-review misses the same kinds. The list also makes the documents longer.
-- **Resolution**: open
+- **Resolution**: Rejected, since explicit lists would make the plan too formal. The limits are covered by 1.9 and the missing checks by 1.15.
 
 ### 2.8 It is open where a limitation is documented
 
