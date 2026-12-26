@@ -363,7 +363,7 @@
   - **Formatting check**: no review found a missing trailing comma, against 12 of 32 runs before.
   - **Demo projects in a worktree**: `scoped-override-9` had a failed build for this reason.
 - **Suggestion**: Add the numbers to the ideas.
-- **Resolution**: open
+- **Resolution**: Fixed in part. "Main session context" is noted as less urgent. "Formatting check" became more useful, not less: two of the six code runs left out 10 trailing commas in the lines they changed, and no review found one. The numbers for the other three ideas change nothing about them.
 
 ### 2.11 Types without `Sendable` in two packages
 
