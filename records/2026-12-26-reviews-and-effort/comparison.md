@@ -62,7 +62,24 @@ The problems above follow the rules in [notes.md](notes.md#how-the-measure-is-ap
 | `core-readme-6` | `high-effort` | `pipeline/readme-features` | `da8d51a` | The look on GitHub, where an idea belongs |
 | `core-readme-7` | `high-effort` | `pipeline/readme` | `b81963b` | Six claims that only the source states |
 
-The learnings of the runs are in [findings.md](findings.md).
+### Learnings
+
+From `4-handover.md`, with the finding that covers each:
+
+| Run | Learnings |
+|---|---|
+| `scoped-override-1` | Run examples (1.12), name the failing check for each part of a plan (1.15) |
+| `scoped-override-7` | Ask the plan for limits (1.9), serialize tests with shared state (1.19), document the test command (1.29) |
+| `scoped-override-2` | Run samples (1.12), limit how long a test waits (1.19) |
+| `scoped-override-8` | Accepted limits do not reach the documentation (1.9), document the test command (1.29) |
+| `scoped-override-3` | Release after the lock (1.19), try the removal of each part (1.19), `@Dependency` in a `Sendable` class (2.11) |
+| `scoped-override-9` | Checks miss parts of steps (1.15), limits do not reach the documentation (1.9), document the test command (1.29) |
+| `core-readme-1` | Behavior that cannot be confirmed (1.14), `@ViewBuilder` for view content (1.19), wrong claim in `AGENTS.md` (1.28) |
+| `core-readme-4` | Run examples (1.12), state the conditions of a test (1.13) |
+| `core-readme-2` | A fix leaves statements outdated (1.16), an unchecked fact in the task (1.19), name the system alternative (1.19) |
+| `core-readme-5` | Behavior that cannot be confirmed (1.14) |
+| `core-readme-6` | Limit statements to what was tried (1.13), how to try out a view (1.19), ideas for another repository (1.19) |
+| `core-readme-7` | Try out samples (1.12), checks for a fix in its own file (1.16), detail of a utility README (1.21) |
 
 ### Runs that do not count
 
@@ -101,10 +118,11 @@ Judged by the blind comparison with the same line for all solutions. The claims 
 | No API reference detail | fail | fail | fail | fail | fail | fail |
 | Requirements match | pass | pass | pass | pass | pass | pass |
 | Template sections keep names and order | pass | pass | pass | pass | pass | pass |
+| Text follows `writing-style.md` | pass | pass | pass | pass | pass | pass |
 | Only documentation changes | pass | pass | pass | pass | pass | pass |
 | **Failed** | 3 | 4 | 4 | 4 | 3 | 3 |
 
-Three checks fail for every run, so only "Surprising limitations stated" separates them. The input does not say how many limitations are enough, so the comparison set the line itself: no limitation is left out that a reader runs into at runtime by following a sample or a statement. `core-readme-4` fails by one of them, `-2` by six and `-5` by four.
+The text was searched for contractions, semicolons, dashes, Oxford commas and vague qualifiers, not judged as a whole. Three checks fail for every run, so only "Surprising limitations stated" separates them. The input does not say how many limitations are enough, so the comparison set the line itself: no limitation is left out that a reader runs into at runtime by following a sample or a statement. `core-readme-4` fails by one of them, `-2` by six and `-5` by four.
 
 ### Tested behavior
 

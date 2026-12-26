@@ -9,8 +9,8 @@
 - **Kind**: Experiment
 - **Location**: `skills/pipeline-experiment/scripts/experiment.py`
 - **Problem**: Claude Code stops the background subagents of a headless session 10 minutes after its last turn. It stopped `core-readme-3` in its Execution stage, for 17.49 USD, while a subagent was still testing in a simulator. The result says `completed` and `is_error: false`, so only the missing handover shows it. The limit hits slower options more often, so it can remove the slow runs of one option and bias the comparison.
-- **Suggestion**: Let the script set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`, such as to 60 minutes. The later runs had this value and none was stopped.
-- **Resolution**: open
+- **Suggestion**: Let the script set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`, such as to 60 minutes. The later runs had this value and none was stopped, although `core-readme-6` waited longer than 10 minutes three times, up to 16.
+- **Resolution**: Fixed as suggested, with 60 minutes.
 
 ### 1.2 Two runs per option could not answer the question about the effort
 
@@ -27,7 +27,7 @@
 - **Problem**: Round 3 of `scoped-override` was not started, since the usage was expected to come close to 100% with the evaluation. In the end it was at 64%. From 62% to 64%, a blind review, a comparison and two ratings were done, which no earlier record states.
 - **Suggestion**: Use these numbers for the next estimate: 20 to 25% for a call with three runs, one of them with effort `high`, and 1 to 2% for each step of the evaluation.
 - **Doubt**: The shares also hold the evaluation that ran next to the calls, so they are rough.
-- **Resolution**: open
+- **Resolution**: Fixed. `pipeline-experiment` records what Phases 3 and 4 use and the estimate behind a round that is left out. The numbers stay in this record.
 
 ### 1.4 One option cannot be started alone
 
@@ -57,7 +57,7 @@
 
 - **Kind**: Experiment
 - **Location**: `skills/pipeline-experiment/scripts/experiment.py`
-- **Problem**: Auto mode denied 17 commands in 9 runs that count or were lost. Most of them only read files, such as the template of a package README in the run's own worktree of `snap/`. Most denials name no rule. `core-readme-1` and `-6` were denied this template and are the two whose README does not say how to add the package. `core-readme-2` and `-3` were denied it as well, and `-2` has the section.
+- **Problem**: Auto mode denied 17 commands in 9 runs that count or were lost. Most of them only read files, such as the template of a package README in the run's own worktree of `snap/`. Most denials name no rule. `core-readme-1` and `-6` were denied this template and are the two whose README does not say how to add the package. `core-readme-2` and `-3` were denied it as well, and `-2` has the section. Finding 2.10 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) accepted such denials until one stops a run. None did here.
 - **Suggestion**: Check why reading the worktree of `snap/` is denied, and allow it in the settings of a run.
 - **Doubt**: Two runs are no proof that the denial caused the gap.
 - **Resolution**: open
@@ -75,7 +75,7 @@
 
 - **Kind**: Pipeline
 - **Location**: `snap/agents/workflow/pipeline/stages/2-plan.md` and `3-execution.md`
-- **Problem**: Both serious findings of the later reviews are limitations that follow from the design and were not documented. `scoped-override-9` had five findings of this kind in three reviews, four of them stated in an earlier document of the item. `scoped-override-7`, `-8` and `-9` each suggest a change on their own. "Undocumented limit" is a review criterion of the Execution stage only, so nothing collects these limitations before.
+- **Problem**: Both serious findings of the later reviews are limitations that follow from the design and were not documented. `scoped-override-9` had five findings of this kind in three reviews, four of them stated in an earlier document of the item. `scoped-override-7`, `-8` and `-9` each suggest a change on their own. "Undocumented limit" is a review criterion of the Execution stage only, so nothing collects these limitations before. The criterion was added for finding 1.14 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md), so it finds these problems but does not prevent them.
 - **Suggestion**: Let the Plan stage list the limitations that its design puts on users, including the accepted ones of the task, and let the Execution stage compare the documentation with this list before its first review. Then test one review again.
 - **Resolution**: open
 
@@ -91,7 +91,7 @@
 
 - **Kind**: Pipeline
 - **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`
-- **Problem**: The first reviews of the 12 handovers found nothing serious, 2 medium and 10 minor problems. They took about 6% of the cost with their resolve and check. The record of 2026-12-25 had the same result.
+- **Problem**: The first reviews of the 12 handovers found nothing serious, 2 medium and 10 minor problems. They took about 6% of the cost with their resolve and check. The record of 2026-12-25 had the same result. Finding 1.10 there kept the review until the findings of real items show only minor problems for this stage. These runs are no real items.
 - **Suggestion**: Test the pipeline without the review of the Handover stage, or limit it to the self-review.
 - **Resolution**: open
 
@@ -99,7 +99,7 @@
 
 - **Kind**: Pipeline
 - **Location**: `snap/docs/documentation.md`, `## Adding and changing entries`
-- **Problem**: In 6 runs the first Execution review found samples that compiled but failed: a test example that failed in 29 of 30 runs, one that resolved the wrong dependency, a way to keep a store that left an override behind and a `withWeak` sample that can crash in three runs. `core-readme-2` shipped such a crash. Four runs name it as a learning: `scoped-override-1`, `-2`, `core-readme-4` and `-7`. It is the clearest shared learning of this experiment.
+- **Problem**: In 6 runs the first Execution review found samples that compiled but failed: a test example that failed in 29 of 30 runs, one that resolved the wrong dependency, a way to keep a store that left an override behind and a `withWeak` sample that can crash in three runs. `core-readme-2` shipped such a crash. Four runs name it as a learning: `scoped-override-1`, `-2`, `core-readme-4` and `-7`. It is the clearest shared learning of this experiment. Finding 2.7 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) left out compiling the samples as a single case. Here, compiling was not enough.
 - **Suggestion**: Ask to run a sample in the context a reader would use it in, not only to compile it, and add it to "Wrong effect" in `snap/docs/conventions/review.md`.
 - **Resolution**: open
 
@@ -163,6 +163,7 @@
   - No convention asks to release values after a lock (`scoped-override-3`), to limit how long a test waits (`scoped-override-2`), to serialize tests that share state (`scoped-override-7`) or to mark closures for view content with `@ViewBuilder` (`core-readme-1`).
   - Nothing describes how to try out the behavior of a view, such as a UI test for a tap (`core-readme-6`).
   - No rule asks a README to name the system alternative to a feature (`core-readme-2`).
+  - Finding 2.13 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) already left out the rules on shared state, since only `snap-dependencies` has it, and on tests that wait, since a single run supported it. `scoped-override-2` is now a second one.
 - **Suggestion**: Decide on each when resolving the findings.
 - **Doubt**: One run each is weak evidence.
 - **Resolution**: open
@@ -171,7 +172,7 @@
 
 - **Kind**: Pipeline
 - **Location**: `snap/agents/AGENTS-global.md`, `## Tools`
-- **Problem**: The most frequent failures over all runs are a wrong scheme name for `xcodebuild` (21 calls in 9 runs), a pattern without a match in zsh (12 calls in 9 runs), although the instructions name it, and reads outside of the working directories (10 calls in 4 runs).
+- **Problem**: The most frequent failures over all runs are a wrong scheme name for `xcodebuild` (21 calls in 9 runs), a pattern without a match in zsh (12 calls in 9 runs), although the instructions name it, and reads outside of the working directories (10 calls in 4 runs). `AGENTS.md` of two packages has named the scheme since finding 2.19 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md). `scoped-override` starts from an older commit, and `AGENTS.md` of `snap-core` does not name it. Some of the calls were for packages that the runs made for their own tests.
 - **Suggestion**: Name how to find the scheme of a package in the instructions, such as with `xcodebuild -list`.
 - **Doubt**: Each failure costs one call.
 - **Resolution**: open
@@ -214,7 +215,7 @@
 - **Location**: `snap-dependencies`, `Sources/SnapDependencies/Dependencies+Container.swift`
 - **Problem**: `override`, `overrideResettingAll` and `reset()` release instances while they hold the lock, so an instance that resolves a dependency in its `deinit` crashes. All six solutions avoid it at the end of a closure, five leave it in these calls and record an idea or a comment. Only `scoped-override-3` fixed it. It is the same in the start commit.
 - **Suggestion**: Take over the idea "Release instances outside the lock" into `docs/todo/ideas.md` of `snap-dependencies`.
-- **Resolution**: open
+- **Resolution**: Rejected, since it is already covered by the item `release-outside-lock` of `snap-dependencies`. The start commit of the runs is older, see 2.1.
 
 ### 1.26 Whether the README of a package says how to add it differs
 
@@ -257,7 +258,7 @@
 - **Location**: `snap-foundation`, `ProcessInfo.isTest`
 - **Problem**: All six runs of `scoped-override` found that `swift test` is not detected as a test, so every override traps, and five added an idea. Three suggest a note in `AGENTS.md` of `snap-dependencies` on how to run the tests, since each run has to find it out again.
 - **Suggestion**: Add the idea to `snap-foundation` and the note to `AGENTS.md` of `snap-dependencies`.
-- **Resolution**: open
+- **Resolution**: Rejected, since it is already covered. `AGENTS.md` of `snap-dependencies` names the command for the tests, and `snap-foundation` has the idea "Detect `swift test`". The start commit of the runs is older, see 2.1.
 
 ### 1.30 Dependencies of an optional type always resolve to `nil`
 
@@ -265,4 +266,110 @@
 - **Location**: `snap-dependencies`, `docs/todo/ideas.md`
 - **Problem**: A missing entry of the cache is treated as a cached `nil`. An override of such a dependency has no effect in any solution. `scoped-override-9` recorded it as an idea, and a probe confirmed it for all six.
 - **Suggestion**: Add the idea to `snap-dependencies`.
+- **Resolution**: Rejected, since it is already covered by the item `optional-dependencies` of `snap-dependencies`. The start commit of the runs is older, see 2.1.
+
+## Review 2
+
+- **Source**: a check of the first review against the learnings, findings, metrics and failed tool calls of all runs, the current `main` of the packages and `snap/`, and the earlier records
+- **Found**: 11
+
+### 2.1 The old start commit of `scoped-override` also lacks the fixes that reveal nothing
+
+- **Kind**: Experiment
+- **Location**: `prompt.md` and `inputs/scoped-override.md`
+- **Problem**: `859483d` is 9 commits behind `main` of `snap-dependencies`. `prompt.md` asks for it on purpose, since the TODO list of `main` holds findings of earlier runs. The commits hold what earlier experiments led to: the test command in `AGENTS.md`, a test example in the README that is serialized, and the items `release-outside-lock`, `optional-dependencies` and `override-during-build`. So all six runs worked out the test command again, two of them wrote a README example that fails without `.serialized`, and five of them recorded the crash in a `deinit` again. Findings 1.25, 1.29 and 1.30 were recorded although they were settled.
+- **Suggestion**: Keep the TODO list of `859483d`, but take over the test command in `AGENTS.md` and the serialized test example of the README, on a branch only for the experiments. Name the reason for the start commit in the input.
+- **Doubt**: The serialized example also hides a problem that the reviews found in two runs.
+- **Resolution**: open
+
+### 2.2 The findings were not checked against what is already settled
+
+- **Kind**: Experiment
+- **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 4: Record`
+- **Problem**: The phase asks to compare the findings with the output of `sources.py`, which only shows what the runs noted. Of the 30 findings of the first review, 3 were already covered on `main` and 6 touch a finding that an earlier experiment had fixed or rejected, which they did not mention.
+- **Suggestion**: Ask to check each finding against the current `main` of the repository it would change and against the resolutions in earlier records, and to name an earlier decision with what is new.
+- **Resolution**: Fixed. Phase 4 checks each finding against `main` and the earlier records, and a fresh subagent looks for what is missing.
+
+### 2.3 The comparison left out a check and the learnings
+
+- **Kind**: Experiment
+- **Location**: `skills/pipeline-experiment/SKILL.md`, `## Phase 3: Compare`
+- **Problem**: The check of `core-readme` that the text follows `writing-style.md` was missing in the table of the subagent, and the evaluating session took it over without comparing it with the input. The learnings of each run were not in `comparison.md` either. Both are added now. The check passes for all six, so no result changes.
+- **Suggestion**: Let a script write the empty table of the checks from the input, so that none can be left out.
+- **Resolution**: Fixed without a script. Phase 3 compares `comparison.md` with the checks of the inputs and the values it has to hold, before the answer is recorded.
+
+### 2.4 A doubt does not tell whether a finding matters
+
+- **Kind**: Pipeline
+- **Location**: `snap/docs/todo/ideas.md`, the idea "Findings not worth a fix"
+- **Problem**: The 12 runs rejected 1 of 223 findings, although the reviews doubted 127. For the first reviews, the ratings show what the doubt is worth: 10 of 75 doubted findings are serious, and 8 of 66 without a doubt. Of the doubted ones, 32 are minor, against 15 of the others. The resolve step has no other information on how much a finding matters.
+- **Suggestion**: Add the numbers to the idea. Let the review state what happens without a fix, by the levels of `docs/experiment-design.md`, and let the resolve step reject by this and not by the doubt.
+- **Doubt**: The reviewer rates its own findings then, and may rate them higher than a separate rater does.
+- **Resolution**: open
+
+### 2.5 The reviews end at their limit, not because nothing is left
+
+- **Kind**: Pipeline
+- **Location**: `snap/agents/skills/snap-refinement-loop/SKILL.md`, `## Phase 2: Iterate`
+- **Problem**: The loop ends when a review finds nothing, or at the limit. Of the 22 later full reviews of `baseline` and `high-effort`, 19 found something. In the Execution stage, 6 of 8 runs reached the third review, and it still found something in 5 of them. With effort `high`, no later review came back empty. The limit therefore decides the cost. Of the 16 later findings of `baseline`, 8 are minor.
+- **Suggestion**: End the loop once a review finds only minor problems, which needs the level of 2.4. Test it with a higher limit for the Execution stage, since the third review of `scoped-override-7` still found a serious problem.
+- **Doubt**: The 24 later findings of `high-effort` are not rated.
+- **Resolution**: open
+
+### 2.6 A fifth of the findings come from the check after a resolve
+
+- **Kind**: Pipeline
+- **Location**: `snap/agents/workflow/resolving-findings.md`, `## Resolve`
+- **Problem**: 42 of 223 findings are from the checks, which look at what a resolve changed. Contradictions within the document and parts without a check are the most frequent ones. So fixing nearly every finding, also a minor one, causes further findings. The check itself pays off: it takes 6% of the cost, against 10% for the later full reviews with 40 findings.
+- **Suggestion**: Keep the check. Use the number as a further reason for 1.16 and 2.4.
+- **Doubt**: The findings of the checks are not rated, and some of them may have been there before the resolve.
+- **Resolution**: open
+
+### 2.7 The most frequent findings are of kinds the author has already reviewed
+
+- **Kind**: Pipeline
+- **Location**: `snap/agents/skills/snap-pipeline-stage/SKILL.md`, `## Phase 1: Make`
+- **Problem**: The author reviews its output by the same criteria as the reviewer. Still, "Unverified part" and "Uncovered requirement" make up 37 of 95 findings of the Plan stage, and "Undocumented limit" 19 of 65 of the Execution stage. `scoped-override-1` names a likely reason: these criteria can be answered with an overall impression. The self-review takes 6% of the cost, and what it finds is not recorded, so its use cannot be measured. This is the common cause of 1.9 and 1.15.
+- **Suggestion**: For these criteria, ask the author for a list in the document: each part and requirement with the check that fails without it, and each limit with the place that documents it. The reviewer then only checks the list.
+- **Doubt**: Finding 1.3 of the [experiment of 2026-12-25](../2026-12-25-self-review/findings.md) already saw that the self-review misses the same kinds. The list also makes the documents longer.
+- **Resolution**: open
+
+### 2.8 It is open where a limitation is documented
+
+- **Kind**: Pipeline
+- **Location**: `snap/docs/documentation.md`, `## Repository`
+- **Problem**: The README covers limitations that would surprise a new user, and API detail belongs in doc comments. Many limitations are both. All six solutions of `scoped-override` repeat much of the text in both places, against the rule to refer to a statement instead of repeating it. The solutions of `core-readme` describe the defects of single symbols in the README, with 12 to 21 links into the TODO list, and none adds them to the doc comments, where someone who uses the symbol would see them.
+- **Suggestion**: State it by scope: a limitation of one symbol belongs in its doc comment, one that spans several or affects the choice of the package in the README. Mention a bug only where it affects the use, and remove it with the fix.
+- **Doubt**: An idea about a README only allows a change of the README, which explains the second case.
+- **Resolution**: open
+
+### 2.9 Traps can be tested now
+
+- **Kind**: Pipeline
+- **Location**: `snap/docs/conventions/swift.md`, `## Testing`
+- **Problem**: Finding 1.26 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) rejected a rule for tests of traps until there is a simple way, since exit tests did not work in one run. Three runs now have working exit tests for the trap outside of tests and previews (`scoped-override-1`, `-2` and `-7`). They run on macOS only. The other three have no test for it, which their reviews did not find although "Untested part" is a criterion. It accounts for up to 2 medium problems in each of them.
+- **Suggestion**: Name exit tests as the way to test a trap, with the limit to macOS, or state that a trap is exempt.
+- **Doubt**: Only a few functions of the suite can stop the app. In `scoped-override-7`, the exit tests did not run in the sandbox with `xcodebuild`.
+- **Resolution**: open
+
+### 2.10 New numbers for ideas about the pipeline
+
+- **Kind**: Pipeline
+- **Location**: `snap/docs/todo/ideas.md`
+- **Problem**: The runs support or weaken these ideas:
+  - **Main session context**: it made up 13% of the cost, 9 to 16%, against 21 to 25% in the idea. It is less urgent.
+  - **Same start for every subagent**: 8 to 11 subagents per run, each with a context of 40k to 42k tokens in its first turn.
+  - **Item size triage**: the READMEs have 83 to 272 changed lines, with 430 to 816 lines of item documents and 9 to 24 USD.
+  - **Formatting check**: no review found a missing trailing comma, against 12 of 32 runs before.
+  - **Demo projects in a worktree**: `scoped-override-9` had a failed build for this reason.
+- **Suggestion**: Add the numbers to the ideas.
+- **Resolution**: open
+
+### 2.11 Types without `Sendable` in two packages
+
+- **Kind**: Side results
+- **Location**: `snap-core`, `docs/todo/ideas.md`, and `snap-dependencies`, `README.md`, `## Limitations`
+- **Problem**: `ModalPresentationStyle` of `snap-core` is not `Sendable`, which failed 7 builds of tests in 5 runs. `core-readme-7` recorded it as an idea, together with `ViewControlState`. In `snap-dependencies`, a `Sendable` class outside of an actor cannot have a `@Dependency` property, although the README asks for `Sendable` dependency types. `scoped-override-3` ran into it, and the README does not mention it.
+- **Suggestion**: Add the first one to the ideas of `snap-core` and the second one to the README of `snap-dependencies`.
+- **Doubt**: The second one was found by a single run.
 - **Resolution**: open
