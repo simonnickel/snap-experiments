@@ -171,6 +171,22 @@ CLAUDE
     run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test single some-idea --option c
     check "An unknown option is rejected" has "no option \`c\`"
 
+    echo '[{"label": "plain", "model": "claude-opus-5-6", "effort": "medium",
+        "prompt": "Make this change"}]' > "$folder/options.json"
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test plain some-idea
+    check "A prompt without the input is rejected" has "has no \`{input}\`"
+    echo '[{"label": "plain", "model": "claude-opus-5-6", "effort": "medium",
+        "prompt": "Make this change: {input}"}]' > "$folder/options.json"
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" NO_HANDOVER=1 python3 -B "$EXPERIMENT" run test plain some-idea
+    check "A run with a prompt needs no handover" succeeds
+    check "A run with a prompt starts a plain session" grep -qxF "Make this change: some-idea" "$ROOT/bin/arguments"
+    check "A plain session is not told to use the pipeline" not grep -qF "snap-pipeline" "$ROOT/bin/arguments"
+    check "A plain session is told not to read experiments as well" \
+        grep -qF "Do not read or search the repository \`snap-experiments\`" "$ROOT/bin/arguments"
+    check "A plain session has a bundle" test -e "$folder/bundles/plain-1.bundle"
+
+    echo '[{"label": "a", "model": "claude-opus-5-6", "effort": "medium"},
+        {"label": "b", "model": "claude-opus-5-6", "effort": "medium"}]' > "$folder/options.json"
     run_in "$CORE" env PATH="$ROOT/bin:$PATH" FAIL=1 python3 -B "$EXPERIMENT" run test failing some-idea --runs 2
     check "No run starts after two failed sessions" has "failing-3: not started" "failing-4: not started"
     check "A run that did not start is not recorded" \

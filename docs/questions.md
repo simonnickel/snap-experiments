@@ -17,7 +17,7 @@ When a new result disagrees with an earlier one:
 
 ## Is the pipeline better than a plain session?
 
-- **Experiment**: the pipeline against a plain session with the same idea, on a small and a large input. It needs the idea "Runs without the pipeline" in the [TODO list](todo/ideas.md) first.
+- **Experiment**: the pipeline against a plain session with the same idea, on a small and a large input. The session keeps the conventions, so only the pipeline differs.
 - **Answer**: Unknown.
 - **Evidence**:
   - [2026-12-24](../records/2026-12-24-evaluation-command/notes.md), Opus 5.6: one run against a conversation, not a fair comparison. Both got the numbers right, the pipeline with about four times the code.

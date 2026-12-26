@@ -115,6 +115,16 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(self.read(record)["left_out"], "no handover")
         self.assertIsNone(self.read(record, kept=["idea-1"])["left_out"])
 
+    def test_plain_session_counts_with_its_commits(self):
+        record = self.record("idea-1", {})
+        record["option"] = {"label": "plain", "prompt": "Make this change: {input}"}
+        self.assertIsNone(self.read(record)["left_out"])
+        self.assertEqual(self.read(record, left_out=["idea-1"])["left_out"], "named")
+        os.remove(os.path.join(self.folder, "bundles", "idea-1.bundle"))
+        self.assertEqual(self.read(record)["left_out"], "no commits")
+        os.truncate(os.path.join(self.folder, "results", "idea-1.json"), 0)
+        self.assertEqual(self.read(record, kept=["idea-1"])["left_out"], "no cost")
+
     def test_named_run_is_left_out(self):
         record = self.record("idea-1", {"metrics.md": METRICS, "4-handover.md": ""})
         self.assertEqual(self.read(record, left_out=["idea-1"])["left_out"], "named")

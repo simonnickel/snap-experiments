@@ -14,12 +14,14 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
 - `options.json`, the options to test, written before the runs. A list of objects, each with a unique `label`, the
   `model` and the `effort` of the session, and optionally `instructions` appended to the system prompt of the run and a
   `commit` of `snap/` whose pipeline the run reads. The model is a full id, since an alias such as `opus` moves to a
-  newer model. An option without instructions and commit serves as the baseline. For example:
+  newer model. A `prompt` starts a plain session instead of the pipeline, with `{input}` in the place of the input. The
+  option labeled `baseline` is the one `evaluate.py` compares the others with. For example:
 
       [
         {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium"},
         {"label": "sonnet-reviews", "model": "claude-opus-5-6", "effort": "medium",
          "instructions": "Start every review subagent with the model sonnet."},
+        {"label": "plain", "model": "claude-opus-5-6", "effort": "medium", "prompt": "Make this change: {input}"},
         {"label": "new-review", "model": "claude-opus-5-6", "effort": "medium", "commit": "experiment/new-review"}
       ]
 
@@ -30,8 +32,8 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
   the run in USD at list price (`total_cost_usd`), also per model (`modelUsage`), both including the subagents.
   The file is empty for an interrupted run and does not cover a part resumed by hand. The script keeps only the fields
   in `RESULT_FIELDS`, since the report also holds details of the account, such as when its login expires. A report that
-  is not JSON stays as it is. The time of a run is taken from its `metrics.md`, since the `duration_ms` of the report
-  appears to leave out the time a session waits for a subagent.
+  is not JSON stays as it is. The time of a run is taken from its `metrics.md`, which a plain session does not write,
+  since the `duration_ms` of the report appears to leave out the time a session waits for a subagent.
 - Other files, such as notes and the comparison, which the script does not touch.
 
 The script starts `--runs` runs of the input, such as an idea, an item id or a task description, for each option, or
@@ -39,8 +41,8 @@ only for the one named by `--option`, such as to replace a lost run. It starts o
 options run under a similar load, and up to `--parallel` runs at the same time. `parallel` in the record of a run
 states that number, since the times of runs are only comparable under the same load. After `FAILED_SESSIONS` failed
 sessions, such as at the usage limit, it starts no further run. Each run is a headless `claude -p` session with
-`/snap-pipeline <input>` as its prompt. It runs without hooks, such as the status hooks of SNAP, since a commit under
-test has the hooks of its own time, so the options would start with different context.
+`/snap-pipeline <input>` as its prompt, unless its option has one. It runs without hooks, such as the status hooks of
+SNAP, since a commit under test has the hooks of its own time, so the options would start with different context.
 
 A run reads the pipeline of `snap/` at the commit of its option, or without one at the current commit of `snap/`. Its
 session starts in a worktree of its own, detached at that commit, under `.worktrees/experiments/<experiment>/` of the
@@ -76,7 +78,8 @@ The temporary folder is `/private/tmp/snap-run-<start of the session id>`, since
 shared by all sessions when the path is long.
 
 The autonomous mode, the clone and the start commit of the item, the rule not to read experiments and the option's
-instructions are appended to the system prompt, so they do not become part of the item. Claude Code records the
+instructions are appended to the system prompt, so they do not become part of the item. A plain session is told to work
+without asking instead of the autonomous mode, and is not told to follow the skills. Claude Code records the
 appended system prompt with the session and sends it again when the session is resumed, until the conversation is
 compacted, so a run resumed after a compaction loses them. The record of a run is written before the session starts,
 so a run that is interrupted or still running is part of the experiment. It holds `pipeline`, the commit the run read,
@@ -101,7 +104,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 REQUIRED_FIELDS = ["label", "model", "effort"]
-OPTION_FIELDS = [*REQUIRED_FIELDS, "instructions", "commit"]
+OPTION_FIELDS = [*REQUIRED_FIELDS, "instructions", "commit", "prompt"]
 # The values of `claude --effort`, which only warns about another value and runs with the default effort.
 EFFORTS = ["low", "medium", "high", "xhigh", "max"]
 # The fields of the report of Claude Code that are kept: how the run ended, its final message, its cost and its tokens.
@@ -174,6 +177,8 @@ def read_options(folder):
         unknown = set(option) - set(OPTION_FIELDS)
         if unknown:
             sys.exit(f"experiment.py: option `{option['label']}` has unknown fields: {', '.join(sorted(unknown))}")
+        if "{input}" not in option.get("prompt", "{input}"):
+            sys.exit(f"experiment.py: the prompt of option `{option['label']}` has no `{{input}}`")
         labels.append(option["label"])
     if len(set(labels)) != len(labels):
         sys.exit(f"experiment.py: the labels in {path} are not unique")
@@ -348,13 +353,21 @@ def access_settings(clone, worktree, snap_main, temporary, worktrees):
     }
 
 
-def run_instructions(clone, worktree, commit, instructions):
+def run_instructions(clone, worktree, commit, option):
     """How to run, appended to the system prompt, so the Task stage does not take it as part of the input."""
-    text = (f"This session is a run of a pipeline experiment. Mode: autonomous. The item belongs to the repository "
-            f"`{clone}`, which is the working folder of the item: read its input there, and create the item's branch "
-            f"and worktree in it, as `snap-pipeline-branch` describes, with the branch starting from the commit "
-            f"`{commit}`. Read the skills and the files of `snap/` they refer to in `{worktree}`. "
-            "Follow the skills as written, without asking. Do not read or search the repository "
+    if option.get("prompt"):
+        # The branch has the name of a pipeline branch, so its bundle and its evaluation need no other rules.
+        task = (f"This session is a run of an experiment. The change belongs to the repository `{clone}`: make it on a "
+                f"new branch `pipeline/<short name>` that starts from the commit `{commit}`, in a worktree in "
+                f"`{clone}/.worktrees/`, and commit it. Read the files of `snap/` in `{worktree}`. "
+                "Work without asking. ")
+    else:
+        task = (f"This session is a run of a pipeline experiment. Mode: autonomous. The item belongs to the repository "
+                f"`{clone}`, which is the working folder of the item: read its input there, and create the item's "
+                f"branch and worktree in it, as `snap-pipeline-branch` describes, with the branch starting from the "
+                f"commit `{commit}`. Read the skills and the files of `snap/` they refer to in `{worktree}`. "
+                "Follow the skills as written, without asking. ")
+    text = (f"{task}Do not read or search the repository "
             "`snap-experiments`, or `docs/experiments/` of any repository, in any checkout, and tell each subagent the "
             "same: they hold the inputs and the results of experiments, which would change the result. The same holds "
             f"for the folders next to `{os.path.dirname(clone)}`, which belong to other runs. The session runs in a "
@@ -365,7 +378,7 @@ def run_instructions(clone, worktree, commit, instructions):
             "result and the path of the full log. The folder lies in the clone or in the temporary folder. Give it an "
             "absolute path without a variable, since `$TMPDIR` has another value there. The script sets "
             "`-derivedDataPath` itself. Do not print or read the script, since such a command can be denied.")
-    return text + (f"\n\n{instructions}" if instructions else "")
+    return text + (f"\n\n{option['instructions']}" if option.get("instructions") else "")
 
 
 def reduce_result(path):
@@ -483,8 +496,9 @@ def run(arguments):
         if problem:
             report(name, problem)
             return
-        command = [claude, "-p", f"/snap-pipeline {arguments.input}",
-                   "--append-system-prompt", run_instructions(clone, worktree, commit, option.get("instructions")),
+        prompt = option.get("prompt", "/snap-pipeline {input}").replace("{input}", arguments.input)
+        command = [claude, "-p", prompt,
+                   "--append-system-prompt", run_instructions(clone, worktree, commit, option),
                    "--add-dir", clone,
                    "--settings", json.dumps(access_settings(clone, worktree, snap_main, temporary, worktrees)),
                    "--setting-sources", "user,project", "--strict-mcp-config",
@@ -505,7 +519,7 @@ def run(arguments):
         for problem in write_bundle(clone, commit, os.path.join(folder, "bundles", f"{name}.bundle")):
             report(name, problem)
         # A session that stops early, such as at a denied command, still ends with status 0.
-        if status == 0 and not has_handover(clone, commit):
+        if status == 0 and not option.get("prompt") and not has_handover(clone, commit):
             report(name, "no `4-handover.md`, so its final message has to tell why it ended")
 
     with ThreadPoolExecutor(max_workers=arguments.parallel) as executor:

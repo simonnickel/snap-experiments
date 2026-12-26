@@ -4,7 +4,7 @@ What the setup of the experiments has to support, and how runs are started, chec
 
 ## Types of experiments
 
-The skill, its script and the inputs should make these types possible. They are soft requirements: they guide the design, but a type only has to be supported once an experiment needs it. "Value of the pipeline" and "Documentation of a package" are not supported yet, see the ideas "Runs without the pipeline" and "Runs without the source of a package" in the [TODO list](todo/ideas.md).
+The skill, its script and the inputs should make these types possible. They are soft requirements: they guide the design, but a type only has to be supported once an experiment needs it. "Documentation of a package" is not supported yet, see the idea "Runs without the source of a package" in the [TODO list](todo/ideas.md).
 
 | Type | Question | What has to be possible |
 |---|---|---|

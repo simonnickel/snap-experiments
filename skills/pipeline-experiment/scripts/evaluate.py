@@ -3,8 +3,8 @@
 options can be compared.
 
 Usage: evaluate.py <experiment> [--leave-out <run> ...] [--keep <run> ...] [--solutions <folder>]
-  --leave-out  Runs that do not count, such as one that saw the results of another run. A run without a handover is
-               left out without naming it. Its row stays in the tables of the runs.
+  --leave-out  Runs that do not count, such as one that saw the results of another run. A run without a handover, or a
+               plain session without commits, is left out without naming it. Its row stays in the tables of the runs.
   --keep       Runs that count without a handover, such as one that ended early for a flawed idea.
   --solutions  Also writes the solution of each run that counts into this folder. A solution it already
                holds stays as it is, so runs can be added later.
@@ -20,7 +20,7 @@ history and `docs/todo/`, whose documents show the stages. The script prints whi
 changes nothing else has no solution.
 
 The cost is the one Claude Code reports. The time, the findings and the shares of the cost are read from `metrics.md`,
-which rounds them. The options are compared with the one labeled `baseline`.
+which rounds them, so a plain session has only its cost. The options are compared with the one labeled `baseline`.
 """
 
 import argparse
@@ -96,10 +96,15 @@ def read_run(folder, record, repository, left_out=(), kept=()):
     metrics = "".join(git(repository, "show", f"{branch}:{path}") for path in paths if path.endswith("/metrics.md"))
     if name in left_out:
         reason = "named"
+    elif record["option"].get("prompt"):
+        # A plain session writes no handover, so its commits have to show that it finished.
+        reason = None if branch or name in kept else "no commits"
     elif name not in kept and not any(path.endswith("/4-handover.md") for path in paths):
         reason = "no handover"
     else:
-        reason = "no cost" if result.get("total_cost_usd") is None else None
+        reason = None
+    if not reason and result.get("total_cost_usd") is None:
+        reason = "no cost"
     summary = {row["Stage"]: row for row in table(metrics, "Summary")}
     steps = table(metrics, "Steps")
     total = sum(tokens(step["Cost"]) for step in steps)
