@@ -55,6 +55,7 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
 - Then let a subagent per input compare its solutions, starting from their reviews. It reports where they differ and what follows from it for someone who uses or maintains the code, and checks each problem in all of them.
 - Tell all of these subagents not to read this repository, since it can reveal the option.
 - Confirm each problem by a test or against the source, and check whether the run recorded it as an idea, which these subagents do not see. Add it and the differences to `comparison.md`, by run and option, with its severity, and keep problems of style apart from the rest.
+- Compare `comparison.md` with the list of values above and with each check of the inputs, and add what is missing, since a missing check can change the answer.
 - Present the comparison and what it says about the question. Name a difference that the number of runs does not support, and ask whether to start further runs, such as for one that was left out.
 - Record the answer in `notes.md`, with its certainty as described in `## Comparing options` of `docs/experiment-design.md`.
 
@@ -66,8 +67,9 @@ When the user asks for an unattended experiment, ask at once for missing inputs 
   - **Input**: a check that is unclear, that a good solution fails or that every run passes.
   - **Solutions**: a decision the runs make differently because a convention leaves it open, and a problem that several runs share. What only concerns the package goes to its `ideas.md` instead.
   - **Side results**: what a run did beyond its change that is worth taking over, such as an idea it added to the TODO list.
+- Check each finding against the current `main` of the repository it would change, including its TODO list, and against the findings of earlier records. Leave out one that is already covered or decided, unless there is new evidence. In that case, name the item or the decision and what is new.
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
-- Compare `findings.md` with the output of `scripts/sources.py` again, entry by entry and not from memory. Add what it lacks, and tell the user which kinds of entries you left out and why.
+- Let a fresh subagent compare `findings.md` with `notes.md`, `measures.md`, `comparison.md` and the output of `scripts/sources.py`, entry by entry. It reports what is missing, including a kind of finding or a failure that recurs over several runs, and a finding that contradicts a decision in `notes.md`. Add what holds as a further review, after the same check against `main` and the earlier records. Tell the user which kinds of entries you left out and why.
 - Update each question of `docs/questions.md` the experiment says something about, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
