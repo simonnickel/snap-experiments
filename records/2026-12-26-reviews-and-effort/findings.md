@@ -305,7 +305,7 @@
 - **Problem**: The 12 runs rejected 1 of 223 findings, although the reviews doubted 127. For the first reviews, the ratings show what the doubt is worth: 10 of 75 doubted findings are serious, and 8 of 66 without a doubt. Of the doubted ones, 32 are minor, against 15 of the others. The resolve step has no other information on how much a finding matters.
 - **Suggestion**: Add the numbers to the idea. Let the review state what happens without a fix, by the levels of `docs/experiment-design.md`, and let the resolve step reject by this and not by the doubt.
 - **Doubt**: The reviewer rates its own findings then, and may rate them higher than a separate rater does.
-- **Resolution**: open
+- **Resolution**: Added to the idea "Findings not worth a fix" in `snap/docs/todo/ideas.md`. A level for each finding was left out, since it makes the pipeline more formal and its effect is untested.
 
 ### 2.5 The reviews end at their limit, not because nothing is left
 
@@ -314,7 +314,7 @@
 - **Problem**: The loop ends when a review finds nothing, or at the limit. Of the 22 later full reviews of `baseline` and `high-effort`, 19 found something. In the Execution stage, 6 of 8 runs reached the third review, and it still found something in 5 of them. With effort `high`, no later review came back empty. The limit therefore decides the cost. Of the 16 later findings of `baseline`, 8 are minor.
 - **Suggestion**: End the loop once a review finds only minor problems, which needs the level of 2.4. Test it with a higher limit for the Execution stage, since the third review of `scoped-override-7` still found a serious problem.
 - **Doubt**: The 24 later findings of `high-effort` are not rated.
-- **Resolution**: open
+- **Resolution**: Added to the same idea as 2.4. The loop stays as it is until an experiment has tested another end.
 
 ### 2.6 A fifth of the findings come from the check after a resolve
 
