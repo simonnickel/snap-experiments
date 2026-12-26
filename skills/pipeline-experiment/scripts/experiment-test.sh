@@ -165,6 +165,12 @@ CLAUDE
     check "A run does not read the transcripts of the other runs of its call" \
         json "$ROOT/settings.json" '[.sandbox.filesystem.denyRead[] | select(contains("worktrees-experiments"))] | length == 3'
 
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test single some-idea --option b
+    check "Only the named option is started" \
+        test "$(jq -r 'select(.run | startswith("single")) | .run + .option.label' "$folder/runs.jsonl")" = "single-1b"
+    run_in "$CORE" env PATH="$ROOT/bin:$PATH" python3 -B "$EXPERIMENT" run test single some-idea --option c
+    check "An unknown option is rejected" has "no option \`c\`"
+
     run_in "$CORE" env PATH="$ROOT/bin:$PATH" FAIL=1 python3 -B "$EXPERIMENT" run test failing some-idea --runs 2
     check "No run starts after two failed sessions" has "failing-3: not started" "failing-4: not started"
     check "A run that did not start is not recorded" \

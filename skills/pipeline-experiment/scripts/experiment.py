@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Starts the runs of a pipeline experiment, so a change to the pipeline can be judged by its runs.
 
-Usage: experiment.py run <experiment> <name> <input> [--runs <n>] [--parallel <n>]
+Usage: experiment.py run <experiment> <name> <input> [--option <label>] [--runs <n>] [--parallel <n>]
        experiment.py bundle <experiment>
 
 `run` starts the runs of an input, from the checkout of the repository the item belongs to, such as a package. `<name>`
@@ -34,13 +34,13 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
   appears to leave out the time a session waits for a subagent.
 - Other files, such as notes and the comparison, which the script does not touch.
 
-The script starts `--runs` runs of the input, such as an idea, an item id or a task description, for each option. It
-starts one run of each option in turn, so the options run under a similar load, and up to `--parallel` runs at the same
-time. `parallel` in the record of a run states that number, since the times of runs are only comparable under the same
-load. After `FAILED_SESSIONS` failed sessions, such as at the usage limit, it starts no further run. Each run is a
-headless `claude -p` session with `/snap-pipeline <input>` as its prompt. It runs without hooks, such as the status
-hooks of SNAP, since a commit under test has the hooks of its own time, so the options would start with different
-context.
+The script starts `--runs` runs of the input, such as an idea, an item id or a task description, for each option, or
+only for the one named by `--option`, such as to replace a lost run. It starts one run of each option in turn, so the
+options run under a similar load, and up to `--parallel` runs at the same time. `parallel` in the record of a run
+states that number, since the times of runs are only comparable under the same load. After `FAILED_SESSIONS` failed
+sessions, such as at the usage limit, it starts no further run. Each run is a headless `claude -p` session with
+`/snap-pipeline <input>` as its prompt. It runs without hooks, such as the status hooks of SNAP, since a commit under
+test has the hooks of its own time, so the options would start with different context.
 
 A run reads the pipeline of `snap/` at the commit of its option, or without one at the current commit of `snap/`. Its
 session starts in a worktree of its own, detached at that commit, under `.worktrees/experiments/<experiment>/` of the
@@ -389,6 +389,10 @@ def run(arguments):
         sys.exit(f"experiment.py: {REPOSITORY} is not set up with a checkout of snap/. Run /snap-setup-project in it.")
     folder = experiment_folder(arguments.experiment)
     options = read_options(folder)
+    if arguments.option is not None:
+        options = [option for option in options if option["label"] == arguments.option]
+        if not options:
+            sys.exit(f"experiment.py: no option `{arguments.option}` in options.json")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", arguments.name):
         sys.exit(f"experiment.py: the name `{arguments.name}` needs lowercase letters, digits and hyphens")
     if arguments.runs < 1:
@@ -521,6 +525,7 @@ def main():
     run_parser.add_argument("input", help="the run to do, such as an idea, an item id or a task description")
     run_parser.add_argument("--runs", type=int, default=1, help="the number of runs per option, 1 by default")
     run_parser.add_argument("--parallel", type=int, default=1, help="the number of runs at the same time, 1 by default")
+    run_parser.add_argument("--option", metavar="label", help="start only the runs of this option of options.json")
     run_parser.set_defaults(action=run)
     bundle_parser = commands.add_parser("bundle", help="write the bundles of the runs again from their clones")
     bundle_parser.add_argument("experiment", help=f"the name of the experiment's folder in {RECORDS}")
