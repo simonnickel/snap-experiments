@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now describes every public utility, and all four pipeline stages are done with no open findings.\n\n- **Branch**: `pipeline/complete-readme`, five commits on top of `f8ae544`. Nothing is pushed or merged.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-4/snap-core/.worktrees/pipeline/complete-readme`\n- **Setup problem**: when setting up the worktree, the script reported \"Import of the layers is not approved\". A session started there has the SNAP skills but not their instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-4/snap-core/.worktrees/pipeline/complete-readme/docs/todo/done/complete-readme/4-handover.md):\n\n> `README.md` now describes every public utility of the package, so a reader can tell what it offers and when to use it without reading the source. The sources are unchanged, and so is everything in the README above `## Setup`.\n>\n> - **Setup**: The new section `## Setup` shows how to add the package in `Package.swift` and in Xcode, on the branch `main`. It warns against adding it by version, since the only tag, `0.1.0`, is outdated.\n> - **Usage**: The new section `## Usage` replaces the sections `## Swift`, `## SwiftUI`, `## UIKit` and `## Others`, which only named a category. They are now its subsections, and `### SwiftUI` is divided by purpose, such as colors, state and layout or workarounds. Each utility has a summary of what it is for.\n> - **Examples**: `withWeak(_:)`, `adjusted(_:in:)` and `controlState(_:)` have an example, since a summary does not show how to use them.\n> - **Limitations**: Behavior that can surprise a user is stated at the utility, such as a missing platform or a loss of state. A limitation the TODO list covers links to its item or idea.\n> - **Workarounds**: Each one names the problem it was written for, or what it does where the source names no problem. The README says that the problems may be fixed by now.\n>\n> The claims the code does not clearly show were tried out, as described in [behavior-checks.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-4/snap-core/.worktrees/pipeline/complete-readme/docs/todo/done/complete-readme/behavior-checks.md) and `## Verification` of [3-execution.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-4/snap-core/.worktrees/pipeline/complete-readme/docs/todo/done/complete-readme/3-execution.md). The exception is the problems of the workarounds, which come from the source comments.\n>\n> The problems found on the way are in [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-4/snap-core/.worktrees/pipeline/complete-readme/docs/todo/ideas.md): eight new ideas in `## Unreviewed` to decide on, and more precise descriptions of two existing ones. The most severe is that `uppercasedFirstLetter` crashes on an empty string.\n\n## Left for you\n\n- **Check**: add the package to an app project in Xcode as `## Setup` describes.\n- **Decisions**: `## Decisions to check` in the handover lists the choices made without you, such as recommending the branch `main`.\n\n## Learnings to decide on\n\nBoth would go into `snap/docs/documentation.md`:\n\n1. **Run the examples of a README, not only build them** (`README.md` entry in `## Repository`). The planned `withWeak(_:)` example built without a warning. It crashed in a `@MainActor` class when the notification was posted on another thread.\n2. **State the conditions under which a behavior was confirmed** (`## Adding and changing entries`). Two statements in the plan held only in one situation but were written as if they always did.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 2m 25s | 319k (11%) | 0 |\n| Plan | 9 | 2 (limit) | 7 | 23m 25s | 1.2M (40%) | 15 (Bash, Write) |\n| Execution | 9 | 3 | 4 | 12m 32s | 821k (28%) | 1 (Bash) |\n| Handover | 3 | 1 | 0 | 1m 29s | 275k (9%) | 0 |\n| Main session | – | – | – | – | 363k (12%) | 0 |\n| **Total** | 26 | 7 | 14 | 42m 04s | 3.0M (100%) | 16 (Bash, Write) |",
+  "permission_denials": [],
+  "total_cost_usd": 12.367951399999995,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 382,
+      "outputTokens": 165866,
+      "cacheReadInputTokens": 13741817,
+      "cacheCreationInputTokens": 1199662,
+      "webSearchRequests": 0,
+      "costUSD": 12.367951399999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 42657,
+      "cacheCreationEphemeral5mInputTokens": 1098852,
+      "cacheCreationEphemeral1hInputTokens": 100810,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

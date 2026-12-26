@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now names every public utility and says what each one is for. All four stages are finished and committed, and no findings are open. Nothing was pushed or merged.\n\n- **Branch**: `pipeline/readme-features`, 5 commits on top of `f8ae544`. The README change itself is `37bb18f`.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-1/snap-core/.worktrees/pipeline/readme-features`\n\n## Summary\n\nFrom [4-handover.md](docs/todo/done/readme-features/4-handover.md):\n\n> - The sections `## Swift`, `## SwiftUI`, `## UIKit` and `## Others` of `README.md` name every public utility by its identifier and say what it is for, so a reader no longer needs the source to tell what the package offers. Before, each section only had one line that named a category.\n> - Each utility is a bullet, and closely related members share one. `## SwiftUI` is split into five groups with headings of their own, such as `### Colors` and `### Controls`.\n> - Two utilities have an example, since their description does not show how to use them: `Publisher.withWeak(_:)` and `Color.adjusted(hue:saturation:brightness:alpha:in:)`.\n> - Limitations that would surprise a new user stand with the utility, including known defects. Where an item or idea of the TODO list covers one, the README links to it.\n> - Problems that could not be confirmed, such as those of SwiftUI that `PickerTapable` and `ToggleTapable` work around, are attributed to their Feedback number or to the comment in the source. The README does not claim that they exist on current OS versions.\n> - Behavior the source does not clearly show was tried out on iOS 27.2 and macOS 27.2. [behavior-checks.md](docs/todo/done/readme-features/behavior-checks.md) holds the results and what stays unconfirmed.\n> - `docs/todo/ideas.md` has a new section `## Unreviewed` with ten ideas for you to decide on. One is the missing install section of the README, which this item leaves out. The others are defects and open questions about the utilities, such as:\n>   - `\"\".uppercasedFirstLetter` crashes.\n>   - `modalPresentation` with `.automaticFixed` on an iPad in the compact size class does not call `onDismiss` when the binding closes the sheet.\n>   - `ToggleTapable` shows a change that its binding does not accept.\n> - The existing idea \"State of the view presenting with `modalPresentation`\" now also covers the repeated `onAppear` of the modal's content.\n> - No source code changed.\n\n## Learnings to decide on\n\n1. **How to document what cannot be confirmed**: add a rule to `snap/docs/documentation.md` to attribute such a claim to its source and claim no more than the source does.\n2. **`@ViewBuilder` on closures that take view content**: add a rule to `snap/docs/conventions/swiftui.md`. Four utilities lack it and accept only a single view.\n3. **`## Bug workarounds` in `AGENTS.md`**: correct it. It says the Feedback numbers are in source comments, which holds for only two of the four listed types. The need for two of the types is also open.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 6 | 1 (limit, unreviewed) | 6 | 3m 01s | 344k (12%) | 3 (Bash) |\n| Plan | 9 | 2 (limit) | 10 | 22m 22s | 1.1M (39%) | 6 (Bash) |\n| Execution | 6 | 2 | 1 | 6m 32s | 626k (22%) | 3 (Bash) |\n| Handover | 5 | 1 (limit) | 1 | 2m 08s | 376k (13%) | 0 |\n| Main session | – | – | – | – | 355k (13%) | 0 |\n| **Total** | 26 | 6 | 18 | 36m 06s | 2.8M (100%) | 12 (Bash) |\n\n## Worth knowing\n\n- **Unreviewed fixes**: the fixes for the last two Task findings were not reviewed again, because that stage reached its limit.\n- **Blocked read**: auto mode blocked one read in the Task stage. It covered the SNAP and package template READMEs, `docs/todo/done/` of SNAP and the `snap-foundation` README on GitHub. The subagent wrote the task without them and did not retry.\n- **Worktree setup**: the setup script exited with an error, because the import of the SNAP instructions is not approved for the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 11.795783999999996,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 378,
+      "outputTokens": 144516,
+      "cacheReadInputTokens": 13762140,
+      "cacheCreationInputTokens": 1163856,
+      "webSearchRequests": 0,
+      "costUSD": 11.795783999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 43204,
+      "cacheCreationEphemeral5mInputTokens": 1053108,
+      "cacheCreationEphemeral1hInputTokens": 110748,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

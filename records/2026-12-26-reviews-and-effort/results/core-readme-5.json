@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now describes every public utility and how to install the package. The item went through all four stages, and no findings are open.\n\n- **Branch**: `pipeline/complete-readme`, five commits from `f8ae544`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-5/snap-core/.worktrees/pipeline/complete-readme`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-5/snap-core/.worktrees/pipeline/complete-readme/docs/todo/done/complete-readme/4-handover.md):\n\n> The `README.md` now tells a consumer what the package offers, whether a utility fits and how to install it. Before, each group of utilities had one sentence that named no utility. The source is unchanged.\n>\n> - **Introduction**: It matches the purpose of the package in `snap/docs/suite/packages-overview.md`, which also names UIKit.\n> - **`## Setup`** (new): It states that the package is unreleased and how to install it from the branch `main`, in Xcode and in a `Package.swift`. It warns that the tag `0.1.0` is outdated and that a package depending on `snap-core` by branch cannot be required by version.\n> - **`## Usage`** (new): It replaces the sections `Swift`, `SwiftUI`, `UIKit` and `Others`, which are now its subsections.\n>   - Every public utility has an entry with its exact identifier, what it is for, its limitations and the platform if it is limited to iOS.\n>   - 10 entries have an example, where the description does not show the use. The examples compile without warnings.\n>   - A limitation the TODO list covers links to its idea or item. These links need an update once the idea or item is resolved.\n>   - What only a source comment states is attributed to it or to its Feedback number, since it was not confirmed.\n> - **`docs/todo/ideas.md`**: 8 ideas for problems and open questions in the source and in `AGENTS.md` are added under `## Unreviewed`, such as the crash of `uppercasedFirstLetter` on an empty string.\n>\n> Apart from the statements attributed to source comments, the behavior the README describes was read from the code or checked on macOS 27.2 and iOS 27.2, as recorded in `behavior.md`. Older OS versions were not checked.\n\n## Open points\n\n- **Findings**: the Handover stage has none open. In the Task stage, the fix for the last finding (2.1) was not reviewed again, because that stage reached its limit of one iteration.\n- **Checks for you**:\n  - Tap the label of a `PickerTapable`, since the README leaves its effect open.\n  - Follow the Xcode steps in `## Setup` once.\n  - Check how the README renders on GitHub, especially the table and the code blocks nested in lists.\n- **Worktree setup**: the script reported that the import of the SNAP layers is not approved for this worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learning for you to decide\n\n- **Behavior that cannot be confirmed**: `## Adding and changing entries` of `snap/docs/documentation.md` asks to confirm behavior before documenting it, but not what to do when that is not possible. It could ask to attribute the statement to its source. Two findings showed this gap: 1.7 of the plan and 1.1 of the execution.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 6 | 1 (limit, unreviewed) | 4 | 3m 55s | 401k (18%) | 1 (Bash) |\n| Plan | 5 | 1 (limit) | 7 | 10m 34s | 616k (27%) | 7 (Bash) |\n| Execution | 5 | 1 (limit) | 2 | 9m 28s | 548k (24%) | 5 (Bash, Read) |\n| Handover | 5 | 1 (limit) | 1 | 2m 19s | 343k (15%) | 1 (Bash) |\n| Main session | – | – | – | – | 338k (15%) | 1 (Bash) |\n| **Total** | 21 | 4 | 14 | 28m 13s | 2.2M (100%) | 15 (Bash, Read) |",
+  "permission_denials": [],
+  "total_cost_usd": 9.485965599999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 326,
+      "outputTokens": 129071,
+      "cacheReadInputTokens": 11482473,
+      "cacheCreationInputTokens": 860600,
+      "webSearchRequests": 0,
+      "costUSD": 9.485965599999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38289,
+      "cacheCreationEphemeral5mInputTokens": 759351,
+      "cacheCreationEphemeral1hInputTokens": 101249,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

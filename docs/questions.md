@@ -32,9 +32,10 @@ When a new result disagrees with an earlier one:
 
 ## How many reviews are worth their cost?
 
-- **Experiment**: the current limits of the reviews against one review per stage, on `flow-layout` and `scoped-override`.
-- **Answer**: Keep the current limits for a change with design decisions, with low certainty, also with the self-review the pipeline has since then. One review per stage saved a fifth, but a crash reached the finished change in one of 4 runs. One run with the current limits had the same crash. Second reviews nearly always found something, also serious problems. What they find after a self-review is open. For a small change, later reviews found only gaps in tests and wording, so one review seems enough.
+- **Experiment**: the current limits of the reviews against one review for Plan and Execution, on `flow-layout` and `scoped-override`. The latest record holds the change as `bundles/one-review.bundle`.
+- **Answer**: Keep the current limits for a change with design decisions, also with the self-review. One review saves about a quarter, but later reviews still found two serious problems that would have reached the finished change, both limitations that the documentation left out. That the finished change is better overall is not shown. For documentation, it is not decided: no later finding was serious, but one more check failed with one review. For a small change, one review seems enough, which was not tested with the self-review. Next, test whether a list of the limitations in the plan replaces the later reviews.
 - **Evidence**:
+  - [2026-12-26](../records/2026-12-26-reviews-and-effort/notes.md#answers), Opus 5.6: with the self-review in both options, 24% ± 4% cheaper with 2 runs per input. For `scoped-override`, one run with one review failed a check, none with the current limits did, and 9.5 instead of 7 serious and medium problems were left per run. For `core-readme`, 8 instead of 7 checks failed in total. 3 of 10 later full reviews found nothing.
   - [2026-12-25](../records/2026-12-25-self-review/notes.md#answer), Opus 5.6: with a self-review and one fresh review per stage, 9% cheaper than the current limits, with 4 runs of `scoped-override`. Every run passed every check. How many serious problems were left differed between three ratings.
   - [2026-12-24, second experiment](../records/2026-12-24-setup-changes-no-plan-one-review/notes.md#answers), Opus 5.6: 21% ± 9% cheaper with 4 runs per input, but not without the most expensive run of the baseline. One run of `scoped-override` failed a check, none of the baseline did. In the other options, 9 of 16 later full reviews found nothing for `flow-layout` and 6 of 30 for `scoped-override`.
   - [2026-12-24](../records/2026-12-24-without-plan-and-sonnet-reviews/findings.md), Opus 5.6, partly with Sonnet 5.6 in the reviews: after the first full review of a stage, none of 10 found anything for `flow-layout`, but 20 of 26 did for `scoped-override`.
@@ -52,7 +53,9 @@ When a new result disagrees with an earlier one:
 ## Which model and effort give the best result for their cost?
 
 - **Experiment**: one option per model or effort for the whole run, on `flow-layout` and `scoped-override`.
-- **Answer**: Not tested. The experiments so far used Opus 5.6 with effort `medium`, except for the reviews of one option.
+- **Answer**: Not decided for effort `high` against `medium` with Opus 5.6. `high` left fewer problems for both inputs, but the difference can be chance, and it costs 62% more. About 3 more runs per option and input could show a difference of this size. Other models and efforts are not tested.
+- **Evidence**:
+  - [2026-12-26](../records/2026-12-26-reviews-and-effort/notes.md#answers), Opus 5.6: `high` is 42% more expensive for `scoped-override` and 83% for `core-readme`, with 2 runs per input. 6 instead of 7 and 7 instead of 11 serious and medium problems per run, together 2.5 fewer with a standard error of 1.9. No more failed checks.
 
 ## How much does a detailed idea improve the result?
 
@@ -62,8 +65,9 @@ When a new result disagrees with an earlier one:
 ## How much do identical runs differ?
 
 - **Experiment**: none of its own, since the baseline of every experiment shows it.
-- **Answer**: Mostly by 8 to 22% of the mean cost for code, but a single run can cost far more, up to 79%. By 33% for documentation. The number of problems differs as well, such as 2 to 5 per run.
+- **Answer**: Mostly by 8 to 22% of the mean cost for code, but a single run can cost far more, up to 79%. By 5 to 33% for documentation. The number of problems differs as well, such as 2 to 5 or 9 to 13 per run.
 - **Evidence**:
+  - [2026-12-26](../records/2026-12-26-reviews-and-effort/comparison.md), Opus 5.6: 16% for `scoped-override` and 5% for `core-readme`, with 2 runs each. 6 and 8 serious and medium problems, and 9 and 13.
   - [2026-12-24, second experiment](../records/2026-12-24-setup-changes-no-plan-one-review/comparison.md#dependence-on-one-run), Opus 5.6: 79% for `flow-layout`, 37% without its most expensive run, and 8% for `scoped-override`, with 4 runs each.
   - [2026-12-24](../records/2026-12-24-without-plan-and-sonnet-reviews/comparison.md), Opus 5.6: 17% for `flow-layout` and 22% for `scoped-override`, with 3 runs each.
   - [2026-12-23](../records/2026-12-23-baseline/report.md), Opus 5.6: 13% for `flow-layout`, 17% for `scoped-override` and 33% for `core-readme`, with 3 runs each.

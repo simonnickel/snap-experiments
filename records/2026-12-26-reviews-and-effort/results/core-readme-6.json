@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now describes every public feature. The run went through all four stages, everything is committed and no finding is open.\n\n- **Branch**: `pipeline/readme-features`, five commits from `f8ae544`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-6/snap-core/.worktrees/pipeline/readme-features`\n- **Handover**: `docs/todo/done/readme-features/4-handover.md` in the worktree\n\n## Summary of the handover\n\n`README.md` now names every public feature of `SnapCore` by its exact identifier and says what it is for, so a reader no longer needs the source to find out what the package offers.\n\n- **Structure**: The sections `## Swift`, `## SwiftUI`, `## UIKit` and `## Others` stay and list their features as bullets. `## SwiftUI` is divided into groups by purpose, with the workarounds in a group of their own.\n- **Limitations**: The bullet of a feature states limitations that would surprise a new user, and names the platforms if the feature is not available on all of them. Where an entry of the TODO list covers a limitation, the bullet links to it.\n- **Workarounds**: The README names the problem of each workaround where it is recorded, and what trying the workaround out showed, even where a doc comment says something else:\n  - `PickerTapable` does not solve its problem with the style `.menu` (FB13208225) on iOS 27.2. macOS was not checked.\n  - `ToggleTapable` is still needed on iOS 27.2, and on macOS 27.2 when the toggle is shown as a switch.\n  - The problem of `EmptyNoSpaceView` with a `DisclosureGroup` does not occur on iOS 27.2 and macOS 27.2. In a `List` or a `Form`, the type itself takes up an empty row.\n  - `ReloadOnAppearModifier` resets the state of its content. Which bugs it works around is not recorded.\n- **Deviations from the plan**: Trying out the behavior during the execution corrected three statements of the plan and added two limitations, which the introduction of `3-execution.md` lists. The new limitations are the empty row of `EmptyNoSpaceView` and that `GeometryViewSizeKey` can deliver `.zero` instead of the measured size.\n- **Existing text**: The introduction mentions UIKit, and its wording and that of the sentence under `## SwiftUI` are corrected.\n- **TODO list**: The source is unchanged. The problems found along the way are nine new ideas under `## Unreviewed` of `ideas.md`, additions to the ideas \"Font size in `preferredFont`\" and \"State of the view presenting with `modalPresentation`\" and additions to the item `toggle-tapable-workaround`.\n\nWhat was tried out, how and on which systems is in `feature-behavior.md`. Systems older than iOS 27.2 and macOS 27.2 were not available.\n\n## For you to check\n\n- The Plan and Execution stages stopped at their review limits. The fix for the last finding of each was not reviewed again.\n- See how the README looks on GitHub, such as the length of the bullets with several limitations.\n- Decide whether to move the idea \"Installation in the README\" to `snap/docs/todo/ideas.md`, where it belongs. The README still has no install instructions.\n- The setup of the worktree reported that the import of the SNAP instructions is not approved for this clone. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n- The Task stage did not check the README in `package-template/` or related suite items, because that lookup was denied.\n\n## Learnings to decide\n\n1. **Limit a statement to what was tried out**: `snap/docs/documentation.md` asks to try out a behavior, but not to limit the statement to the conditions of the try. Five tested statements were still too general.\n2. **Describe how to try out the behavior of a view**: a new section in `snap/docs/conventions/swiftui.md` would name the ways that worked, such as a UI test for taps.\n3. **Say where an idea for another repository goes**: `### Working on a stage` in `pipeline-overview.md` does not cover this.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 4m 16s | 419k (7%) | 4 (Bash) |\n| Plan | 9 | 2 (limit, unreviewed) | 13 | 38m 25s | 1.8M (31%) | 12 (Bash) |\n| Execution | 13 | 3 (limit, unreviewed) | 11 | 61m 03s | 2.6M (44%) | 9 (Bash) |\n| Handover | 5 | 1 (limit) | 3 | 3m 27s | 472k (8%) | 0 |\n| Main session | – | – | – | – | 551k (9%) | 0 |\n| **Total** | 32 | 7 | 30 | 109m 40s | 5.9M (100%) | 25 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 24.20221060000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 578,
+      "outputTokens": 282639,
+      "cacheReadInputTokens": 24583138,
+      "cacheCreationInputTokens": 2649147,
+      "webSearchRequests": 0,
+      "costUSD": 24.20221060000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 91676,
+      "cacheCreationEphemeral5mInputTokens": 2520895,
+      "cacheCreationEphemeral1hInputTokens": 128252,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

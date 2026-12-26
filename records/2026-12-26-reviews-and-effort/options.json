@@ -1,0 +1,5 @@
+[
+  {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium", "commit": "3ad07c903a030fe1ed13e3d2d174dd1a149ce52e"},
+  {"label": "one-review", "model": "claude-opus-5-6", "effort": "medium", "commit": "4c5b8933587bc7fc3d7002b0110487e0b6ec43d2"},
+  {"label": "high-effort", "model": "claude-opus-5-6", "effort": "high", "commit": "3ad07c903a030fe1ed13e3d2d174dd1a149ce52e"}
+]

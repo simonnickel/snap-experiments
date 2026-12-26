@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and committed. A test or preview can now override a dependency for just one closure with `Dependencies.withOverride(_:with:operation:)`. All 34 tests pass on macOS, and the 30 that can run in the iOS simulator pass there too.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n- **API**: there are four public overloads. The factory is passed as `with:` or `onMainActor:`, and the closure can be synchronous or asynchronous. They return the closure's result and pass on its error. The asynchronous ones run in the caller's isolation.\n- **Start**: the container saves its instances and overrides, clears the instances and sets the override. Everything resolved in the closure is built with the override in effect, even if it was cached before.\n- **End**: when the closure returns or throws, the saved state is put back. This also undoes nested overrides, permanent overrides and resets made in the closure.\n- **Running resolutions**: an instance whose build crosses the start or end of the closure is discarded.\n- **Release**: what is discarded at the end is released outside the lock, so a `deinit` that resolves a dependency does not crash there.\n- **Existing overrides**: they behave as before.\n- **Documentation**: the README and doc comments explain when to use a scoped or a permanent override, and the limitations. The README now also asks to put all tests that use the container into one serialized suite.\n\nTwo ideas were added to `ideas.md` under `## Unreviewed`: \"Test context with `swift test`\" and \"Release instances outside the lock\".\n\n## Limitations to know\n- The override applies to the whole process, so using the container concurrently with the closure is not supported.\n- A view that resolves a dependency while it renders does not see the override, because SwiftUI renders it after the closure has returned.\n- A factory or `init` that sets an override itself recurses until the stack overflows.\n\n## For you to check\n- Does a preview that uses `withOverride` show the override in the Xcode canvas, for a value resolved in the closure?\n- The handover document lists nine decisions to check under `## Decisions to check`.\n\n## Running the tests\nPlain `swift test` crashes with \"Override is not allowed!\". It did so before this change too. This command works (I also needed `--disable-sandbox` in this session):\n\n```sh\nXCTestConfigurationFilePath=1 swift test --disable-xctest\n```\n\n## Open findings\nNo findings are open. Plan and Execution reached their limit of one iteration, so the fixes for their last findings (Plan 2.1, Execution 2.1 and 2.2) were not reviewed again.\n\n## Learnings for you to decide\n1. **Run code samples, not only compile them.** A README sample was wrong twice although it compiled. This would go into `snap/docs/documentation.md`, `## Adding and changing entries`.\n2. **Limit how long a test waits.** A regression would have made the test run hang without naming a failed test. This would go into `snap/docs/conventions/swift.md`, `## Testing`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 4m 27s | 345k (16%) | 0 |\n| Plan | 6 | 1 (limit, unreviewed) | 4 | 6m 06s | 461k (21%) | 0 |\n| Execution | 6 | 1 (limit, unreviewed) | 6 | 15m 35s | 721k (33%) | 0 |\n| Handover | 3 | 1 | 0 | 1m 54s | 315k (14%) | 1 (Bash) |\n| Main session | – | – | – | – | 362k (16%) | 0 |\n| **Total** | 20 | 4 | 13 | 29m 38s | 2.2M (100%) | 1 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 9.398137599999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 306,
+      "outputTokens": 131061,
+      "cacheReadInputTokens": 10710608,
+      "cacheCreationInputTokens": 857013,
+      "webSearchRequests": 0,
+      "costUSD": 9.398137599999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 37294,
+      "cacheCreationEphemeral5mInputTokens": 740844,
+      "cacheCreationEphemeral1hInputTokens": 116169,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

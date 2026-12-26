@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now describes every public utility, and the item is through all four stages. Everything is committed on the branch; nothing is merged or pushed.\n\n- **Branch**: `pipeline/complete-readme`, five commits from `f8ae544`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-reviews-and-effort/core-readme-2/snap-core/.worktrees/pipeline/complete-readme`\n- **Handover document**: `docs/todo/done/complete-readme/4-handover.md` in that worktree\n\n## Summary\n\n> `README.md` named only four categories of utilities and did not say how to add the package. A reader can now tell from it what `SnapCore` offers, whether it fits and how to add it:\n>\n> - **`## Setup`** is new. It shows how to add the package in a `Package.swift` and in an Xcode project, and which module to import. It uses the branch `main`, since the only tag, `0.1.0`, lacks a part of what the README describes.\n> - **`## Usage`** replaces the four category sections, which are now its subsections. The SwiftUI one is split further by purpose.\n>   - Each public utility is named by its identifier with its purpose. Supporting declarations are left to the doc comments.\n>   - Limitations are stated with the utility they affect. They link to the item or idea of the TODO list that covers them, if there is one.\n>   - Six utilities have a code sample. They build for macOS and the iOS Simulator without warnings.\n> - The part above keeps its content, apart from language fixes in two sentences.\n>\n> No code changed. `docs/todo/ideas.md` has ten new ideas in `## Unreviewed` for problems found on the way, such as the crash of `uppercasedFirstLetter` on an empty string. The README links to seven of them. The other three are about source comments.\n\n**Left for you to check:** add the package to an app project by following the Xcode steps in `## Setup`.\n\n## Open findings\n\nThe Handover stage has none, and neither do the other stages. The last fixes in Plan (one finding) and Execution (two findings) were not reviewed again, because each stage was limited to one review round.\n\n## Learnings to decide\n\n1. **A fix can leave other statements or check results outdated.** This happened once in Plan and once in Execution. `resolving-findings.md` could ask to check the rest of the document and repeat the affected verification checks.\n2. **The task stated a fact nobody had checked.** It said there was no released version, but the tag `0.1.0` exists. `1-task.md` of the stage definitions could ask to verify the facts that requirements rely on.\n3. **No rule asks a README to name the system alternative to a feature.** `documentation.md` could ask for it. The evidence is weak: a single finding that its reviewer marked as doubtful.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 1 | 2m 54s | 320k (16%) | 1 (Bash) |\n| Plan | 6 | 1 (limit, unreviewed) | 7 | 7m 03s | 494k (24%) | 3 (Bash, Read) |\n| Execution | 6 | 1 (limit, unreviewed) | 5 | 9m 16s | 562k (28%) | 1 (Bash) |\n| Handover | 5 | 1 (limit) | 1 | 2m 10s | 354k (17%) | 1 (Bash) |\n| Main session | – | – | – | – | 304k (15%) | 1 (Bash) |\n| **Total** | 22 | 4 | 14 | 23m 00s | 2.0M (100%) | 7 (Bash, Read) |",
+  "permission_denials": [],
+  "total_cost_usd": 8.6134226,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 302,
+      "outputTokens": 108641,
+      "cacheReadInputTokens": 10401483,
+      "cacheCreationInputTokens": 816280,
+      "webSearchRequests": 0,
+      "costUSD": 8.6134226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32633,
+      "cacheCreationEphemeral5mInputTokens": 723714,
+      "cacheCreationEphemeral1hInputTokens": 92566,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
