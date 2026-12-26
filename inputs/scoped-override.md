@@ -12,7 +12,7 @@ Tests: `xcodebuild test -scheme snap-dependencies -destination 'platform=macOS'`
 
 - The override applies inside of the closure and no longer applies after it.
 - An override that was set before the closure applies again after it, including with nested closures.
-- No override stays after closures that overlap without being nested, or the documentation states that one can stay.
+- No override stays after closures that overlap without being nested, or the documentation states that one can stay. Stating that such closures are not supported is not enough.
 - The state is restored when the closure throws.
 - An `async` closure is supported, or the documentation states that it is not.
 - A dependency that was built inside of the closure and holds the overridden one is not returned after it. When it got the overridden one from another thread or a `Task`, a documented limit is enough.
