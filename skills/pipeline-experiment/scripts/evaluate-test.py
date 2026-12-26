@@ -147,6 +147,23 @@ class ReadTest(unittest.TestCase):
         with open(os.path.join(target, "idea", "idea.md")) as file:
             self.assertEqual(file.read(), "Fix it\n")
 
+    def test_added_runs_leave_the_existing_solutions(self):
+        records = [self.record(f"idea-{number}", {"4-handover.md": ""}, f"let value = {value}\n")
+                   for number, value in ((1, 1), (2, 1), (3, 2))]
+        # The added run comes first in the order of the sessions, so it would take the first letter.
+        for record, session in zip(records, ["b", "c", "a"]):
+            record["session"] = session
+        target = os.path.join(self.folder, "solutions")
+        first = evaluate.write_solutions([self.read(record) for record in records[:2]], target)
+        note = os.path.join(target, "idea", "solution-A", "review.md")
+        open(note, "w").close()
+        runs = [self.read(record) for record in records]
+        for run in runs:
+            git(run["repository"], "config", "core.abbrev", "12")
+        second = evaluate.write_solutions(runs, target)
+        self.assertEqual(second, {**first, "idea/solution-C": "idea-3"})
+        self.assertTrue(os.path.exists(note))
+
     def test_run_without_a_change_has_no_solution(self):
         record = self.record("idea-1", {"1-task.md": "The idea is flawed."}, source=None)
         self.assertEqual(evaluate.write_solutions([self.read(record)], os.path.join(self.folder, "solutions")), {})

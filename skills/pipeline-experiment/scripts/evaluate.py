@@ -6,7 +6,8 @@ Usage: evaluate.py <experiment> [--leave-out <run> ...] [--keep <run> ...] [--so
   --leave-out  Runs that do not count, such as one that saw the results of another run. A run without a handover is
                left out without naming it. Its row stays in the tables of the runs.
   --keep       Runs that count without a handover, such as one that ended early for a flawed idea.
-  --solutions  Also writes the solution of each run that counts into this folder, which must be new or empty.
+  --solutions  Also writes the solution of each run that counts into this folder. A solution it already
+               holds stays as it is, so runs can be added later.
 
 Run by the skill `pipeline-experiment`. It reads `runs.jsonl`, `results/` and `bundles/` of `records/<experiment>/`, so
 it also works after the clones are deleted. A bundle needs the start commit of its run, which the script reads from the
@@ -23,6 +24,7 @@ which rounds them. The options are compared with the one labeled `baseline`.
 """
 
 import argparse
+import glob
 import itertools
 import json
 import math
@@ -134,13 +136,25 @@ def write_solutions(runs, target):
     solutions = {}
     without_items = ["--", ".", ":(exclude)docs/todo"]
     for input in {run["input"] for run in runs}:
-        letters = iter(string.ascii_uppercase)
+        # Known by its change, since a solution does not tell its run.
+        existing = {}
+        for path in sorted(glob.glob(os.path.join(target, input, "solution-*", "change.diff"))):
+            with open(path) as file:
+                solution = f"{input}/{os.path.basename(os.path.dirname(path))}"
+                existing.setdefault(file.read(), []).append(solution)
+        letters = (letter for letter in string.ascii_uppercase
+                   if not os.path.exists(os.path.join(target, input, f"solution-{letter}")))
         # The id of a session is random, so the order tells neither the option nor the number of a run.
         for run in sorted(runs, key=lambda run: run["record"]["session"]):
             if run["input"] != input or not run["branch"]:
                 continue
-            diff = git(run["repository"], "diff", run["record"]["commit"], run["branch"], *without_items)
+            # Full hashes, since the length of the short ones depends on the repository.
+            diff = git(run["repository"], "diff", "--full-index", run["record"]["commit"], run["branch"],
+                       *without_items)
             if not diff:
+                continue
+            if existing.get(diff):
+                solutions[existing[diff].pop(0)] = run["name"]
                 continue
             solution = f"{input}/solution-{next(letters)}"
             copy = os.path.join(target, solution, run["record"]["repository"])
@@ -283,8 +297,6 @@ def main():
     parser.add_argument("--keep", nargs="+", default=[], metavar="run")
     parser.add_argument("--solutions", metavar="folder")
     arguments = parser.parse_args()
-    if arguments.solutions and os.path.exists(arguments.solutions) and os.listdir(arguments.solutions):
-        sys.exit(f"evaluate.py: {arguments.solutions} is not empty")
     folder = experiment_folder(arguments.experiment)
     records = [record for record in read_runs(folder) if "run" in record]
     if not records:
