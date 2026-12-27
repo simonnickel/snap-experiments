@@ -223,7 +223,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: A script of the session read the wrong exit status for `scoped-override-10`, whose crash is the only failed check of this input. Only the missing number of passed tests showed it.
 - **Suggestion**: Count a check test as passed only when the output names the expected number of passed tests.
 - **Doubt**: It was a mistake of a script written for this session.
-- **Resolution**: open
+- **Resolution**: Rejected. The mistake was in a script of the session, not in the instructions, and `notes.md` describes it.
 
 ### 2.5 Plain sessions cannot build the demo project either
 
