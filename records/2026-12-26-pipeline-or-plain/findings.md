@@ -53,7 +53,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/todo/ideas.md`, "Item size triage"
 - **Problem**: For `flow-layout`, both options pass every check. The pipeline costs 8.33 instead of 0.61 USD and 27 instead of 2 minutes. 4 of 5 later reviews found nothing. The idea so far compares shorter pipelines, not a session without one.
 - **Suggestion**: Add the result to the idea: `flow-layout` can skip the pipeline, `scoped-override` and `core-readme` should not. The criterion the idea suggests, whether the task leaves open how to reach the goal, fits these three inputs, which is too few to confirm it. Add the later reviews of 1.13 as well.
-- **Resolution**: open
+- **Resolution**: Fixed. The idea names a plain session as an option for a small item, with the result of the three inputs. The later reviews were left out, since they confirm what the idea already says.
 
 ### 1.7 Behavior that shows only in a running app reaches the finished README
 
@@ -113,7 +113,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/todo/ideas.md`, "Findings not worth a fix" and "Models per step"
 - **Problem**: The 12 runs of `baseline` rejected 0 of 173 findings. 12 of 34 later full reviews found nothing: 4 of 14 for `scoped-override`, 4 of 15 for `core-readme` and 4 of 5 for `flow-layout`. The full reviews made up 38 to 41% of the cost and cost more than making the change, for each input.
 - **Suggestion**: Add the numbers to the ideas.
-- **Resolution**: open
+- **Resolution**: Rejected. The numbers confirm what the ideas already say and change nothing about them.
 
 ### 1.14 The line between a summary and reference detail is open
 
