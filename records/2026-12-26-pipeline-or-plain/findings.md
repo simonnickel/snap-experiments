@@ -89,7 +89,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: `.serialized` covers only its own suite, so two such suites still run in parallel. `scoped-override-5` and `-7` report it as a learning, and both ship README samples that contradict the limit they document (P31). `scoped-override-9` reports a test that waits on a semaphore in a task and can time out on a machine with few cores.
 - **Suggestion**: Add that tests which share global state belong in one serialized suite, or in suites nested in one.
 - **Doubt**: Finding 1.19 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md) rejected it, since it only concerns `snap-dependencies`, whose README tells it on `main`. New are the wrong samples. The blocked thread was found in one run.
-- **Resolution**: open
+- **Resolution**: Rejected. Only `snap-dependencies` has such tests, and its README explains the limit. The two solutions with wrong samples stated the limit correctly, so a rule would not have helped.
 
 ### 1.11 No convention covers retroactive conformances
 
