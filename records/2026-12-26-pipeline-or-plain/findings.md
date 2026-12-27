@@ -239,7 +239,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap-core/docs/todo/ideas.md`
 - **Problem**: `core-readme-1`, `-3`, `-7` and `-9` recorded it as an idea, and `main` does not have it. The doc comment of `ScrollViewWith.init` still has the placeholder `<#content description#>`, and `Color.adjusted` and others have no doc comment. The README leaves such details to the doc comments.
 - **Suggestion**: Add it as an idea.
-- **Resolution**: open
+- **Resolution**: Fixed. `snap-core` has the idea "Doc comments" now.
 
 ### 2.7 Failed calls despite existing rules
 
