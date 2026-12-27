@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now names every public feature, with what it is for and its known limitations. All four stages ran, and no review findings are open. Nothing was merged or pushed.\n\n- **Branch**: `pipeline/complete-readme`, five commits from `f8ae544`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-3/snap-core/.worktrees/pipeline/complete-readme`\n\n## Summary\nFrom [4-handover.md](docs/todo/done/complete-readme/4-handover.md):\n\n> - `README.md` names every public feature of `SnapCore`, so a reader can tell what the package offers without reading the source.\n>   - `## Usage` replaces the sections `## Swift`, `## SwiftUI`, `## UIKit` and `## Others`, which only named categories.\n>   - It has seven groups by purpose: Swift, Codable SwiftUI types, colors and fonts, control state, layout, modals, scrolling and keyboard as one group, and workarounds.\n>   - Each feature has its identifier and what it is for.\n> - Nested bullets state what a reader has to know before choosing a feature, such as a platform limit or a known problem. A problem with an entry in the TODO list links to it, such as the crash of `uppercasedFirstLetter` for an empty string.\n> - Claims about SwiftUI that could not be confirmed are marked as unconfirmed. What was run and what was only read in the source is in [feature-behavior.md](docs/todo/done/complete-readme/feature-behavior.md).\n> - `## Setup` is new and says how to add the package.\n> - The introduction mentions UIKit, and the grammatical error in the reference to `snap-foundation` is corrected.\n> - The source is unchanged. Problems found in it and in `AGENTS.md` are in [ideas.md](docs/todo/ideas.md):\n>   - Five new ideas in `## Unreviewed`, for the user to decide on.\n>   - The idea \"State of the view presenting with `modalPresentation`\" also covers that the content of the modal is created twice.\n\n## For you to check\n- **Setup text**: `## Setup` leaves out the template's reason \"since there is no current release\", because GitHub has a tag `0.1.0`. The tag is from 2024-04-18, 85 commits before the start commit, so the reason holds and could go back in.\n- **Unconfirmed claims**: check these in a running app: `PickerTapable`, `ToggleTapable`, the inspector shown as a sheet by `modalPresentation`, and `ReloadOnAppearModifier`.\n\n## Learning to decide on\nA pipeline run has no described way to check behavior that needs a running app, such as a tap or a modal presentation. The handover suggests extending the idea \"Preview checks\" in `snap/docs/todo/ideas.md`. I did not change that file.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 2 | 2m 34s | 341k (12%) | 0 |\n| Plan | 9 | 2 (limit) | 9 | 6m 47s | 681k (24%) | 0 |\n| Execution | 10 | 3 | 5 | 14m 39s | 1.0M (36%) | 8 (Bash) |\n| Handover | 5 | 1 (limit) | 2 | 2m 26s | 375k (13%) | 0 |\n| Main session | – | – | – | – | 400k (14%) | 0 |\n| **Total** | 29 | 7 | 18 | 28m 32s | 2.8M (100%) | 8 (Bash) |\n\nThe worktree setup also reported that the import of the SNAP instructions is not approved there. A new session in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 11.709890799999991,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 416,
+      "outputTokens": 139568,
+      "cacheReadInputTokens": 14826389,
+      "cacheCreationInputTokens": 1124817,
+      "webSearchRequests": 0,
+      "costUSD": 11.709890799999991,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40915,
+      "cacheCreationEphemeral5mInputTokens": 1015649,
+      "cacheCreationEphemeral1hInputTokens": 109168,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

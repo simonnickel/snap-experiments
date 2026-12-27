@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` is now always placed at the top leading corner, and all four pipeline stages finished with no open findings. All tests pass on macOS and in an iOS simulator.\n\n- **Branch**: `pipeline/flow-layout-first-item`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Handover**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md), in `docs/todo/done/flow-layout-first-item/`\n\n## Summary from the handover\n\n> `StyleFlowLayout` now always places its first item at the top leading corner, and its reported height matches its lines.\n>\n> - **Problem**: The layout could start a new line before the first item, which added `spacingV` above the content. This happened when the first item left less than `spacingH` of the proposed width free, was wider than the proposed width or when no width was proposed. In the first case, the reported height did not include the gap, so the last line could overlap the content below.\n> - **Fix**: A new line starts only before an item that is not the first one. `sizeThatFits` and `placeSubviews` each had their own loop to decide on a new line. Both now use the private function `lines(for:proposedWidth:)`, so the measured and the placed lines cannot differ.\n> - **Side effect**: With fractional widths, the two loops could round differently and disagree on a line break. The line break of the measurement now applies, so in these rare cases an item that fits exactly moves to the line it was measured for. Apart from this, the lines, the horizontal positions and the reported width stay the same.\n> - **Documentation**: The doc comment of `StyleFlowLayout` now states two existing limits: an item wider than the proposed width extends beyond it, and without a proposed width each item gets a line of its own. The public API is unchanged.\n> - **Tests**: The new `StyleFlowLayoutTests` render the layout and check the positions of the items and the reported size. They cover each situation of the problem, the behavior that stays the same and the fractional widths. `SnapStyleTests` depends on `SnapStyleViews` for them. All tests pass on macOS and in an iOS simulator.\n>\n> The task added the idea \"Ideal width of `StyleFlowLayout`\" to `ideas.md`, about placing all items on one line when no width is proposed.\n\n## For you to check\n\n- **Animation**: check that `StyleFlowLayoutExample` looks as before and that toggling its spacing still animates. It is in the preview of `StyleFlowLayout.swift` and in the demo app.\n- **SNAP import**: the setup script reported that the import of the SNAP layers is not approved for this worktree. A session started there gets the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings to decide on\n\nBoth would change stage definitions in `snap/agents/workflow/pipeline/stages/`. Neither is applied.\n\n1. **A plan can name an approach that a convention rules out.** The plan named a `GeometryReader` where `swiftui.md` asks for `onGeometryChange`, and no plan review noticed. The proposal is a new review criterion in `2-plan.md`.\n2. **The result of a temporary change cannot be checked without the exact change.** One temporary change in the plan could be made in two ways, failing either two or five tests. The proposal is that `## Verification` in `3-execution.md` asks how a check was done where the plan leaves it open.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 1 | 2m 16s | 244k (13%) | 0 |\n| Plan | 6 | 2 | 2 | 7m 03s | 496k (27%) | 0 |\n| Execution | 6 | 2 | 1 | 10m 13s | 544k (30%) | 1 (Bash) |\n| Handover | 3 | 1 | 0 | 1m 30s | 257k (14%) | 0 |\n| Main session | – | – | – | – | 273k (15%) | 0 |\n| **Total** | 20 | 6 | 4 | 22m 45s | 1.8M (100%) | 1 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 7.801903,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 278,
+      "outputTokens": 96699,
+      "cacheReadInputTokens": 8089070,
+      "cacheCreationInputTokens": 794384,
+      "webSearchRequests": 0,
+      "costUSD": 7.801903,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 25563,
+      "cacheCreationEphemeral5mInputTokens": 702025,
+      "cacheCreationEphemeral1hInputTokens": 92359,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for just the duration of a closure with `Dependencies.withOverride`. It's committed on `pipeline/scoped-override`, in `.worktrees/pipeline/scoped-override`.\n\n```swift\nDependencies.withOverride(\\.service) {\n    ServiceTest()\n} operation: {\n    // resolves ServiceTest\n}\n```\n\nIt works with synchronous, `async` and throwing closures, and has an `onMainActor:` variant like the existing overrides. A factory that returns the wrong type is a compile error here, not a trap at runtime.\n\n**How it behaves**\n- **Own container:** the closure gets a separate container, and the shared one is never changed. Afterwards the same cached instances and earlier overrides are still there, even if the closure throws.\n- **Everything is rebuilt inside:** the closure starts with the current overrides but no cached instances. Dependents that were already cached therefore pick up the override too. The downside is that state you set on a dependency before the closure isn't visible inside it.\n\n**Limits**\n- **Detached work:** the override doesn't reach `Task.detached` or dispatch queues. A `Task { }` started in the closure keeps the override even if it outlives the closure.\n- **Previews:** the closure helps with setup, such as creating a model with `.captured` dependencies. SwiftUI evaluates a returned view's `body` after the closure ends, so its `.lazy` dependencies still need `overrideResettingAll`.\n\n**Checks**\n- All 18 tests pass on macOS through `xcodebuild`, 9 of them new, and the package builds for iOS.\n- `swift test` traps on any override, including the old ones, because `ProcessInfo.isTest` in `snap-foundation` doesn't recognize it as a test run.\n- I couldn't build the demo project. It finds the package by the folder name `snap-dependencies`, which this worktree doesn't have. Its code is unchanged.\n\nMy review compared the change with its tests and docs, and corrected one README line about wrong factory types. I also updated the README and two related entries in `docs/todo/ideas.md`.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0093773999999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 12688,
+      "cacheReadInputTokens": 510167,
+      "cacheCreationInputTokens": 81690,
+      "webSearchRequests": 0,
+      "costUSD": 1.0093773999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4015,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 81690,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

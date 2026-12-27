@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now names every public utility, with its purpose and the limitations that matter when choosing it. All four stages of the run are complete.\n\n- **Branch**: `pipeline/complete-readme`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-7/snap-core/.worktrees/pipeline/complete-readme`\n- **Handover document**: `docs/todo/done/complete-readme/4-handover.md` in the worktree\n\n## Summary from the handover\n\n> `README.md` now names every utility of `SnapCore`, so a reader can tell what the package offers and whether a utility fits without reading the source. No source file changed.\n>\n> - **Setup**: The section `## Setup` was missing and is added from the package template.\n> - **Usage**: `## Usage` replaces the four sections that described each category in one sentence.\n>   - It keeps Swift, SwiftUI, UIKit and Others as its sections. SwiftUI is split further by what a reader looks for, with the workarounds as a group of their own.\n>   - Each utility has an entry with its identifier and its purpose. `Publisher.withWeak(_:)`, `Color.adjusted` and `modalPresentation` also have a code sample.\n> - **Limitations**: An entry states the limitations that matter for the decision to use the utility, such as a missing platform, a lost view state or the effect of the retroactive `Codable` conformances on the app. A limitation recorded in the TODO list links to its item or idea.\n> - **Workarounds**: Each entry names the reported problem, or what the type does for `ReloadOnAppearModifier`, whose source names no specific one. The README says that it is not checked whether current OS versions still have the problems, except for `EmptyNoSpaceView`, whose problem does not show on iOS and macOS 27.2.\n> - **Introduction**: It says that the utilities are independent of each other, and the sentence about `snap-foundation` is corrected.\n>\n> The work on the item brought up problems in the source. They are 10 new ideas in `ideas.md` under `## Unreviewed`, such as the crash of `uppercasedFirstLetter` for an empty string.\n>\n> The review loop of the Execution stage ended at its limit. Its last fix was tried out but not reviewed again: the README limits the statement about the `Codable` conformances of SwiftUI to a cast at runtime.\n\n## Open findings\n\nThere are none. The Handover review found nothing. The Plan stage also ended at its review limit, so its last fix was not reviewed again either.\n\n## Checks for you\n\n- Whether the README reads well when rendered on GitHub, such as the code samples inside the lists.\n- Whether the reported problems of `PickerTapable` (FB13208225) and `ToggleTapable` (FB13208258) still occur, which needs taps on a device.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 5 | 2m 45s | 331k (11%) | 0 |\n| Plan | 10 | 2 (limit, unreviewed) | 8 | 15m 26s | 831k (28%) | 6 (Bash) |\n| Execution | 12 | 3 (limit, unreviewed) | 4 | 16m 12s | 1.1M (37%) | 3 (Bash) |\n| Handover | 3 | 1 | 0 | 1m 34s | 282k (9%) | 1 (Bash) |\n| Main session | – | – | – | – | 447k (15%) | 0 |\n| **Total** | 30 | 7 | 17 | 38m 15s | 3.0M (100%) | 10 (Bash) |\n\n## Learning for you to decide\n\n`snap/docs/documentation.md` says that a package of independent utilities \"summarizes its features by group\", but not whether the summary names every utility. The Task stage had to decide this itself, and a review pointed out that the same entries could count as required or as excluded API reference.\n\nShould the `README.md` entry under `## Repository` in `snap/docs/documentation.md` state that each utility gets an entry, and what the entry leaves out? I recommend adding it, since any README of such a package raises the same question.",
+  "permission_denials": [],
+  "total_cost_usd": 12.449686200000004,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 445,
+      "outputTokens": 159854,
+      "cacheReadInputTokens": 16887706,
+      "cacheCreationInputTokens": 1106071,
+      "webSearchRequests": 0,
+      "costUSD": 12.449686200000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 47123,
+      "cacheCreationEphemeral5mInputTokens": 991761,
+      "cacheCreationEphemeral1hInputTokens": 114310,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

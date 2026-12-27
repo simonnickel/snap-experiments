@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The run finished all four stages with no open findings. In a final run, all 44 tests pass with `xcodebuild` on macOS.\n\n`swift test` still stops with \"Override is not allowed!\". The start commit does the same, so this change did not cause it. I recorded it as an idea.\n\n- **Branch**: `pipeline/scoped-override`, five commits, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Setup problem**: the setup script reported that the import of the SNAP instructions is not approved in this worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary\n\nThis is condensed from [4-handover.md](docs/todo/done/scoped-override/4-handover.md), which also lists the 14 decisions to check.\n\n- **API**: there are four overloads, `withOverride(_:with:operation:)` and `withOverride(_:onMainActor:operation:)`, each for a synchronous and an `async` closure. The closure's value and typed error reach the caller. A factory of the wrong type does not compile. Outside of `.preview` and `.test`, the call traps like the existing overrides.\n- **After the closure**: exactly the instances built with the override are discarded, also when the closure throws or is canceled. Everything else that was set up or cached is kept.\n- **Existing overrides**: their signatures and behavior are unchanged. `reset()` now clears instances and overrides in one step.\n- **README**: a new section explains when to use which override. The test suite in its example is now `.serialized`.\n- **TODO list**: there are two new ideas under `## Unreviewed`, \"Release discarded instances outside the lock\" and \"Overrides with `swift test`\".\n\nThese limits are the most relevant for using it:\n\n- All code in the process sees the override while the closure runs, so tests that use it cannot run in parallel.\n- Dependencies that were already cached keep the instances they hold, also during the closure.\n- In a preview, the override ends with the closure and does not reach views that the closure returned.\n- The override outlives the closure in a `.captured` property, in a stored reference and in a dependency whose factory resolved the overridden one on another thread.\n- Calling `withOverride` while a dependency is being built traps. A task started in an `init` does not trap, but it can repeat the build without end.\n\n## Learning for you to decide\n\n**Check the planned tests against the prototype.** Three of the eight Plan findings were behavior that could be missing while every planned test passes. The Plan stage could have found them by removing the behavior from its prototype, as the reviews did. This would change `## Approach` of `snap/agents/workflow/pipeline/stages/2-plan.md`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 6 | 1 (limit, unreviewed) | 6 | 5m 19s | 444k (10%) | 1 (Bash) |\n| Plan | 10 | 2 (limit, unreviewed) | 8 | 18m 33s | 1.2M (27%) | 19 (Bash) |\n| Execution | 11 | 3 (limit) | 6 | 29m 12s | 1.8M (42%) | 1 (Bash) |\n| Handover | 5 | 1 (limit) | 3 | 3m 09s | 484k (11%) | 0 |\n| Main session | – | – | – | – | 444k (10%) | 0 |\n| **Total** | 32 | 7 | 23 | 58m 33s | 4.4M (100%) | 21 (Bash) |\n\nAll 23 findings were fixed. \"Unreviewed\" means that the fixes for the last finding of the Task stage and of the Plan stage were not reviewed again.",
+  "permission_denials": [],
+  "total_cost_usd": 18.386456400000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 496,
+      "outputTokens": 234952,
+      "cacheReadInputTokens": 20813597,
+      "cacheCreationInputTokens": 1829236,
+      "webSearchRequests": 0,
+      "costUSD": 18.386456400000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 79999,
+      "cacheCreationEphemeral5mInputTokens": 1703725,
+      "cacheCreationEphemeral1hInputTokens": 125511,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

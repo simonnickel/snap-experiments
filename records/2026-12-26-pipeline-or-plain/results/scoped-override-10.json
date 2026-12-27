@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the length of a closure with `Dependencies.withOverride`. The change is committed on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`.\n\n```swift\nDependencies.withOverride(\\.service) {\n    ServiceTest()\n} operation: {\n    ...\n}\n```\n\nIt takes a synchronous or an `async` closure, and each form has an `onMainActor:` variant, matching `override`. It passes on the closure's result and any error it throws.\n\n**After the closure**\n- Instances cached before the closure are used again, including their state.\n- Instances first built during the closure are discarded, because they may hold the overridden dependency. This also discards unrelated ones, since the container does not track which instance uses which.\n- Earlier overrides apply again. This also holds when overlapping `async` scopes end in a different order than they began.\n- A plain `override` set inside the closure stays until a reset, as before.\n\n**Limits, described in the README and doc comments**\n- **Previews:** a view returned from the closure to `#Preview` evaluates its body after the override has ended. For the previewed view itself, `overrideResettingAll` is still the right call. `withOverride` only helps with work that finishes inside the closure.\n- **Already cached dependents:** like `override`, it does not rebuild other cached dependencies. One that stored the old value keeps it during the closure.\n- **Parallel tests:** the override is visible to the whole process while the closure runs, so tests sharing a dependency still can't run in parallel.\n\n**Review:** I checked the diff for correctness, concurrency, conventions, tests and documentation. That added a test for a resolve already in progress when a scope begins, and corrected the preview advice in a doc comment.\n\n**Tests:** all 21 pass on macOS (12 are new), and the iOS build succeeds without compiler warnings. Removing any of four key parts of the logic made at least one test fail. I did not build or run the demo project.\n\n`swift test` on its own already crashed before this change with \"Override is not allowed!\", because `ProcessInfo.isTest` in `snap-foundation` only recognizes Xcode's test runs. I ran the tests with `xcodebuild` and left that as it is.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0924552,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 18,
+      "outputTokens": 17836,
+      "cacheReadInputTokens": 544276,
+      "cacheCreationInputTokens": 78351,
+      "webSearchRequests": 0,
+      "costUSD": 1.0924552,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6214,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 78351,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

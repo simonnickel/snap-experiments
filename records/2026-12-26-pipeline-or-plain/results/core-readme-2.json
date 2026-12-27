@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now describes what the package offers. The change is committed on `pipeline/complete-readme`, in the worktree `.worktrees/pipeline/complete-readme`.\n\n- **Sections:** `Swift`, `SwiftUI`, `UIKit` and `Others` now list the package's public features, with short examples. `SwiftUI` is split into groups such as colors, modal presentation and workarounds.\n- **Setup:** I added this section because the suite's package template requires it and it was missing.\n- **Limitations:** Known limitations are stated next to the feature they affect and link to the matching TODO item or idea.\n- **Introduction:** It now mentions UIKit, and I fixed a grammar error.\n\n**Review:** I checked the text against the source and corrected the description of the `preferredFont` scaling problem. All samples compile for macOS and the iOS Simulator. I also tested the claims about version parsing and the string helpers. The remaining behavior, such as the lost view state, comes from the source and the existing TODOs. I did not run it in an app.\n\n**Not in the TODO list yet:** `\"\".uppercasedFirstLetter` crashes, which I confirmed with a test. The README mentions it, but the better fix is to return the empty string and remove that sentence. I left the code alone, since you asked only for the README.",
+  "permission_denials": [],
+  "total_cost_usd": 0.7997168,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 8598,
+      "cacheReadInputTokens": 384864,
+      "cacheCreationInputTokens": 68841,
+      "webSearchRequests": 0,
+      "costUSD": 0.7997168,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2533,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 68841,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

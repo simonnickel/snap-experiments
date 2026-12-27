@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now always starts at the top edge, so the content no longer extends past the bottom. The fix is committed as `80cc4a7` on `pipeline/flow-layout-first-item`, in `.worktrees/pipeline/flow-layout-first-item`. It isn't pushed.\n\n**Cause:** the first item could start a new line, which put the vertical spacing above it. This happened in two places, and in both only later items can now wrap:\n- **`placeSubviews`:** it counted horizontal spacing for the first item, so an item that filled the width no longer fit. This is the bug you described.\n- **`sizeThatFits`:** a first item wider than the layout also added the vertical spacing to the total height. Fixing only the placement would have left an empty gap at the bottom.\n\n**Tests:** the new `StyleFlowLayoutTests.swift` renders the layout and checks item positions and total height. It covers first items that are narrower than, as wide as and wider than the layout, plus how the following items wrap. The test target now depends on `SnapStyleViews` for this.\n\n**Review:** I checked the change against the code conventions and changed nothing further. All 84 tests pass on macOS, and the new ones fail when either half of the fix is removed. The iOS simulator build succeeds, with warnings only outside the changed files, but I didn't run the tests on iOS.",
+  "permission_denials": [],
+  "total_cost_usd": 0.5875665999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 6007,
+      "cacheReadInputTokens": 226373,
+      "cacheCreationInputTokens": 52764,
+      "webSearchRequests": 0,
+      "costUSD": 0.5875665999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1965,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 52764,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

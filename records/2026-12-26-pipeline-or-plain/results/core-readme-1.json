@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` now names every public feature and says what it is for. All four stages are done and committed. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/readme-features`, from `f8ae544`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-1/snap-core/.worktrees/pipeline/readme-features`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-1/snap-core/.worktrees/pipeline/readme-features/docs/todo/done/readme-features/4-handover.md):\n\n> The README of `snap-core` now names every feature of the package with its exact identifier and what it is for, and says how to add the package. Before, four sections only named a category each.\n>\n> - **Usage**: `## Usage` replaces the sections \"Swift\", \"SwiftUI\", \"UIKit\" and \"Others\". It lists the features in eight groups by purpose, such as \"Colors\" and \"Control state\". `check-features.py` finds all 33 features of the public API in it, and none in the README before the change.\n> - **Limits**: differences between iOS and macOS and other limits by design are stated at the feature. The section on the `Codable` conformances says that they are retroactive and what this means for a consumer. How they behave next to those of SwiftUI was tried out for `codable-conformances.md`.\n> - **Workarounds**: each entry names the problem it solves, except the one of `ReloadOnAppearModifier`. Its problem is not recorded, so the entry says what the modifier does.\n> - **Setup**: the new `## Setup` follows the package template.\n> - **Existing text**: two sentences of the introduction are corrected in grammar and punctuation.\n>\n> The descriptions were compared with the code by reading, and the features were not run, with two exceptions: the `Codable` conformances were tried out, and the environment values of nested `enabled(_:)` and `controlState(_:)` modifiers were checked on macOS. That `keyboardPublisher` can send the same value again rests on a comment in the source.\n>\n> The source is unchanged. The problems found in it are four new ideas under `## Unreviewed` in `ideas.md`. The README does not list defects such as the crash, but says what is not recorded about the workarounds.\n>\n> - \"Empty string in `uppercasedFirstLetter`\", which is a crash\n> - \"Doc comments of the public API\"\n> - \"`Codable` conformances next to those of SwiftUI\", which can make stored data unreadable\n> - \"Recorded problems of the workarounds\"\n\n## For you to check\n\n- **Rendering**: whether the README looks as intended on GitHub.\n- **Decisions**: the handover lists eight, such as grouping by purpose and showing no code samples. `documentation.md` asks a package of independent utilities to summarize its features by group, while this README lists every one.\n\n**Open findings**: none in any stage. Task, Plan and Handover reached their review limits. The fixes from their last full review got a limited check, not another full review.\n\n**Learnings**: the handover records none.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 3m 05s | 328k (13%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 5 | 10m 06s | 732k (30%) | 0 |\n| Execution | 9 | 3 | 3 | 7m 58s | 718k (29%) | 2 (Bash) |\n| Handover | 5 | 1 (limit) | 2 | 2m 12s | 323k (13%) | 1 (Bash) |\n| Main session | – | – | – | – | 372k (15%) | 0 |\n| **Total** | 27 | 7 | 13 | 25m 23s | 2.5M (100%) | 4 (Bash) |\n\n- **Denied command**: in the Task stage, the subagent tried to list `docs/todo/done/pipeline-evals` in the main `snap` checkout, outside the checkout it was given. The command was denied, and it went on without that listing.\n- **Worktree setup**: the setup script reported that the import of the SNAP instructions is not approved for this worktree. A new session there has the skills without the instructions until you run `/snap-setup-project`.",
+  "permission_denials": [],
+  "total_cost_usd": 10.5476762,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 366,
+      "outputTokens": 131797,
+      "cacheReadInputTokens": 12574136,
+      "cacheCreationInputTokens": 1012057,
+      "webSearchRequests": 0,
+      "costUSD": 10.5476762,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 42838,
+      "cacheCreationEphemeral5mInputTokens": 900337,
+      "cacheCreationEphemeral1hInputTokens": 111720,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

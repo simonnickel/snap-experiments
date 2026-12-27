@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now always starts at the top edge, so the content no longer extends past the bottom of the layout. The fix is commit `35ec6a8` on branch `pipeline/flow-layout-first-item`, in the worktree `.worktrees/pipeline/flow-layout-first-item`.\n\n**Cause:** when placing items, `placeSubviews` added the horizontal spacing to the first item's width. An item that filled the width therefore wrapped to a new line, while `sizeThatFits` correctly counted only one line.\n\n**Fix:** the first item never wraps now, in either method. This also fixes a related case: an item wider than the layout wrapped in both methods, which left an empty gap above it.\n\n**Tests:** `StyleFlowLayoutTests.swift` renders the layout and checks its size and the position of each item. It covers first items that fit, fill the width or are too wide, and what happens to a second item. The test target now depends on `SnapStyleViews` for this.\n\n**Review:** I checked the diff against the conventions and changed nothing afterward. All 84 tests pass on macOS, the new tests fail when either half of the fix is removed, and the iOS simulator build succeeds. I didn't run the tests on iOS or look at the previews.",
+  "permission_denials": [],
+  "total_cost_usd": 0.590023,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 12,
+      "outputTokens": 5623,
+      "cacheReadInputTokens": 284935,
+      "cacheCreationInputTokens": 52566,
+      "webSearchRequests": 0,
+      "costUSD": 0.590023,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1778,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 52566,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

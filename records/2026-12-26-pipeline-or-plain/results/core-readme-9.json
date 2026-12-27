@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now lists every public feature with its purpose, so a reader can tell what the package offers without opening the source. The run took it through all four stages, and no findings are open.\n\n- **Branch**: `pipeline/complete-readme`, five commits on top of `f8ae544`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-9/snap-core/.worktrees/pipeline/complete-readme`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-9/snap-core/.worktrees/pipeline/complete-readme/docs/todo/done/complete-readme/4-handover.md):\n\n> `README.md` now names every feature of the public API with its purpose, so a reader can decide whether to use `snap-core` and can add it without reading the source. The source is unchanged.\n>\n> - **Setup**: A new section `## Setup` gives the URL and the branch `main`, since there is no current release.\n> - **Features**: `## Swift`, `## SwiftUI`, `## UIKit` and `## Others` list their features instead of naming a category in one sentence. `## SwiftUI` is grouped by purpose, with a group of its own for the workarounds. Types that only support a feature, such as `Color.HSBA`, have no entry of their own. The list was compared with the symbol graph of the module.\n> - **Limitations**: Each one is stated at the feature it affects:\n>   - `keyboardPublisher` and `UIFont.preferredFont(for:weight:design:)` are not available on macOS, and `ScrollViewWithBottomView` does not react to the keyboard there.\n>   - The `Codable` conformances of `Angle`, `Font.Design` and `UnitPoint` can conflict with others. One in the app does not compile. With one in another dependency, the app builds, but it is not predictable which one is used.\n> - **Introduction**: It also names UIKit, and the language errors in the sentence about `snap-foundation` are fixed.\n>\n> The README does not mention the known defects of the features. The run added six ideas under `## Unreviewed` in `ideas.md`, for defects and documentation gaps it found in the source and in `AGENTS.md`. One of them is a crash of `String.uppercasedFirstLetter` for an empty string.\n\n## Learning for you to decide\n\n- **Retroactive conformances in a package**: The conventions do not say whether a package may declare one for a system type. Tests in the Plan stage showed that an app importing `SnapCore` cannot declare its own `Codable` conformance for `Angle`. With a conformance for `UnitPoint` in another module, the app builds without an error, and two tests used different ones.\n- **Proposed place**: `snap/docs/conventions/api-design.md`, with a rule to avoid them in public API or to document the conflict.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 2m 42s | 323k (16%) | 1 (Bash) |\n| Plan | 6 | 2 | 2 | 9m 40s | 553k (27%) | 4 (Bash) |\n| Execution | 9 | 3 | 2 | 6m 03s | 575k (28%) | 1 (Bash) |\n| Handover | 3 | 1 | 0 | 1m 25s | 256k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 340k (17%) | 0 |\n| **Total** | 23 | 7 | 7 | 21m 49s | 2.0M (100%) | 7 (Bash) |\n\nThe Task stage stopped at its limit of one full review. Its three findings were resolved, and the check of those changes found nothing.\n\nThe worktree setup reported one problem: the import of the SNAP layers is not approved for this clone. A new session there would have the skills without the instructions until you run `/snap-setup-project`. I left that approval to you. The subagents of this run were pointed to the files directly.",
+  "permission_denials": [],
+  "total_cost_usd": 8.7731564,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 314,
+      "outputTokens": 96727,
+      "cacheReadInputTokens": 10317862,
+      "cacheCreationInputTokens": 890386,
+      "webSearchRequests": 0,
+      "costUSD": 8.7731564,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26712,
+      "cacheCreationEphemeral5mInputTokens": 783100,
+      "cacheCreationEphemeral1hInputTokens": 107286,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

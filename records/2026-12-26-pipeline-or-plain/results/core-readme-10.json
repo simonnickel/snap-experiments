@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now describes what the package offers. The change is committed on `pipeline/complete-readme`, in the worktree `.worktrees/pipeline/complete-readme`, and only touches `README.md`.\n\n- **Setup:** I added this section, which the package template requires and the README lacked.\n- **Usage:** It keeps the groups Swift, SwiftUI, UIKit and Others, and SwiftUI is split further by topic. Every utility has a short description. Those whose use is not obvious have an example, and the modal styles have a table by device.\n- **Limitations:** Ones that affect whether to use a utility are stated next to it. Where the TODO list already covers one, the README links to it. I took these from the TODO list and the source and did not reproduce them.\n- **Introduction:** It now mentions UIKit, and I fixed a typo.\n\n**Review:** I checked the text against the source, `writing-style.md` and the package template. As a result I corrected the description of the keyboard behavior and added when the modal limitation occurs.\n\n**Verification:** I compiled the code samples in a temporary test file, with stand-ins for placeholder views. The macOS tests passed and the iOS Simulator build succeeded. I did not run the views, so what the README says about their behavior comes from the source.\n\n**Not on the TODO list yet:** `String.uppercasedFirstLetter` crashes on an empty string, which a test confirmed. The README says the string must not be empty, but returning an empty string would be the better fix.",
+  "permission_denials": [],
+  "total_cost_usd": 0.8374907999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 8596,
+      "cacheReadInputTokens": 417054,
+      "cacheCreationInputTokens": 72763,
+      "webSearchRequests": 0,
+      "costUSD": 0.8374907999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1891,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 72763,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

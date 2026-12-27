@@ -1,0 +1,42 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure. The change is committed on `pipeline/scoped-override`, in `.worktrees/pipeline/scoped-override`.\n\n```swift\nDependencies.override(\\.service) { ServiceTest() } during: {\n    // resolves ServiceTest\n}\n// resolves the same instance as before\n```\n\nThe closure can be `async`, return a value or throw. There is also an `onMainActor:` variant.\n\n**How it behaves**\n- **Separate container:** the closure gets its own container, bound to the current task. The shared one is never changed, so nothing has to be restored, and scopes that overlap do not affect each other.\n- **Fresh instances:** every dependency is built anew inside the closure. A cached one could still hold the value from before the override. State a test set on an unrelated dependency beforehand is therefore not visible inside.\n- **Changes inside:** overrides set with the existing `override` inside the closure, and a `reset()` there, also end with it.\n\n**Limits**, all documented in the README and the doc comments\n- **Previews:** SwiftUI evaluates a view's `body` after the closure has returned, so a view's `.lazy` dependencies do not see the override. In a preview it helps for models that use `.captured`. For views, `overrideResettingAll` remains the right tool.\n- **Tasks:** a `Task` started in the closure keeps the override, even if it outlives the closure. A `Task.detached` or a block dispatched asynchronously to a queue never sees it.\n\n**Checks**\n- All 19 tests pass on macOS through `xcodebuild`, 11 of them new test cases for this change.\n- The package and the demo project build for iOS. I built the demo from a temporary copy, because it expects the package folder to be named `snap-dependencies`.\n- `swift test` crashes with \"Override is not allowed!\" in an existing test that uses the old `override`. The guard's condition is unchanged, so I expect it to crash without this change too. The command to confirm that on the original commit was blocked by auto mode.\n\nMy review of the change corrected the wording about dispatch queues and a README example. I also updated the `TaskLocal` idea in `docs/todo/ideas.md`, since scoped overrides now cover part of it.",
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0184BXZVz7itQZujE2qVQKtS",
+      "tool_input": {
+        "command": "cd /Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/scoped-override-8/snap-dependencies && git grep -n \"\" 859483d -- docs | cut -c1-600; git log --oneline -5 859483d; ls; ls .."
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01LYtTVFnTfQNfFcpMiDoAq6",
+      "tool_input": {
+        "command": "grep -rn -A8 \"isTest\" .build/checkouts/snap-foundation/Sources | head -30; tail -25 /Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/scoped-override-8/logs/xcodebuild-043244-62017.log | cut -c1-400\nmkdir $TMPDIR/base && git archive 859483d | tar x -C $TMPDIR/base && swift test --disable-sandbox --package-path $TMPDIR/base 2>&1 | grep -E \"Fatal|error:\" | cut -c1-200"
+      }
+    }
+  ],
+  "total_cost_usd": 1.0957684,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 20,
+      "outputTokens": 14575,
+      "cacheReadInputTokens": 683262,
+      "cacheCreationInputTokens": 83442,
+      "webSearchRequests": 0,
+      "costUSD": 1.0957684,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5075,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 83442,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

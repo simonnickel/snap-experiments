@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now always starts at the top edge. The fix is committed on `pipeline/flow-layout-first-item`, in the worktree `.worktrees/pipeline/flow-layout-first-item`.\n\n- **Cause:** the line break check also ran for the first item, so it could wrap below an empty line. The check when placing items also counts the horizontal spacing, so an item slightly narrower than the layout was affected too.\n- **Fix:** the first item never starts a new line, neither when items are placed nor when the size is calculated. For an item wider than the layout, the reported height also included the extra vertical spacing, and that is gone too.\n- **Tests:** the new `StyleFlowLayoutTests` render the layout and check its size and item positions, with first items narrower than, as wide as and wider than the layout. For this, the test target now depends on `SnapStyleViews`.\n\nThe new tests failed before the fix. All 83 tests now pass on macOS, and the package builds for iOS. I did not run the tests on an iOS simulator or look at the previews.\n\nThe builds show warnings, all in files this change does not touch: an unhandled `README.md` in `Sources/X-Examples`, and `@_implementationOnly` warnings that include `StyleListRow+Navigation.swift`.\n\nReview: I checked the diff for correctness, conventions and test coverage, and changed nothing as a result.",
+  "permission_denials": [],
+  "total_cost_usd": 0.6971733999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 20,
+      "outputTokens": 6949,
+      "cacheReadInputTokens": 526007,
+      "cacheCreationInputTokens": 56614,
+      "webSearchRequests": 0,
+      "costUSD": 0.6971733999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1149,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 56614,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

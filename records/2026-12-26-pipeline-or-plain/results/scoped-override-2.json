@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the length of a closure with `Dependencies.withOverride`. The change is committed as `ab32edb` on `pipeline/scoped-override`.\n\n```swift\nDependencies.withOverride(\\.service) {\n    ServiceTest()\n} operation: {\n    // resolves ServiceTest\n}\n```\n\n**Checks:** all 19 tests pass on macOS (10 are new), and the package and the demo app build for the iOS Simulator. I did not run the demo's own tests.\n\n**How it behaves**\n- **Separate container:** the closure runs with its own container, and the shared one is never changed. The instances cached before are therefore back afterwards, also when the closure throws. Closures that overlap in different tasks don't affect each other.\n- **New instances inside:** every dependency resolved in the closure is built fresh, so none still holds the old value.\n- **Variants:** there are synchronous and `async` versions, each also with an `onMainActor:` factory. A factory of the wrong type is a compile error, unlike with `override`, where it traps at runtime.\n- **Changes inside the closure:** an `override` or `reset()` called there affects only that scope and ends with it.\n\n**Limits**\n- **Previews:** SwiftUI evaluates a view's `body` after the closure has returned, so `.lazy` dependencies read there don't see the override. `withOverride` covers work done in the closure and `.captured` dependencies of the view created there. For a whole preview, `overrideResettingAll` is still the right tool.\n- **Tasks:** `Task.detached` and closures on a `DispatchQueue` don't see the override. A `Task { }` started in the closure keeps it, even if it outlives the closure.\n\nBoth limits are in the README and the doc comments. I also updated the related \"TaskLocal instead of overrides\" idea in `docs/todo/ideas.md`.\n\n`swift test` fails in this package because it isn't detected as a test context, so the existing override check traps. That detection isn't part of this change, so I ran the tests with `xcodebuild`.\n\nMy own review of the change led to one correction: the README now recommends running a whole test inside `withOverride`, not just each override.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0032602,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 13157,
+      "cacheReadInputTokens": 466001,
+      "cacheCreationInputTokens": 80857,
+      "webSearchRequests": 0,
+      "costUSD": 1.0032602,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3948,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 80857,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

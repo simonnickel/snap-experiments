@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item in `StyleFlowLayout` now always starts at the top edge, so the content no longer extends beyond the bottom. The fix is committed as `fddf903` on `pipeline/flow-layout-first-item`, in the worktree `.worktrees/pipeline/flow-layout-first-item`.\n\n**Cause:** Placing the items counted horizontal spacing for the first item too. An item as wide as the layout, or up to one spacing narrower, wrapped to a second line that the measured height did not include.\n\n**Fix:**\n- Measuring and placing now share one function, `frames(for:width:)`, so they always break lines at the same items. Only an item that follows another one can wrap.\n- This also fixes a related case: a first item wider than the layout had an empty gap above it, which was included in the measured height.\n\n**Tests:** The new `StyleFlowLayoutTests` cover first items of different widths, the item after a full-width one and normal wrapping. For this, the test target now depends on `SnapStyleViews`.\n\n**Checks:** All 84 tests pass on macOS, and the package builds for the iOS Simulator. The builds show warnings, but none in the files I changed. I did not look at the previews.\n\n**Review:** I checked the change for correctness, conventions, tests and outdated documentation, and changed nothing as a result.\n\n`AGENTS-suite.md` says a package's `xcodebuild` scheme is named like its repository. Here `snap-style` does not exist, and `snap-style-Package` works. The `AGENTS.md` of `snap-style` does not mention this, and I left it unchanged.",
+  "permission_denials": [],
+  "total_cost_usd": 0.5730618,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 5363,
+      "cacheReadInputTokens": 228449,
+      "cacheCreationInputTokens": 52509,
+      "webSearchRequests": 0,
+      "costUSD": 0.5730618,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 52509,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

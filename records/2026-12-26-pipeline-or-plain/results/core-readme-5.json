@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` is complete: the run went through all four stages in autonomous mode, and no finding is open. Every stage's review loop stopped at its limit. Each loop's last check found nothing.\n\n- **Branch**: `pipeline/readme-content`, five commits on top of `f8ae544`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-5/snap-core/.worktrees/pipeline/readme-content`\n- **Setup problem**: the setup script linked the skills and instructions into the worktree, but reported that the import of the SNAP instructions is not approved there. A new session in the worktree has the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-5/snap-core/.worktrees/pipeline/readme-content/docs/todo/done/readme-content/4-handover.md):\n\n> `README.md` now lists every utility of `snap-core` with its exact identifier, what it is for and the restrictions that matter for the decision to use it. Before, four sections named only categories, such as \"Extensions and utilities for common Swift patterns.\"\n>\n> - **Structure**: `## Swift`, `## SwiftUI`, `## UIKit` and `## Others` are replaced by `## Usage`. Its groups follow the purpose of the utilities: Swift, colors, `Codable`, layout and size, state of controls, presentation with scrolling and keyboard, workarounds and UIKit.\n> - **Setup**: The missing `## Setup` section states the URL, the branch and the import.\n> - **Examples**: Five utilities have a code example, since their entry alone does not show how to use them: `withWeak(_:)`, `Color.adjusted`, `controlState(_:)`, `ScrollViewWithBottomView` and `keyboardPublisher`. All five compile unchanged in a consumer package, the one for `keyboardPublisher` only for iOS, since it is not available on macOS.\n> - **Known problems**: Where an item or idea records a problem of a utility, its entry states the problem and links to the record. The problems behind the workarounds are described as in the source comments and marked as not checked on current OS versions.\n> - **New ideas**: The run found six problems in the source or its documentation. They are in `## Unreviewed` of [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/core-readme-5/snap-core/.worktrees/pipeline/readme-content/docs/todo/ideas.md) and wait for a decision:\n>   - \"Collision of the `Codable` conformances with SwiftUI\" can cost stored data: an app that raises its deployment target to iOS 26 or macOS 26 can no longer read the `Angle` and `UnitPoint` values it stored before. This was run on macOS and is inferred for iOS.\n>   - \"Empty string in `uppercasedFirstLetter`\" is a crash.\n>   - \"Rejected changes in `ToggleTapable`\" makes the toggle show a value the model does not have.\n>   - \"Closures without `@ViewBuilder`\" affects four views, each with a closure that accepts only a single view.\n>   - \"Unclear workaround of `PickerTapable`\" and \"Reason for `ReloadOnAppearModifier`\" are gaps in the doc comments. The second also covers a wrong claim in `AGENTS.md`.\n>\n> The source is unchanged.\n\nOne check is left to you: whether the README reads well as rendered on GitHub.\n\n## Learnings to decide on\n\nNeither is applied:\n\n1. **Workaround comments**: `## Workarounds` in `snap/docs/conventions/code-comments.md` asks for the OS versions and the Feedback number, but not for the problem or how the code avoids it. Because of that gap, two of the four workarounds could not be described completely. The handover suggests adding this before the planned `comment-migration`.\n2. **Retroactive conformances**: no convention covers them, and the ones for `Angle` and `UnitPoint` now collide with SwiftUI. `snap/docs/conventions/swift.md` could advise against conforming another module's type to another module's protocol, with a wrapper type as the alternative.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 2 | 2m 27s | 327k (11%) | 0 |\n| Plan | 9 | 2 (limit) | 13 | 8m 25s | 767k (25%) | 2 (Bash) |\n| Execution | 12 | 3 (limit) | 7 | 11m 24s | 1.0M (34%) | 4 (Bash) |\n| Handover | 5 | 1 (limit) | 1 | 2m 29s | 372k (12%) | 0 |\n| Main session | – | – | – | – | 550k (18%) | 0 |\n| **Total** | 31 | 7 | 23 | 26m 56s | 3.0M (100%) | 6 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 12.690415000000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 454,
+      "outputTokens": 153258,
+      "cacheReadInputTokens": 17254995,
+      "cacheCreationInputTokens": 1156245,
+      "webSearchRequests": 0,
+      "costUSD": 12.690415000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 44819,
+      "cacheCreationEphemeral5mInputTokens": 1025840,
+      "cacheCreationEphemeral1hInputTokens": 130405,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

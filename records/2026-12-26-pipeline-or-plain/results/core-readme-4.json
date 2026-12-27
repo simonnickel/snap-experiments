@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `snap-core` README now says what the package offers. It's committed as `07327c0` on `pipeline/complete-readme`, in `.worktrees/pipeline/complete-readme`, and not pushed.\n\n**What changed**\n- **`## Setup`** is new and says how to add the package, following the package template.\n- **`## Usage`** now contains the four existing groups. Each lists its utilities with a line or two each, plus seven short code samples across the groups. SwiftUI is split further into Codable, colors, control state, presentation, layout and scrolling, and workarounds.\n- **Limitations** are stated where they affect the decision to use something, such as state loss in `modalPresentation` or `SemanticVersion` not following the spec. Known ones link to their entry in `docs/todo/`.\n- I also fixed a typo in the introduction (\"extension\" to \"extensions\").\n\n**Review:** I checked the text against the source, the writing style and the links. All samples compile on macOS and for the iOS simulator, and the existing tests pass on macOS. I didn't run anything on iOS. The behavior described for the SwiftUI views comes from the code and the existing docs, not from trying them in an app.\n\n**Not in your TODO list yet**\n- `String.uppercasedFirstLetter` crashes on an empty string, which I confirmed with a temporary test. The README warns about it, but I left the code alone. It's worth fixing, and the warning can then go.",
+  "permission_denials": [],
+  "total_cost_usd": 0.8240935999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 8041,
+      "cacheReadInputTokens": 413328,
+      "cacheCreationInputTokens": 72569,
+      "webSearchRequests": 0,
+      "costUSD": 0.8240935999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2276,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 72569,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

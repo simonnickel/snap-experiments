@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The change is commit `5a01a54` on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`.\n\n```swift\ntry await Dependencies.withOverride(\\.service) { ServiceTest() } operation: {\n    try await feature.run()\n}\n// The earlier instances and overrides are back, also after a throw.\n```\n\nThe closure can be synchronous or `async`, and `onMainActor:` variants match the existing `override`. All 21 tests pass on macOS, 12 of them new, and the package builds for iOS. I did not compile the new README examples or build the demo project.\n\n**How it works:** the closure gets its own container through a task-local value, instead of the shared one being changed and restored. Parallel tests do not see the override, and overlapping `async` closures cannot restore each other's state.\n\nWhat to know when using it:\n\n- **New instances inside:** every dependency resolved in the closure is built anew, so one that uses the overridden dependency gets the override too. State held by an instance from before is not visible inside.\n- **Other override calls:** `override` and `reset()` called inside the closure only affect the closure.\n- **Detached work:** `Task.detached` and work sent to a dispatch queue do not see the override. A `Task {}` started inside does, and keeps it even if it outlives the closure.\n- **Previews:** SwiftUI evaluates a view after the closure has returned, so a `.lazy` dependency of the view does not see the override. Use the closure to create data with `.captured` dependencies, or keep `overrideResettingAll` for the view itself. The README shows both.\n\n**Review:** I checked the diff for correctness, conventions, tests and outdated documentation. It led to rewording the idea \"TaskLocal instead of overrides\" in `docs/todo/ideas.md`, since `withOverride` now covers part of it.\n\n`swift test` fails in this package, and did before my change: overrides trap with \"Override is not allowed!\", apparently because the test context is not detected there. I ran the tests with `xcodebuild` instead.",
+  "permission_denials": [],
+  "total_cost_usd": 0.9206369999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 12872,
+      "cacheReadInputTokens": 458825,
+      "cacheCreationInputTokens": 71421,
+      "webSearchRequests": 0,
+      "costUSD": 0.9206369999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3617,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71421,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

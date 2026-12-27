@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and committed on its branch, with no open findings in any stage. After the last commit I ran the tests with `xcodebuild` on macOS, and all 39 pass.\n\n- **Branch**: `pipeline/scoped-override`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-26-pipeline-or-plain/scoped-override-5/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Summary\n\nFrom [4-handover.md](docs/todo/done/scoped-override/4-handover.md):\n\n`Dependencies.withOverride` overrides a dependency while a closure runs. When the closure returns or throws, the earlier instances and overrides apply again. It is public, so a consumer needs neither `reset()` nor `@testable import` to remove an override.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } perform: {\n\t// Resolves `ServiceTest`.\n}\n```\n\n- **API** (`Dependencies.swift`): four functions, for a synchronous and an asynchronous closure, each with a factory passed as `with` or `onMainActor`. The compiler rejects a factory of the wrong type. They trap outside of `.preview` and `.test`, like the existing overrides.\n- **Container** (`Dependencies+Container.swift`): the single cache and map of overrides became a stack of layers.\n  - A scoped override adds a layer with its factory and an empty cache. Its end removes the layer, which uncovers what was there before.\n  - `override`, `overrideResettingAll` and `reset()` apply to all layers, so a call in the closure keeps its effect after it.\n  - The start and the end bump `overrideVersion`, so a build in flight is discarded and resolved again.\n- **Existing overrides**: their signatures are unchanged. Their doc comments and those of the resolution modes now cover an override that ends.\n- **Changed behavior**: the README promised one instance per `KeyPath` for the lifetime of the container. Now an active scoped override temporarily uses instances of its own, and the earlier ones return after it.\n- **README**: shows the scoped override for a test and for a preview, says which override to use when and lists the limits. It also explains how to serialize tests across suites, and that every override traps with `swift test`.\n- **Tests**: 30 new ones, most of them in `ScopedOverrideTests.swift`. All 39 tests pass with `xcodebuild`, and the build of the package has no warnings. The examples of the README were compiled, but not run.\n- **Ideas**: three problems that existed before the change are recorded in [ideas.md](docs/todo/ideas.md) under `## Unreviewed`: \"Tests with `swift test`\", \"Release instances outside the lock\" and \"Atomic reset\".\n\n## For you to check\n\n- **Preview example**: confirm that the preview example of the README shows the overridden dependency in the canvas of Xcode.\n- **Preview limit**: the override ends with the closure, not when the preview disappears. A SwiftUI view returned from the closure evaluates its `body` later, without the override. For what a displayed view reads, `overrideResettingAll` is still the right call.\n\n## Learnings to decide\n\n1. **Tests in a plan that pass without the behavior they cover**: four of the six findings on the plan were of this kind. The proposal is to break each part of the approach in the prototype, where one exists, and confirm that a listed check fails. It also asks the plan to state the starting state a check depends on. This would go into `snap/agents/workflow/pipeline/stages/2-plan.md`, `## Approach`.\n2. **Tests that share global state**: two suites with `.serialized` still run in parallel with each other. The proposal is to keep such tests in one suite with `.serialized`, or in suites nested in it. This would go into `snap/docs/conventions/swift.md`, `## Testing`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 2 | 6m 22s | 348k (11%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 6 | 10m 14s | 760k (23%) | 5 (Bash) |\n| Execution | 9 | 3 | 6 | 24m 13s | 1.5M (45%) | 19 (Bash) |\n| Handover | 3 | 1 | 0 | 1m 49s | 316k (10%) | 1 (Bash) |\n| Main session | – | – | – | – | 370k (11%) | 0 |\n| **Total** | 25 | 7 | 14 | 44m 43s | 3.3M (100%) | 26 (Bash) |\n\n## Leftovers\n\n- **SNAP import**: the setup of the worktree reported that the import of the SNAP layers is not approved there. A session started in it has the skills but not the instructions, until you run `/snap-setup-project` and allow the import.\n- **Temporary files**: a safety check stopped a subagent from deleting its scratch files, so some remain in `/private/tmp/snap-run-2e787c98/claude-501/`, such as `build`, `readme` and a few scripts. Nothing depends on them.",
+  "permission_denials": [],
+  "total_cost_usd": 13.6642234,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 390,
+      "outputTokens": 192571,
+      "cacheReadInputTokens": 14960542,
+      "cacheCreationInputTokens": 1295151,
+      "webSearchRequests": 0,
+      "costUSD": 13.6642234,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 68028,
+      "cacheCreationEphemeral5mInputTokens": 1180691,
+      "cacheCreationEphemeral1hInputTokens": 114460,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

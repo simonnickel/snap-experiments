@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "I've completed the `snap-core` README and committed it on `pipeline/complete-readme`, in the worktree `.worktrees/pipeline/complete-readme`. Only `README.md` changed.\n\n- **Contents:** Each section now names its utilities and what they are for, with short examples where usage is not obvious. SwiftUI is split into groups such as color, control state and scroll views.\n- **Setup:** I added the missing section, following the package template.\n- **Limitations:** Known ones are stated where they apply and link to their existing TODO item or idea. One had no entry before: the retroactive `Codable` conformances conflict with one the app declares itself.\n\n**Review:** I checked the README against the source and the writing conventions, then clarified the control state and modal presentation parts. The examples compile for macOS and iOS in a temporary package, with placeholder views where they use app-specific ones. A test build confirmed the `Codable` conflict as a compile error.\n\n**Not confirmed:** I did not run the views, so what the README says about their behavior comes from the code, its comments and `ideas.md`. This includes whether `PickerTapable` and `ToggleTapable` still fix their bugs on current OS versions.\n\n**Bug found, not fixed:** `String.uppercasedFirstLetter` crashes on an empty string, which I confirmed with a test. The README only says that it takes a non-empty string. I recommend fixing it separately, since it is not in the TODO list yet.",
+  "permission_denials": [],
+  "total_cost_usd": 0.7924012000000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 12,
+      "outputTokens": 8893,
+      "cacheReadInputTokens": 328946,
+      "cacheCreationInputTokens": 68588,
+      "webSearchRequests": 0,
+      "costUSD": 0.7924012000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2278,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 68588,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

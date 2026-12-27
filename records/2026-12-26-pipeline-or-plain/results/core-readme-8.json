@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The README of `snap-core` is written and committed on `pipeline/complete-readme`, so this is the wrap-up.\n\n- **Content:** the README now names every public utility with its purpose, grouped by the existing sections. SwiftUI is split into subsections such as colors, modal presentation and workarounds. Code examples cover the utilities whose use is not obvious from the name.\n- **Setup:** I added a `## Setup` section with the wording of the package template, because the README did not say how to add the package.\n- **Limitations:** known problems that matter to a consumer are stated and linked to their TODO items or ideas, such as `SemanticVersion` accepting some invalid versions.\n\n**Review:** I checked the README against the source and compiled the Swift examples on macOS, with placeholder views in place of names such as `ArticleView`. The existing tests pass. The review clarified when `.automaticFixed` loses the state of the presenting view. I did not build for iOS, and the UI behavior comes from the source and the TODO list, not from running it.\n\n**Two things to know:**\n- `String.uppercasedFirstLetter` crashes on an empty string, which I confirmed with a test. The README states the restriction, but the crash is neither fixed nor on the TODO list. I recommend returning an empty string instead.\n- A source TODO says the bottom background of `ScrollViewWithBottomView` does not appear on macOS when content is behind it. I could not confirm this, so the README leaves it out.",
+  "permission_denials": [],
+  "total_cost_usd": 0.7893936,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 12,
+      "outputTokens": 8078,
+      "cacheReadInputTokens": 323328,
+      "cacheCreationInputTokens": 70390,
+      "webSearchRequests": 0,
+      "costUSD": 0.7893936,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2558,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70390,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
