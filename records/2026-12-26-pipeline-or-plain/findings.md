@@ -121,7 +121,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `inputs/core-readme.md`, `## Checks`, and `snap/docs/documentation.md`, the entry of `README.md` in `## Repository`
 - **Problem**: Seven of ten READMEs fail the check "no API reference detail", since they go through all cases of `ModalPresentationStyle`. When only lists of parameters count, all pass. For a reader who has to choose a style, the cases are useful. `core-readme-7` reports as a learning that `documentation.md` does not say how detailed the summary of a package of utilities is. Finding 1.21 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md) settled the same learning in the check and kept the convention. New is that the check now separates the runs, 5 of 5 of `plain` and 2 of 5 of `baseline`, by a line the text does not draw.
 - **Suggestion**: State in the check whether choices that a reader has to make, such as styles, count as reference detail.
-- **Resolution**: open
+- **Resolution**: Fixed by removing the check. How much detail helps a reader is a preference, not a fact that holds for any design. Without it, `plain` fails 2 instead of 3 checks per run and `baseline` 0.4 instead of 0.8, so the result holds.
 
 ### 1.15 A comma of the start commit fails the check of the writing style
 
