@@ -28,7 +28,6 @@ The skill, its script and the inputs should make these types possible. They are 
 
 - Read the mentions that `transcripts.py` of the skill `pipeline-experiment` finds in the transcripts of the runs. It searches for this repository, also on GitHub, for `docs/experiments` and for the clones and sessions of other runs.
 - Leave a run out of the comparison when it saw content of this repository or of another run, and state it in `comparison.md`. The name of a path or a branch alone does not count.
-- Build a demo project in a copy of the run's worktree, in a folder named like the package, such as `snap-style`. The project refers to its package by the name of the folder, so it does not build in the worktree itself.
 - Run the tests of `inputs/checks/` in a copy of the run's branch, in the folder of its test target. [Experiment Inputs](inputs.md) states what each one needs. Adjust them where the API of the run differs, such as the name of a function.
 
 ## Comparing options

@@ -20,8 +20,6 @@ Each file of [inputs/](../inputs/) holds one change:
 
 The inputs serve as a benchmark of the pipeline across the suite. Each category is a kind of work that challenges the pipeline in its own way.
 
-Prefer inputs without a demo project for now. A run cannot build one in its worktree, so it cannot check its own change there, see the idea "Demo projects in a worktree" in `snap/docs/todo/ideas.md`.
-
 ### Definition of an idea
 
 Ideas of a real TODO list differ in how much they define, so the inputs do as well:
