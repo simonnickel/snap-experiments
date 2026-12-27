@@ -80,7 +80,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: The plan of `flow-layout-1` names a `GeometryReader`, while `swiftui.md` asks for `onGeometryChange`. No review of the plan noted it, and the Execution stage had to override the plan by a decision. The same run could not repeat a check of the plan, since the plan described a temporary change only by its effect.
 - **Suggestion**: Name contradictions of a convention in the criterion "Prescribed detail".
 - **Doubt**: One run, and the Execution stage corrected it.
-- **Resolution**: open
+- **Resolution**: Rejected. It happened in one run, the Execution stage corrected it, and the criterion "Prescribed detail" covers it.
 
 ### 1.10 No convention covers tests that share state or block a thread
 
