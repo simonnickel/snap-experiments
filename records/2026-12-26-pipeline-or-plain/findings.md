@@ -231,7 +231,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/todo/ideas.md`, "Demo projects in a worktree"
 - **Problem**: The demo project of `snap-dependencies` did not find its package in the worktree in `scoped-override-2`, `-4`, `-5` and `-8`. `-4` gave up, `-5` and `-8` built a copy. The idea names only pipeline runs.
 - **Suggestion**: Add to the idea that every session in a worktree is affected.
-- **Resolution**: open
+- **Resolution**: Fixed. The idea names any session in a worktree. Of the four runs, `-2`, `-4` and `-8` are plain sessions and `-5` is a pipeline run.
 
 ### 2.6 Doc comments of `snap-core` are missing or wrong
 
