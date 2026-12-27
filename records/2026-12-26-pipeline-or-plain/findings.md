@@ -105,7 +105,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/conventions/code-comments.md`, `## Workarounds`
 - **Problem**: The rule asks for the affected versions and the Feedback number, but not for the problem and how the code avoids it. `ReloadOnAppearModifier` does not name its problem, and `PickerTapable` does not say what its workaround is, so no README could describe them reliably. The item `comment-migration` plans to rewrite such comments, but only their format.
 - **Suggestion**: Ask for the problem and the way around it in the rule, before the migration.
-- **Resolution**: open
+- **Resolution**: Fixed. The rule asks for the problem. How the code avoids it was left out, since the code shows it.
 
 ### 1.13 New numbers for ideas about the pipeline
 
