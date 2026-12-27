@@ -184,7 +184,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: When items fill the width exactly, rounding lets the layout measure and place different lines, with the same symptom as in the idea. Both runs of `baseline` remove it by sharing one calculation, three of four runs of `plain` keep it. By the rules it does not count. With it, the difference between the options would be clear if it were rated as medium. Finding 1.16 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) called it no useful check. New is that it separates the options.
 - **Suggestion**: Name it in the input as a known problem of the start commit, so a comparison states it apart from the checks.
 - **Doubt**: The idea does not ask for it, so a solution that keeps it is not wrong. `snap-style` has the idea "Rounding in the flow layout".
-- **Resolution**: open
+- **Resolution**: Rejected. The idea does not ask for it, `snap-style` has the idea "Rounding in the flow layout", and the input is not planned for the next experiment.
 
 ## Review 2
 
