@@ -12,7 +12,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `docs/experiment-design.md`, `## Judging a result`
 - **Problem**: Four of five runs of `plain` chose the same design for `scoped-override`, and one of `baseline`. Six problems follow from it. With them, the difference is 4.4 ± 1.26 problems per run, without them 0.8 ± 0.73. The standard error treats the five runs as independent and each problem as one of its own, so the result looks more certain than it is.
 - **Suggestion**: Ask the comparison to name the decision a group of problems follows from, and state the result also without each group.
-- **Resolution**: open
+- **Resolution**: Fixed in `## Comparing options`, which calls a result uncertain when it depends on a single decision. A result without each group of problems is not asked for.
 
 ### 1.2 Which part of the pipeline makes the difference is open
 
