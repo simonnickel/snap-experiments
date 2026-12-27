@@ -248,4 +248,4 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: 6 calls in 3 of 26 runs failed by a pattern without a match in zsh, against 49 in 27 of 32 runs before the rule. Finding 2.9 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md) left it to later runs to show whether the rule helps. 8 calls in 7 runs used a scheme that does not exist, although `AGENTS-suite.md` explains the names. The start commit of `flow-layout` is older than the note about the scheme in `snap-style`.
 - **Suggestion**: Keep both rules. The first one works, and the second one lacked the note only in this start commit.
 - **Doubt**: Each failure costs one more call, so nothing has to change.
-- **Resolution**: open
+- **Resolution**: Rejected. Both rules stay as they are. The one about patterns works, and `AGENTS.md` of `snap-style` names its scheme now.
