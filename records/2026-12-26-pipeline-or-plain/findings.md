@@ -206,7 +206,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: In 9 of 10 solutions, an override of an unrelated dependency makes a main actor dependency that was already built crash when it is used off the main actor (P13). It was rated serious in each. Only a review of `scoped-override-7` found it, and its documentation tells it only for the time in the closure. The check about the main actor only asks whether such a dependency can be overridden. Two more problems are shared by 8 and 9 solutions (P25 and P9).
 - **Suggestion**: Leave the idea as it is and add a check: an unrelated override does not make a dependency crash that worked before, or the documentation tells it.
 - **Doubt**: With the check, the problem no longer counts as one, and most runs would fail it.
-- **Resolution**: open
+- **Resolution**: Rejected. Nearly every run would fail the check, so it separates no options, and the crash already counts as a serious problem of each solution.
 
 ### 2.3 The problems differed more between the runs than planned
 
