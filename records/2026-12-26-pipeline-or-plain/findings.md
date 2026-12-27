@@ -71,7 +71,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: Three of five runs of `scoped-override` report it as a learning. In `-1`, three of eight findings of the Plan stage are such tests, in `-5` four of six, and the second review still found two of them. In `-3`, two tests passed without the behavior, which showed only when the run broke 14 parts of the change one at a time. `swift.md` states the goal, but no stage asks to try it.
 - **Suggestion**: Ask the Execution stage to break each part of the change once and to confirm that a test fails.
 - **Doubt**: The earlier findings were resolved by the self-review and the criterion "Untested part" instead of a step of its own, and 1.19 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md) kept this. The reviews or the run itself found each case, so the finished changes do not have them. New is only that three of five runs still name it with the self-review in place.
-- **Resolution**: open
+- **Resolution**: Rejected. `swift.md` and the criterion "Untested part" cover it, and a review or the run itself found each case. A step for every part would make the stage longer and more formal.
 
 ### 1.9 A plan can name an approach that a convention rules out
 
