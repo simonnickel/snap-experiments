@@ -129,7 +129,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `inputs/core-readme.md`, `## Checks`
 - **Problem**: Six READMEs fail the check by one Oxford comma in the introduction that is already in the start commit. Three of them did not touch the sentence. The README is still on `main` with it.
 - **Suggestion**: Limit the check to the text the change writes or edits, and correct the sentence in `snap-core`.
-- **Resolution**: open
+- **Resolution**: Fixed in the README and `AGENTS.md` of `snap-core`. The check stays, since a newer start commit does not have the comma.
 
 ### 1.16 The tested behavior covers only a part of the claims
 
