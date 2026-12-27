@@ -137,7 +137,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `inputs/core-readme.md`, `## Checks`, the check about behavior
 - **Problem**: The check links to five tested claims. The comparison found three more that most READMEs get wrong: `.automaticFixed` does not keep its style when the size class becomes compact, the content of an inspector appears before it opens, and SwiftUI has public conformances of its own from iOS 26. With them, all ten READMEs fail the check. So its result depends on which claims are listed.
 - **Suggestion**: Link to the claims confirmed here as well, and state that the check covers only the listed claims. The others count as problems.
-- **Resolution**: open
+- **Resolution**: Fixed differently. The check covers only the listed claims, and any other wrong claim counts as a problem. The new claims were not added, since all ten READMEs would fail the check. A known defect the README does not mention does not count, see 2.1.
 
 ### 1.17 The runs show what a `TaskLocal` container brings and costs
 
