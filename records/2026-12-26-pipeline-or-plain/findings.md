@@ -37,7 +37,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `skills/pipeline-experiment/scripts/evaluate.py`
 - **Problem**: `measures.md` shows only the cost for the 14 runs of `plain`, since it reads the rest from `metrics.md`. The time came from the transcripts and the size from the branches, by scripts of the session. Lines of tests and of source are not told apart for either option.
 - **Suggestion**: Read the time from the transcripts and the size from the bundle for every run, with the lines of tests apart. Do it once another experiment has a plain session, such as 1.2.
-- **Resolution**: open
+- **Resolution**: Rejected. Neither number decides anything: the time comes second and says the same as the cost, and no rule uses the size.
 
 ### 1.5 The rating and the count of the problems were written by hand again
 
