@@ -38,7 +38,7 @@ Suited to test any change to the pipeline:
 | Category | What it shows | Input | Definition |
 |---|---|---|---|
 | Simple fix | Whether the effort stays in proportion to a small change, and a test covers the fix | `flow-layout` | Both versions |
-| Extension of an existing API | Whether the change fits the architecture and handles its effect on consumers | `scoped-override` | Well-defined |
+| Extension of an existing API | Whether the change fits the architecture and handles its effect on consumers | `scoped-override`, `setting-migration` | Well-defined |
 | SwiftUI screen in an existing demo | Whether the screen follows the view conventions and the patterns of the demo | `profile-form` | Well-defined |
 | Refactoring to the conventions | Whether violations of the conventions are found and fixed while the behavior stays the same | `configuration-screens` | Loosely defined |
 | Documentation only | Whether content is placed, worded and limited as the documentation requires, without touching code | `core-readme` | Loosely defined |
