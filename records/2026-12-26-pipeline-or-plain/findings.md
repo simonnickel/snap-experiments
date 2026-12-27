@@ -167,7 +167,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: All five runs of `plain` for `core-readme` found the crash of `uppercasedFirstLetter`, and all five of `scoped-override` the missing context of `swift test`. They told it in the final message and did not add it to the TODO list. All five runs of `baseline` added the crash and three of five the test context, as the pipeline asks for work out of scope. When small changes skip the pipeline, this gets lost once the conversation is closed.
 - **Suggestion**: Ask to propose an entry of the TODO list for a defect found outside of the change.
 - **Doubt**: In a conversation, the user reads the message and can ask for the entry.
-- **Resolution**: open
+- **Resolution**: Rejected. The sessions named the defects in their final message, where the user can ask for an entry. A rule would add noise to every session. It is open again when plain sessions run without the user, such as for "Item size triage".
 
 ### 1.20 A plain session states unconfirmed behavior as a fact
 
