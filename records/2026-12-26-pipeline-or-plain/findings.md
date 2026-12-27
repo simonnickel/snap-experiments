@@ -145,7 +145,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap-dependencies/docs/todo/ideas.md`, "TaskLocal instead of overrides"
 - **Problem**: Five solutions use one. It lets tests that use only the scoped override run in parallel and needs no handling of overlapping closures or running builds. In return, prepared state is missing in the closure, detached tasks and queues do not see the override, and an instance with a running task is never released unless the container ends with the closure. The idea names none of it.
 - **Suggestion**: Add these points to the idea, with a link to [problems-scoped-override.md](problems-scoped-override.md#differences).
-- **Resolution**: open
+- **Resolution**: Fixed. The idea names the parallel tests, the code that does not see the override and the missing prepared instances. It hints at one way to solve `scoped-override`, so later runs of this input keep the start commit `859483d`.
 
 ### 1.18 Defects of `snap-core` that no TODO names
 
