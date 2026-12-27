@@ -158,7 +158,7 @@ Each finding was checked against `main` of the repository it would change, inclu
   - `ToggleTapable` keeps showing a value its binding rejects.
   - `ReloadOnAppearModifier` runs the `onAppear` of its content twice.
 - **Suggestion**: Add them as ideas. The second and third fit the idea about `modalPresentation`, the fourth the item `toggle-tapable-workaround`.
-- **Resolution**: open
+- **Resolution**: Fixed. `Angle` and `UnitPoint` use the format of SwiftUI now. The others extend the ideas about `modalPresentation` and the missing FB numbers and the item `toggle-tapable-workaround`.
 
 ### 1.19 A plain session does not record the defects it finds
 
