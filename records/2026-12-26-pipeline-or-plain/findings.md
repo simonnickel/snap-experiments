@@ -45,7 +45,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `skills/pipeline-experiment/scripts/`
 - **Problem**: Building the shuffled list, reading the ratings and counting them by the rules and in other ways took scripts of the session. Finding 1.5 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md) left such a script out until another experiment needs it, which was the case here.
 - **Suggestion**: Add a script that takes the problems with their solutions, writes the blind list and counts the ratings per run and option, with the difference, its standard error and the result without each run and each problem.
-- **Resolution**: open
+- **Resolution**: Rejected for now. Added as the idea "Count of the problems" to `docs/todo/ideas.md`, to be done before the next experiment that compares problems. The result without each run and each problem was left out, since it changed nothing here.
 
 ### 1.6 A small fix pays 14 times the cost for no better result
 

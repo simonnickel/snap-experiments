@@ -1,3 +1,4 @@
 # Ideas
 
 - **Runs without the source of a package**: Let a run use a package from its documentation alone, to show whether the documentation is enough. The documentation lies in the same repository as the source, and a build downloads the source as well, so the run needs a copy of the documentation and has to be kept from the rest. It also needs an input that uses a package instead of changing it. Open is whether doc comments count as documentation, since they are part of the source.
+- **Count of the problems**: Add a script to `pipeline-experiment` that writes the problems of the finished changes as a list for the rater, without the options, and counts the ratings per run and option, with the difference and its standard error. The count can decide an experiment, but two experiments did it by hand. `severity.py` does the same for the findings of the first reviews and could be extended. Do this before the next experiment that compares problems.
