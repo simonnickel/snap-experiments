@@ -61,7 +61,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/todo/ideas.md`, "Preview checks"
 - **Problem**: All five READMEs of `baseline` leave out that `onDismiss` is skipped for one style, three say that the style is kept while the modal is open, which is wrong, and none tells right when the content of an inspector appears. Up to three full reviews per stage did not find it. An app in a simulator shows all three within a minute. `core-readme-3` reports as a learning that no described way exists to check a tap or a modal, and `core-readme-7` left two claims of this kind to the user.
 - **Suggestion**: Extend the idea to interaction and presentation, with a small app that logs what happens as an example, such as [readme-behavior.swift](probe/readme-behavior.swift).
-- **Resolution**: open
+- **Resolution**: Fixed. The idea "Preview checks" covers behavior that only a running app shows. It does not name the views, since a run could learn the answers of `core-readme` from it.
 
 ### 1.8 Planned tests pass without the behavior they cover
 
