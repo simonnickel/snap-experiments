@@ -17,7 +17,7 @@ When a new result disagrees with an earlier one:
 
 ## Is the pipeline better than a plain session?
 
-- **Experiment**: the pipeline against a plain session with the same idea, on `flow-layout`, `scoped-override` and `core-readme`. The session keeps the conventions, so only the pipeline differs. Next, add a new input, since the pipeline was improved with these, and a path in between, such as a plain session with one fresh review.
+- **Experiment**: the pipeline against a plain session with the same idea. The session keeps the conventions, so only the pipeline differs. Next, add a path in between, a plain session that gets one fresh review and resolves its findings. Use `scoped-override`, `core-readme` and a new input, since the pipeline was improved with the known ones.
 - **Answer**: Yes for `scoped-override`, a change with design decisions, and for `core-readme`, documentation of behavior. Not shown for `flow-layout`, a small fix with a precise idea, where it is not worth its cost. The pipeline costs about 14 times as much. The two wins are clear by the rule, but uncertain for other inputs: for `scoped-override` most of the difference follows from one design decision, and for `core-readme` the serious problems do not differ. Which part of the pipeline makes the difference is unknown.
 - **Evidence**:
   - [2026-12-26, second experiment](../records/2026-12-26-pipeline-or-plain/notes.md#answer), Opus 5.6: 7.8 instead of 12.2 serious and medium problems per run for `scoped-override` and 13.8 instead of 20.0 for `core-readme`, with 5 runs each, and 0.8 instead of 3 failed checks for `core-readme`. For `flow-layout`, every run passed every check, with 0 instead of 0.5 problems (2 and 4 runs). `plain` is 93% cheaper for each input.
@@ -68,7 +68,7 @@ When a new result disagrees with an earlier one:
 - **Experiment**: none of its own, since the baseline of every experiment shows it.
 - **Answer**: Mostly by 8 to 22% of the mean cost for code, but a single run can cost far more, up to 79%. By 5 to 33% for documentation. The number of problems differs as well, such as 6 to 10 or 9 to 19 per run. Plain sessions differ less, by 3 to 10% of their cost and 9 to 14 or 19 to 22 problems.
 - **Evidence**:
-  - [2026-12-26, second experiment](../records/2026-12-26-pipeline-or-plain/comparison.md), Opus 5.6: 19% for `scoped-override` and 14% for `core-readme`, with 5 runs each, and 9% for `flow-layout` with 2. 6 to 10 and 9 to 19 serious and medium problems.
+  - [2026-12-26, second experiment](../records/2026-12-26-pipeline-or-plain/comparison.md), Opus 5.6: 19% for `scoped-override` and 14% for `core-readme`, with 5 runs each, and 9% for `flow-layout` with 2. 6 to 10 and 9 to 19 serious and medium problems, a standard deviation of 2.0 and 4.4. For plain sessions, it is 1.9 and 1.2.
   - [2026-12-26](../records/2026-12-26-reviews-and-effort/comparison.md), Opus 5.6: 16% for `scoped-override` and 5% for `core-readme`, with 2 runs each. 6 and 8 serious and medium problems, and 9 and 13.
   - [2026-12-24, second experiment](../records/2026-12-24-setup-changes-no-plan-one-review/comparison.md#dependence-on-one-run), Opus 5.6: 79% for `flow-layout`, 37% without its most expensive run, and 8% for `scoped-override`, with 4 runs each.
   - [2026-12-24](../records/2026-12-24-without-plan-and-sonnet-reviews/comparison.md), Opus 5.6: 17% for `flow-layout` and 22% for `scoped-override`, with 3 runs each.

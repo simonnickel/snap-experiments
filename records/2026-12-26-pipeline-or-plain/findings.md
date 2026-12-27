@@ -20,7 +20,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `docs/questions.md`
 - **Problem**: The experiment compares two ends, a run for about 12 USD and one for about 1 USD. The pipeline differs by its documents, its stages, its self-review and its fresh reviews. A path in between could reach most of the result for a fraction of the cost. The idea "Item size triage" needs such a path, and nothing shows how it should look.
 - **Suggestion**: Compare the pipeline with a plain session that gets one fresh review and resolves it, on `scoped-override`, `core-readme` and a new input. The new input also confirms the two wins of the pipeline, since the known ones favor it.
-- **Resolution**: open
+- **Resolution**: Fixed. `questions.md` names the path in between and its inputs as the next experiment.
 
 ### 1.3 More runs of the cheap option would have cost almost nothing
 
@@ -29,7 +29,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Problem**: The 14 runs of `plain` cost 12 of 154 USD and 2 to 6 minutes each. The plan guessed 2 to 4 USD per run and gave both options the same number of runs for two inputs. Five more runs of `plain` per input would have cost about 9 USD and made its mean more certain, such as how often it chooses the design of 1.1.
 - **Suggestion**: When options differ much in cost, plan more runs of the cheap one. Use 0.6 to 1.1 USD per plain run for the next estimate.
 - **Doubt**: The spread of `baseline` makes up most of the standard error, so more runs of `plain` alone help only a little.
-- **Resolution**: open
+- **Resolution**: Rejected. With 10 instead of 5 runs of `plain`, the standard error would only go from 1.23 to 1.08 for `scoped-override` and from 2.04 to 2.00 for `core-readme`.
 
 ### 1.4 The measures lack the time and the size of a plain session
 
@@ -214,7 +214,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `notes.md`, `### What the runs can show`
 - **Problem**: The simulation used a standard deviation of 1.2 to 1.5 for `scoped-override` and 3 for `core-readme`. `baseline` had 2.0 and 4.4, `plain` 1.9 and 1.2. The chances to find a difference were too optimistic for `scoped-override`. The differences were large enough to show anyway.
 - **Suggestion**: Use 2 for `scoped-override` and 4.5 for a pipeline run of `core-readme` in the next plan, such as the one of 1.2. A path in between leads to smaller differences, so it needs more runs or a larger effect.
-- **Resolution**: open
+- **Resolution**: Fixed. `questions.md` states the standard deviations, where a plan looks for the difference between identical runs.
 
 ### 2.4 A crash of a check test first looked like a pass
 
