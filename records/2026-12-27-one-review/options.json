@@ -1,0 +1,5 @@
+[
+  {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium", "commit": "e56831ec8d8667155f026160dff9d424f9937415", "prompt": "Make this change directly, without the pipeline, and commit it. Then start one fresh subagent that reviews the change with the skill `snap-pipeline-review`, without an item. Give it the text of the change below, the branch and the start commit. Resolve its findings as described in `snap/agents/workflow/resolving-findings.md` and commit the result. Do not start a second review. The change: {input}"},
+  {"label": "plain", "model": "claude-opus-5-6", "effort": "medium", "commit": "e56831ec8d8667155f026160dff9d424f9937415", "prompt": "Make this change directly, without the pipeline, and commit it: {input}"},
+  {"label": "pipeline", "model": "claude-opus-5-6", "effort": "medium", "commit": "e56831ec8d8667155f026160dff9d424f9937415"}
+]
