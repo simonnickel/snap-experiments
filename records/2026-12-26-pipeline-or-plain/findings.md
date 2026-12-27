@@ -97,7 +97,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/conventions/api-design.md`
 - **Problem**: `snap-core` adds `Codable` to `Angle` and `UnitPoint`. SwiftUI has the same conformances from iOS 26 and macOS 26 with another format. An app that raises its deployment target can no longer read what it stored. `core-readme-5` and `-9` report the missing rule as a learning. Nine of ten READMEs do not tell the consequence. The conventions and the TODO list of `snap-core` do not mention it.
 - **Suggestion**: Advise against conforming a type of another module to a protocol of another module in public API, and name a wrapper type as the alternative. `snap-dependencies` has the related idea "Simplify forwarding".
-- **Resolution**: open
+- **Resolution**: Rejected. The rule would load in every project for a rare case, which concerns three types of one package in the suite. The formats of `Angle` and `UnitPoint` are a defect to fix in `snap-core`, see 1.18.
 
 ### 1.12 The rule for workaround comments does not ask for the problem
 
@@ -197,7 +197,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/documentation.md`, the entry of `README.md` in `## Repository`
 - **Problem**: The rule asks for "limitations that matter for the decision to use the package". `core-readme-1` and `-9` decided in their task that known defects are none, since the README would go out of date with each fix. `-3` and `-7` decided to state those that matter. The first two have 18 and 19 problems, the other three runs of `baseline` 9 to 12. So one decision explains most of the spread, and the count of this experiment punishes a reading that the rule allows. An untold crash or lost state still harms the reader.
 - **Suggestion**: State in the rule whether a known defect counts, such as one that crashes or loses data. Finding 2.8 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md) set the general wording. New is that runs read it in opposite ways and that both have good reasons.
-- **Resolution**: open
+- **Resolution**: Rejected. The user does not consider known defects required in a README. The rule stays as it is. The result for `core-readme` holds without the rows of its table that are defects of the package: 2.0 instead of 4.4 problems per run, a difference of 2.4 ± 0.68. The session chose these rows itself, without a new rating.
 
 ### 2.2 Nearly every solution ships the same crash
 
