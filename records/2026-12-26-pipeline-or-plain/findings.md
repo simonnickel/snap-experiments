@@ -175,7 +175,7 @@ Each finding was checked against `main` of the repository it would change, inclu
 - **Location**: `snap/docs/documentation.md`, `## Adding and changing entries`
 - **Problem**: The rule asks to confirm behavior by trying it out and to mark what cannot be confirmed. All sessions load it. The five READMEs of `plain` still state the effect of `PickerTapable` and `EmptyNoSpaceView` as facts, which is wrong, while the final messages say that the views were not run. Four of five runs of `baseline` mark the doubt. So the pipeline follows the rule more often, but not always: `core-readme-9` states both as facts as well, and three runs state that `.automaticFixed` keeps its style.
 - **Suggestion**: Keep the rule. Take it as a reason to keep documentation that states behavior in the pipeline, and as a point a short path has to review.
-- **Resolution**: open
+- **Resolution**: Rejected. The rule is clear and stays as it is. Whether one fresh review makes a plain session follow it is a question of the next experiment, see 1.2.
 
 ### 1.21 A problem of the start commit separates the options
 
