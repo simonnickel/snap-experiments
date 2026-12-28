@@ -130,7 +130,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `snap-settings-service`, `SettingsService`
 - **Problem**: 11 of 15 solutions remove released publishers on each `set`, so calls from several threads crash, which the start version survives. Nothing states whether the service can be used from several threads. The compiler prevents it in Swift 6, but not in an app in Swift 5 mode.
 - **Suggestion**: Document in `AGENTS.md` and the README of the package from where the service can be used, or add an idea to decide it.
-- **Resolution**: Open
+- **Resolution**: Added as the idea "Use from several threads" of `snap-settings-service`, since the answer affects the API.
 
 ### 1.15 Defects the runs found next to their change
 
