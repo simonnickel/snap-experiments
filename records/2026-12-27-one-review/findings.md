@@ -67,7 +67,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: The reviews of `baseline` found errors in the change itself, but nearly all missed what happens together with another function of the package: a `reset()` in the closure (left in 6 of 6 runs), an unrelated dependency for the main actor (6 of 6), a subscriber that writes back to the old key (5 of 6) and iCloud data that goes away (6 of 6). `pipeline` has the first in 1 of 3 runs and the third in 1 of 3, but the other two in 2 and 3 of 3.
 - **Suggestion**: Extend the bullet: "wrong or incomplete behavior, also together with the existing functions of the package, …".
 - **Doubt**: Whether a reviewer finds more with it was not tested. The earlier finding was about the Task stage and resolved in general terms, without naming kinds of use. New is that a review without the pipeline misses them as well.
-- **Resolution**: Open
+- **Resolution**: Fixed with shorter words that fit any project: "also together with existing code".
 
 ### 1.8 The documentation is checked only against the limits that are already known
 
