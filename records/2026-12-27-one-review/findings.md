@@ -48,7 +48,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `docs/questions.md`, "Is the pipeline better than a plain session?"
 - **Problem**: When the limits count that the documentation tells as well, `plain`, `baseline` and `pipeline` have nearly the same number of them: 12.7, 12.8 and 13.0 for `scoped-override`, 20.5, 19.3 and 17.7 for `setting-migration`. So most of what the pipeline brings for 12 USD is that it finds limits and documents them. A cheaper step may reach that.
 - **Suggestion**: Test a plain session that is asked to look for the limits of its change and to document them. `docs/questions.md` names it as the next experiment, so only the decision about it is open.
-- **Resolution**: Open
+- **Resolution**: No further change. `docs/questions.md` names the experiment, and it is planned separately.
 
 ### 1.6 The fixes of a single review are not checked, and three of them do not hold
 
