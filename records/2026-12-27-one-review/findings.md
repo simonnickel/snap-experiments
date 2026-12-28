@@ -96,7 +96,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: All three runs of `pipeline` for `setting-migration` had tests that passed when a change triggers every publisher instead of the affected ones (1.2 of `-3`, 3.1 of `-6` and 1.1 of `-9`). Removing a part, as `swift.md` and "Untested part" ask, does not show it, but replacing a condition by `true` does. In `scoped-override-6`, 4 of 11 findings of the Execution stage are parts that no test covers.
 - **Suggestion**: Extend the rule in `swift.md`: tests fail "when any part of it is removed or a condition is left out".
 - **Doubt**: The earlier finding was rejected, since the reviews find such tests. They did here as well.
-- **Resolution**: Open
+- **Resolution**: Rejected. A condition is a part of the behavior, so the rule covers it, and a review of each run found the gap that way.
 
 ### 1.11 A test with `@testable import` does not notice a missing `public`
 
