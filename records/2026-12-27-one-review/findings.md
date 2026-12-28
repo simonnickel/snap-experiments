@@ -40,7 +40,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `snap/docs/todo/ideas.md`, idea "Item size triage"
 - **Problem**: The idea names only a plain session as a way without the pipeline. With one fresh review and its resolve, such a session had 10.7 instead of 13.0 serious and medium problems per run, for 1.68 instead of 0.92 USD. The pipeline had 6.3 for 12.77 USD. The help of the review is shown for `setting-migration` only.
 - **Suggestion**: Add the path to the idea, with the numbers: a small item without the pipeline, a change of an API with one review, the pipeline where quality matters most.
-- **Resolution**: Open
+- **Resolution**: Fixed by adding the evidence to the idea. Which change gets which path is decided when the idea becomes an item.
 
 ### 1.5 The options differ in the limits they tell, not in the limits they have
 
