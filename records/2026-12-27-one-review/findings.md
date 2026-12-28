@@ -161,7 +161,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: 209 calls failed. Most are builds and tests that fail on purpose. Others repeat: the main session of six runs of `baseline` looked for the file of `snap-pipeline-review` in the folder of the package, and 20 reads outside of the working directories were blocked in `core-demo`. The earlier finding was resolved by a sentence of `experiment.py` that names the folder of the skills, which did not prevent it.
 - **Suggestion**: None for the reads, see the decision of 1.7 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md). For a prompt that names a skill, say that it is a skill to invoke and not a file.
 - **Doubt**: No run failed because of one, and each cost seconds.
-- **Resolution**: Open
+- **Resolution**: Rejected. The calls cost seconds, and `experiment.py` already names the folder of the files.
 
 ## Review 2
 
