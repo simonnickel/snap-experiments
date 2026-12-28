@@ -142,7 +142,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
   - `set` of `snap-settings-service` removes the stored value when the new one cannot be encoded, such as an infinite `Double`. Every review of `baseline` led to keeping the stored value, for every setting.
   - The ideas of `snap-core` lack details that one run each reports and the evaluation did not test: on iOS, `EmptyNoSpaceView` takes a whole row when its `DisclosureGroup` is a row of a `Form`, some workarounds have no effect on iOS 26.5 either, and resizing the window on iPadOS closes a modal with `.automaticDevice` (`core-demo-3`). In a `Form`, tapping the label of `PickerTapable` does not open the menu (`core-demo-2`).
 - **Suggestion**: Correct `AGENTS.md`, add the warning and the failed encoding to the ideas of `snap-settings-service`, and extend "Outdated workarounds" and the idea about `modalPresentation` of `snap-core`.
-- **Resolution**: Open
+- **Resolution**: Fixed as suggested. The tap on the label of `PickerTapable` is left out, since the idea already says that it behaves like `Picker`.
 
 ### 1.16 A corrected row of `problems.md` loses its rating
 
