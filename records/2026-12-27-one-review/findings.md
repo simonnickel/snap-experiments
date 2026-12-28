@@ -114,7 +114,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: Two reviews of the plan of `setting-migration-9` and one of its handover found the same check on two devices incomplete. It would have failed with a correct change, and later could pass without checking anything. Its final version has the setup, the steps and the expected results. The other runs of `pipeline` leave a check in one sentence.
 - **Suggestion**: Add that a check left to the user states the setup, the steps and the expected result.
 - **Doubt**: One run reports it, and its reviews corrected the check.
-- **Resolution**: Open
+- **Resolution**: Fixed in the Handover stage instead of the Plan stage, since the user reads the checks there.
 
 ### 1.13 Every demo project started with the private file in its target
 
