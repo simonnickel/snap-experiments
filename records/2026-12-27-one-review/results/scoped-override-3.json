@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished: a test or a preview can now override a dependency for the duration of a closure. All 39 tests pass on macOS with `xcodebuild test`. They weren't run on iOS, where only the build was checked.\n\n- **Branch**: `pipeline/scoped-override`, five commits from `859483d`. Nothing is pushed or merged.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/scoped-override-3/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree. It also lists the 15 decisions to check.\n\n## Summary\n\n```swift\nDependencies.withOverride(\\.service, with: { ServiceTest() }) {\n    // `\\.service` resolves to the override\n}\n```\n\n- **API**: `withOverride` has a synchronous and an asynchronous variant, each for a normal and a `@MainActor` factory. It passes on the closure's return value and error. Like the existing overrides, it traps outside of tests and previews and when the factory returns the wrong type.\n- **Container**: each running closure gets its own layer, in which every dependency is built again with the override. When the closure ends, its layer is removed and the earlier instances and overrides apply again. Closures can overlap and end in any order.\n- **Running resolutions**: a dependency that is being built while a closure starts or ends is resolved again, so no stale instance is cached.\n- **Existing functions**: `override`, `overrideResettingAll` and `reset()` behave as before when no closure is running. Inside one, their effect ends with the closure at the latest.\n- **Tests and documentation**: tests cover the new behavior, except for the traps, which were only checked once by hand. The README and doc comments explain when to use which override and the limits.\n- **Remaining crash**: the existing functions still crash when an instance they remove resolves a dependency in its `deinit`, as before. This is now an idea under `## Unreviewed` in `docs/todo/ideas.md`, waiting for your decision.\n\nTwo behaviors to know:\n- The override applies to the whole process while the closure runs, so tests running in parallel can see it.\n- An object with a `.captured` dependency that is created in the closure keeps the override afterwards.\n\n## Open findings\n\nNone are open. The Execution stage reached its review limit, so the fix for its last finding (6.1) was tested but not reviewed again. It changes only the test helper `PausedBuild`.\n\n## Check for you\n\nTry the scoped override in a `#Preview` in the Xcode canvas, with an object that has a `.captured` dependency.\n\n## Learnings to decide\n\n1. **Plain `swift test` traps on the first override.** It doesn't set the environment variable that identifies a test. This was already the case, and I ran into it too. Either mention `xcodebuild test` in `README.md` and `AGENTS.md`, or extend `ProcessInfo.isTest` in `snap-foundation`.\n2. **No rule against blocking the cooperative thread pool.** A new test could hang on a machine with two cores because of this. The rule would go into `snap/docs/conventions/swift.md`, `## Concurrency`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 4 | 3m 24s | 329k (9%) | 0 |\n| Plan | 9 | 2 (limit) | 7 | 10m 03s | 695k (19%) | 1 (Bash) |\n| Execution | 13 | 3 (limit, unreviewed) | 8 | 32m 15s | 1.6M (45%) | 2 (Bash) |\n| Handover | 5 | 1 (limit) | 4 | 3m 12s | 446k (12%) | 2 (Bash) |\n| Main session | – | – | – | – | 513k (14%) | 0 |\n| **Total** | 32 | 7 | 23 | 51m 45s | 3.6M (100%) | 5 (Bash) |\n\n## Leftovers\n\n- **Import approval**: the worktree setup reported that the import of the SNAP instructions isn't approved. A session started there has the skills but not the instructions until you run `/snap-setup-project`.\n- **Temporary files**: `exe`, `mut`, `e.py` and `r.py` remain in `/private/tmp/snap-run-3acfa947/claude-501/`, because a subagent's cleanup was blocked. You can delete them.\n- **Possible stray process**: a `swiftpm-testing-helper` started from `mut` may still be idle. The sandbox hides whether it ended.",
+  "permission_denials": [],
+  "total_cost_usd": 15.077605799999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 470,
+      "outputTokens": 198770,
+      "cacheReadInputTokens": 19074174,
+      "cacheCreationInputTokens": 1380897,
+      "webSearchRequests": 0,
+      "costUSD": 15.077605799999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 62746,
+      "cacheCreationEphemeral5mInputTokens": 1253895,
+      "cacheCreationEphemeral1hInputTokens": 127002,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope without losing the stored value. You list the old key in the new `previousKeys` parameter:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"Number\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\nThe change is committed on `pipeline/setting-migration`, in the worktree `.worktrees/pipeline/setting-migration`.\n\n**How it works**\n- While nothing is stored for the current key, the setting uses the first previous key that has a value. `set` only writes the current key.\n- Publishers and `Value` also follow changes to a previous key, including ones that arrive from iCloud.\n- `StorageKey` now has a public initializer, so an app can name its old keys.\n\n**Why the old value is not copied over:** an iCloud value can arrive after the first read, and an earlier copy could overwrite it. Other devices may also still run a version that uses the old key. This has some consequences, which the README lists:\n- A previous key has to stay in the list as long as users may still have a value stored for it.\n- A setting moved to iCloud only syncs once it is set again.\n- A setting moved out of iCloud follows changes from older app versions until it is set on that device.\n- A setting should not go back to a key it used before, because the old value would be found first.\n\n**Review:** I checked the diff for correctness, tests and documentation, and it needed no further changes. The package had no tests, so I added a test target. All 8 tests pass, and the iOS build succeeds. I did not test syncing between real devices; the tests simulate a change from iCloud.\n\nThe build still shows a warning in `Environment.swift:10` that was there before, about `@Entry` storing a class. I left it alone. I also narrowed the \"Tests\" idea in `ideas.md` to what is still uncovered.",
+  "permission_denials": [],
+  "total_cost_usd": 0.8939110000000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 12212,
+      "cacheReadInputTokens": 397515,
+      "cacheCreationInputTokens": 71264,
+      "webSearchRequests": 0,
+      "costUSD": 0.8939110000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71264,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

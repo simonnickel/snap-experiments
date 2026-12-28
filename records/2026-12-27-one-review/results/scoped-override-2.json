@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`.\n\n```swift\ntry await Dependencies.withOverride(\\.service, with: { ServiceTest() }) {\n    try await FeatureModel().load()\n}\n```\n\nIt works with synchronous and `async` closures, returns the closure's result and also ends the override when the closure throws. An `onMainActor:` variant covers dependencies with a `@MainActor` initializer.\n\n**How it behaves**\n- **Fresh instances inside:** every dependency resolved in the closure is built anew, not only the overridden one. Otherwise a cached dependency holding the original value would hide the override. Afterwards these instances are dropped, and the ones cached before come back.\n- **Changes made inside the closure:** a normal `override` or a `reset()` there takes effect immediately and stays in effect afterwards.\n- **Whole process:** like the existing overrides, it also affects other tasks that resolve while the closure runs. Tests that share the container still need `.serialized`.\n- **Limit in previews:** SwiftUI evaluates a view's body after the closure has returned. `withOverride` therefore only helps with values captured inside it, such as a model using `resolve: .captured`. For views that resolve dependencies themselves, `overrideResettingAll` is still the right tool. I did not try this in a running preview. The README and doc comments describe it.\n\n**Review:** I checked the diff for correctness, conventions, tests and documentation, which only led to rewording one comment. All 21 tests pass on macOS, 11 of them new. The new tests failed for each of the seven parts of the container logic I removed as a check. I did not build for iOS or build the demo project.\n\nPlain `swift test` traps with \"Override is not allowed!\", in the existing tests too. `ProcessInfo.isTest` in `snap-foundation` looks for an environment variable that `swift test` does not set here. I ran the tests with `xcodebuild` and left that unchanged.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0987878,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 16053,
+      "cacheReadInputTokens": 481839,
+      "cacheCreationInputTokens": 85162,
+      "webSearchRequests": 0,
+      "costUSD": 1.0987878,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5074,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 85162,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

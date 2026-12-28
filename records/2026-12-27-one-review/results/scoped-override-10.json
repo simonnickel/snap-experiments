@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed as `792bc93` on `pipeline/scoped-override`, not pushed. All 20 tests pass on macOS. The iOS build passed before the review fixes, and I did not repeat it. I did not run the demo project or a real `#Preview`.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: {\n    // \\.service resolves to ServiceTest\n}\n// \\.service resolves to the same instance as before\n```\n\nThere are variants for asynchronous closures and for `@MainActor` factories.\n\n**How it behaves**\n- **After the closure:** the closure runs with its own container, so the shared one is never changed. This also holds when the closure throws or when asynchronous closures overlap.\n- **Inside the closure:** every dependency is built anew, so one that uses the overridden dependency picks up the override. State held by other instances from before is not visible there.\n- **Tasks:** a `Task` created in the closure keeps the override, even if it outlives the closure. `Task.detached` and work dispatched to a queue never see it.\n\n**Limit in previews:** a view that resolves with the default `.lazy` mode reads its dependency after the closure has returned, so `withOverride` does not reach it. Such previews still need `override` or `overrideResettingAll`. This follows from how SwiftUI evaluates views.\n\n**Review:** it reported six findings, and I amended the fixes into the commit.\n- **Fixed (5):**\n  - updated the outdated ideas in `docs/todo/ideas.md`\n  - corrected comments and README text that described a single container\n  - added the task behavior to the README\n  - added two tests for asynchronous use\n  - merged two initializers into one\n- **Not changed (1):** the preview limit. It was already documented, and I added \"Override for a view hierarchy\" to `docs/todo/ideas.md` under `## Unreviewed`.\n\n`swift test` traps with \"Override is not allowed!\" on the start commit too, because the test context is not detected there. I ran the tests through `xcodebuild` instead and left that problem as it is.",
+  "permission_denials": [],
+  "total_cost_usd": 1.6017960000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 32,
+      "outputTokens": 24105,
+      "cacheReadInputTokens": 849445,
+      "cacheCreationInputTokens": 144664,
+      "webSearchRequests": 0,
+      "costUSD": 1.6017960000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7921,
+      "cacheCreationEphemeral5mInputTokens": 69211,
+      "cacheCreationEphemeral1hInputTokens": 75453,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

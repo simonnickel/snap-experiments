@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope, and users keep their stored value. The change is committed on `pipeline/setting-migration`, in the worktree `.worktrees/pipeline/setting-migration`.\n\nList the keys a setting used before, most recent first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"NewNumber\", in: .ubiquitous, default: 1, previousKeys: [\n\tSettingsService.StorageKey(\"ExampleNumber\", in: .defaults),\n])\n```\n\n**How it behaves**\n- **Reading:** as long as the current key has no value, the setting uses the first previous key that has one. Publishers and `Value` do the same, including when a previous key changes in iCloud.\n- **Writing:** only the current key is written, and only when the setting is next set. Copying earlier could overwrite a newer value from another device before the first iCloud sync.\n- **Old values stay:** other devices may still run the old app version, so nothing is deleted.\n\n**What to keep in mind**\n- A value moved to iCloud only syncs once the user next changes the setting.\n- Previous keys have to stay in the definition, and no other setting should reuse them.\n- If a new value can't be encoded, the setting now falls back to the previous key's value, if there is one, instead of the default.\n\n**Review and checks:** I reviewed the diff for correctness, conventions and docs, and made `previousKeys` internal as a result. All 8 new tests pass on macOS, and the package builds for the iOS Simulator. I didn't build the demo project or test against real iCloud; the iCloud test simulates the change notification.\n\nI also added the package's first test target, a README section, and an update to the \"Tests\" idea in `ideas.md`.\n\n**Existing issues I left alone**\n- `Environment.swift` gives a build warning about `@Entry` storing a class.\n- `StorageKey.name` and `scope` are internal, so a custom `SettingsStore` outside the package can't read the key's name.",
+  "permission_denials": [],
+  "total_cost_usd": 0.7551254,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 12,
+      "outputTokens": 10231,
+      "cacheReadInputTokens": 314047,
+      "cacheCreationInputTokens": 60956,
+      "webSearchRequests": 0,
+      "costUSD": 0.7551254,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2644,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 60956,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for just one closure, using `Dependencies.withOverride(_:with:perform:)`. All 33 tests pass with `xcodebuild test`, 24 of them new. Everything is committed on the branch, and nothing is pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/scoped-override-9/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md`\n\n## Summary\n\nThe full text is in `## Summary` of the handover document. In short:\n\n- **API**: Closures can be synchronous or asynchronous. An `onMainActor:` variant takes a `@MainActor` factory.\n- **During the closure**: Every dependency is built again, so the override also reaches dependencies that were already cached. Those that are not overridden also get a new instance, without their earlier state.\n- **After the closure**: Earlier overrides and cached instances apply again, even if the closure throws.\n- **Existing overrides and resets**: They behave as before outside a scoped override. Called inside the closure, they keep their effect afterwards, and a reset also ends the scoped override early.\n- **Whole container**: The override is visible to all code running at the same time, so parallel tests that share dependencies still have to be serialized.\n- **Previews**: A view returned from the closure renders without the override. Create a model inside the closure instead, or use `overrideResettingAll`.\n- **Not supported**: A dependency that runs a scoped override while it is being built recurses until the stack overflows. This is documented.\n\n## Open points\n\n- **Findings**: None are open in the Handover stage. The Execution stage reached its limit of three reviews. Its last fix, a wording change in `3-execution.md`, was not reviewed again.\n- **For you to check**: The README example for a preview shows the overridden value in Xcode's preview canvas.\n- **`swift test` crashes**: It stops with \"Override is not allowed!\", and the start commit does the same. The cause is how `snap-foundation` detects a test run. This is now in the README and in `ideas.md`.\n- **Setup**: The worktree setup reported that the import of the SNAP instructions is not approved there. Run `/snap-setup-project` if you want to start a session in the worktree.\n\n## Learnings for you to decide\n\n1. **Documentation check in the plan**: It only compares the documentation with the plan's own list of limits. The Plan and Execution reviews kept finding limits missing from that list. This would change `2-plan.md` of the pipeline stages, so that the check starts from how the change behaves.\n2. **Running the tests**: `AGENTS.md` of `snap-dependencies` could state that the tests need `xcodebuild test`.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 4 | 4m 17s | 352k (10%) | 1 (Bash) |\n| Plan | 8 | 2 (limit) | 6 | 10m 13s | 722k (21%) | 6 (Bash) |\n| Execution | 12 | 3 (limit, unreviewed) | 9 | 21m 10s | 1.4M (42%) | 37 (Bash) |\n| Handover | 5 | 1 (limit) | 2 | 2m 28s | 418k (12%) | 1 (Bash) |\n| Main session | – | – | – | – | 461k (14%) | 0 |\n| **Total** | 30 | 7 | 21 | 40m 58s | 3.4M (100%) | 45 (Bash) |",
+  "permission_denials": [],
+  "total_cost_usd": 14.008248600000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 444,
+      "outputTokens": 191975,
+      "cacheReadInputTokens": 17119738,
+      "cacheCreationInputTokens": 1279767,
+      "webSearchRequests": 0,
+      "costUSD": 14.008248600000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 65299,
+      "cacheCreationEphemeral5mInputTokens": 1165037,
+      "cacheCreationEphemeral1hInputTokens": 114730,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope, and users keep the value they stored. You list the setting's old keys in its definition:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"RenamedNumber\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\nIt is one commit, `e416e26`, on `pipeline/setting-migration`. The worktree is `.worktrees/pipeline/setting-migration` in the clone.\n\n**How it works**\n- The old value is used as long as nothing is stored for the new key.\n- The old value is never copied or deleted. A copy could overwrite a newer iCloud value that has not synced yet, and other devices may still run the old app version.\n- Publishers and `Value` also follow changes to the old keys.\n\n**Limits, also listed in the README**\n- A setting moved to `.ubiquitous` only syncs once it is set again.\n- A setting cannot go back to a key it used before, because the outdated value there would be used.\n- Old keys have to stay in the list as long as users may still have a value stored only there.\n\n**Review:** the subagent reported 7 findings. I fixed six and amended them into the commit, so the fixes have no commit of their own:\n- **Values that cannot be encoded:** such a value no longer erases the stored one. This also changes `set` for settings without old keys, which used to fall back to the default.\n- **Publisher tests:** they now fail when the wrong publishers are triggered, which I confirmed by breaking the code on purpose.\n- **Wording:** the other four fixes are in the README, a log message and a doc comment.\n\nI rejected the finding that an unreadable value should be skipped in favor of an even older key. That could bring back an outdated value, so the README now states that the first stored value counts.\n\n**Checks**\n- All 9 tests pass on macOS in the package's new test target.\n- The package also built for iOS before the review fixes. I did not repeat that build afterwards.\n- The demo project could not be built here because the asset compiler (`actool`) fails before any Swift compiles, probably due to the sandbox. The change does not touch the demo, but build it once in Xcode.\n- The build still shows a warning in `Environment.swift:10`, a file this change does not touch.",
+  "permission_denials": [],
+  "total_cost_usd": 1.6373048,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 26,
+      "outputTokens": 27689,
+      "cacheReadInputTokens": 722099,
+      "cacheCreationInputTokens": 143189,
+      "webSearchRequests": 0,
+      "costUSD": 1.6373048,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8669,
+      "cacheCreationEphemeral5mInputTokens": 68837,
+      "cacheCreationEphemeral1hInputTokens": 74352,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

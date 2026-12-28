@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for just the length of a closure with `Dependencies.withOverride`. It's committed on `pipeline/scoped-override`, in `.worktrees/pipeline/scoped-override`.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: {\n    // `\\.service` resolves to `ServiceTest`.\n}\n// `\\.service` resolves as before, to the same cached instance if there was one.\n```\n\nThere are sync and `async` versions, each also with an `onMainActor:` factory. A factory that returns the wrong type is a compile error here, not a runtime trap.\n\n**How it works:** the closure gets its own container, tied to the current task, and the shared container is never changed. Restoring the shared container afterwards would have been unsafe: when two async overrides overlap, the second one to finish could bring back the first one's override.\n\n**Behavior to know about:**\n- **Fresh cache:** everything resolved inside the closure is rebuilt, so dependencies that use the overridden one see the override too.\n- **Discarded afterwards:** a plain `override` called inside the closure also ends with it.\n- **Detached work:** `Task.detached` and `DispatchQueue` callbacks don't see the override. A `Task { }` started inside the closure keeps it, even if it runs longer than the closure.\n- **Previews:** a SwiftUI view reads its lazy dependencies after the closure has returned, so it misses the override. Use the closure to create a model with `.captured` dependencies. For a whole preview, `overrideResettingAll` is still the right tool.\n\n**Review and checks:** I reviewed the diff for correctness, conventions and docs, and fixed a README sample and a stray blank line. All 18 tests pass on macOS through `xcodebuild`, 8 of them new, and the package builds for iOS. After that test run I only changed the README sample and the blank line, and rebuilt. I didn't try it in a running preview.\n\n`swift test` crashes at the first existing test that sets an override. `ProcessInfo.isTest` in `snap-foundation` checks an environment variable that Xcode sets but that runner evidently doesn't, so I left it alone.\n\nI also updated the README and the \"TaskLocal instead of overrides\" idea in `ideas.md`.",
+  "permission_denials": [],
+  "total_cost_usd": 0.9770416,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 13943,
+      "cacheReadInputTokens": 481348,
+      "cacheCreationInputTokens": 75231,
+      "webSearchRequests": 0,
+      "costUSD": 0.9770416,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4643,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 75231,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

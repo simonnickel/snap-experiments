@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: an app can now change a setting's key, its scope or both, and users keep their stored value. All 20 tests pass on the final commit. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/setting-migration`, 7 commits since `ce7175c`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/setting-migration-6/snap-settings-service/.worktrees/pipeline/setting-migration`\n- **Handover**: `docs/todo/done/setting-migration/4-handover.md` in the worktree\n\n## Summary of the handover\n\nThe definition of the setting names its former keys with their scopes, from the newest to the oldest:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"Number\", in: .ubiquitous, default: 1, formerly: [\n\t.init(\"ExampleNumber\", in: .ubiquitous),\n\t.init(\"ExampleNumber\", in: .defaults),\n])\n```\n\nThe documents of the earlier stages call such a key with its scope a place. The code and the README call it a key.\n\n- **Public API**: `Setting` has the new parameter `formerly`, which is empty by default, so existing definitions stay valid. `StorageKey` has a public initializer.\n- **Lookup**: `SettingsService` uses the first key that stores something, starting with the current one. `get(_:)`, `publisher(_:)` and `Value` share this lookup. If the data found cannot be decoded, the setting has its default.\n- **Setting a value**: `set(_:to:)` stores only for the current key. The value of a former key is neither changed, copied nor removed.\n- **Publishers**: They are kept per list of all keys of a setting instead of per current key. `set(_:to:)` triggers each publisher whose list contains the key it stores for. A change from iCloud triggers each publisher whose list contains a key in the `.ubiquitous` scope, also when only a former key is in it.\n- **Log**: The error for data that cannot be decoded names the key and the scope the data is stored for.\n- **Tests**: The package has its first test target, with 20 tests. `SettingsServiceTests.swift` shows that settings without former keys behave as before, and `FormerKeysTests.swift` covers the new behavior.\n- **Documentation**: The README has the new section \"Change the key or scope of a setting\", which also states the limitations. Its section \"Publisher\" covers former keys in iCloud. The idea \"Tests\" in `docs/todo/ideas.md` is reduced to what the tests do not cover yet.\n\n## Open findings\n\nThere are none in the Handover stage or the earlier stages. Every stage reached its review limit, and its last fixes got a check of their own but no further full review.\n\n## For you to check\n\n- **Real iCloud**: check that a former value arriving from iCloud, such as on a second device, reaches the setting. The tests replace the iCloud store and post its notification themselves.\n- **Limitation after a move to iCloud**: a former local value is not synced, so devices can show different values until the setting is set once. The handover lists this and the other decisions to check.\n\n## Learning for you to decide\n\n- **Tests that share process-wide state**: the conventions do not mention that Swift Testing runs tests in parallel, so tests can affect each other through state such as `NotificationCenter.default`. A prototype in the Plan stage crashed or failed in 14 of 40 runs because of this.\n- **Proposed place**: `## Testing` in `snap/docs/conventions/swift.md`. The rule would ask for tests that stay correct when others run in parallel, and for repeated runs when they share such state.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 3 | 3m 00s | 276k (11%) | 0 |\n| Plan | 8 | 2 (limit) | 4 | 8m 43s | 530k (21%) | 1 (Bash) |\n| Execution | 11 | 3 (limit) | 5 | 19m 17s | 930k (37%) | 1 (Bash) |\n| Handover | 5 | 1 (limit) | 1 | 1m 58s | 322k (13%) | 1 (Bash) |\n| Main session | – | – | – | – | 428k (17%) | 0 |\n| **Total** | 29 | 7 | 13 | 35m 16s | 2.5M (100%) | 3 (Bash) |\n\n## Problems during the run\n\n- **Setup of the worktree**: the script reported that the import of the SNAP layers is not approved there. A session started in that worktree has the skills without their instructions until you run `/snap-setup-project` and allow the import.\n- **Accidental `git reset`**: the handover reviewer unstaged the pending renames by mistake and restored them. I compared the worktree afterwards, and no content or commit was affected.",
+  "permission_denials": [],
+  "total_cost_usd": 10.391577,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 388,
+      "outputTokens": 134931,
+      "cacheReadInputTokens": 12943490,
+      "cacheCreationInputTokens": 956705,
+      "webSearchRequests": 0,
+      "costUSD": 10.391577,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41638,
+      "cacheCreationEphemeral5mInputTokens": 850311,
+      "cacheCreationEphemeral1hInputTokens": 106394,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

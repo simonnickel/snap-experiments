@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed on `pipeline/scoped-override`, in `.worktrees/pipeline/scoped-override`.\n\n```swift\ntry await Dependencies.withOverride(\\.service) {\n    ServiceTest()\n} operation: {\n    try await runFeature()\n}\n```\n\nThere are synchronous and asynchronous versions, each also with an `onMainActor:` factory. The closure's result and errors are passed on, and a factory of the wrong type does not compile.\n\n**How it behaves**\n- **After the closure:** Instances cached before are used again. Anything built during the closure is discarded, since it could hold the override.\n- **Overlapping or nested closures:** They can end in any order without bringing back an override that has already ended.\n- **Inside the closure:** A plain `override` stays in effect afterwards, and `reset()` ends the scoped override.\n\n**What to know before using it**\n- **Previews:** SwiftUI evaluates a view's `body` after the closure has returned, so a view's normal (`.lazy`) dependency does not see the override. It works for objects created inside the closure that use `resolve: .captured`, such as a view model. For other views, `overrideResettingAll` is still the right call. The README covers both cases.\n- **Already cached instances:** As with `override`, an instance cached before the closure keeps its reference to the old dependency.\n- **Parallel tests:** The override applies to the whole container, so tests that share dependencies still have to run serialized.\n\n**Review and checks:** I reviewed the change against the conventions and reverted one unrelated README edit. All 22 macOS tests pass, 13 of them new, and the iOS release build succeeds. Neither has compiler warnings. I compiled the README examples but did not run the preview in Xcode.\n\n**Existing problems, not changed**\n- `swift test` crashes with \"Override is not allowed!\" even without this change, because the package does not recognize that test runner. I ran the tests with `xcodebuild` instead.\n- The demo project cannot be built in a worktree, because it expects the package folder to be named `snap-dependencies`. I therefore did not build it, but the existing API is unchanged.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0666380000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 16428,
+      "cacheReadInputTokens": 486510,
+      "cacheCreationInputTokens": 80089,
+      "webSearchRequests": 0,
+      "costUSD": 1.0666380000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5865,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 80089,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

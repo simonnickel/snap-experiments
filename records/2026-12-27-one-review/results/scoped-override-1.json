@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed as `15548bc` on `pipeline/scoped-override`, with the review fixes amended into the same commit.\n\n```swift\nlet title = Dependencies.withOverride(\\.service) { ServiceTest() } operation: { ViewModel().title }\n```\n\nAll 21 tests pass on macOS. The iOS build succeeded before the review fixes and was not repeated after them. There are no compiler warnings in the package.\n\n**How it behaves**\n- **Own container:** the closure runs with its own container, tied to the current task, instead of changing and restoring the shared one. The override also ends when the closure throws, and it does not reach tests running in parallel.\n- **Fresh instances:** every dependency resolved inside is built anew, so one that captured the old value sees the override too. Afterwards, the previous instances and overrides are back unchanged.\n- **Variants:** there are synchronous, asynchronous and `onMainActor` versions. Unlike with `override`, a factory of the wrong type does not compile.\n\n**Limits, documented in the README or the doc comment**\n- **Previews:** SwiftUI evaluates a view's `body` after the closure returns, so a `.lazy` dependency in a view no longer sees the override. Use the closure to build a model with `.captured` dependencies, or keep `overrideResettingAll` for the rest.\n- **Tasks:** a `Task {}` started inside keeps the override until it finishes. `Task.detached` and `DispatchQueue.async` do not see it.\n\n**Review:** it had five findings, and I fixed all of them:\n- The claim about `DispatchQueue` was too broad.\n- Nested scopes running outer factories again was undocumented.\n- Some statements about the container being a singleton were outdated.\n- Trailing commas were missing in the new signatures.\n- `reset()` inside a scope had no test.\n\n**Existing problems I left alone**\n- `swift test` stops with \"Override is not allowed!\", because it is not detected as a test run. The tests need `xcodebuild`.\n- The demo project does not build inside a worktree, because it refers to the package by its folder name. It builds from a copy in a folder named `snap-dependencies`.",
+  "permission_denials": [],
+  "total_cost_usd": 1.948425,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 38,
+      "outputTokens": 28444,
+      "cacheReadInputTokens": 1152035,
+      "cacheCreationInputTokens": 172037,
+      "webSearchRequests": 0,
+      "costUSD": 1.948425,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9175,
+      "cacheCreationEphemeral5mInputTokens": 75770,
+      "cacheCreationEphemeral1hInputTokens": 96267,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

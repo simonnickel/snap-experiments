@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or preview can now override a dependency for just one closure. It is committed as `0c8136c` on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`. All 21 tests pass on macOS. I did not build for iOS or build the demo project.\n\n```swift\nDependencies.override(\\.service) { ServiceTest() } during: {\n    // resolves to ServiceTest\n}\n// resolves as before the override\n```\n\nThere are synchronous and asynchronous versions, and `onMainActor:` versions for `@MainActor` dependencies.\n\n**How it behaves**\n- **Own container:** the closure resolves from a separate container bound to the current task (`TaskLocal`). The shared container is never changed, so code running at the same time does not see the override, and overlapping overrides stay separate.\n- **Fresh instances:** the closure starts without cached instances, so dependencies built from the overridden one see the override too. An unrelated dependency resolved earlier is therefore a different instance inside the closure. The original instances are back afterwards.\n- **Previews:** SwiftUI evaluates a view's `body` after the closure has ended, so `.lazy` dependencies in views do not see the override. It works for things built inside the closure, such as a model with `.captured` dependencies. For views, use `overrideResettingAll` as before.\n- **Leaving the task:** `Task.detached` and `DispatchQueue.async` do not see the override. A `Task { }` that outlives the closure keeps it.\n\nI documented this in the README and adjusted the related \"TaskLocal\" idea in `ideas.md`.\n\n**Review:** the subagent found no wrong behavior and reported four findings, all of which I fixed:\n- **Missing test:** nested overrides of different dependencies were not covered.\n- **Wrong claim:** the docs said no dispatch queue closure sees the override, but `DispatchQueue.sync` does.\n- **Outdated comments:** two comments still described the shared container as the only one.\n- **Test helper:** one test used an unneeded nested function.\n\n`swift test` does not work for this package: its first override test traps with \"Override is not allowed!\", because the test context is not detected there. The check behind it is older than this change, so I ran the tests with `xcodebuild`.",
+  "permission_denials": [],
+  "total_cost_usd": 1.6972776000000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 34,
+      "outputTokens": 24412,
+      "cacheReadInputTokens": 1001888,
+      "cacheCreationInputTokens": 151879,
+      "webSearchRequests": 0,
+      "costUSD": 1.6972776000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7941,
+      "cacheCreationEphemeral5mInputTokens": 68836,
+      "cacheCreationEphemeral1hInputTokens": 83043,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

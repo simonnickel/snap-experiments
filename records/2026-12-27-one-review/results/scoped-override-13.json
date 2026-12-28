@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for just the length of a closure with `Dependencies.withOverride`. It's committed on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`.\n\n```swift\nDependencies.withOverride(\\.service, with: { ServiceTest() }) {\n    // resolves ServiceTest\n}\n// resolves as before, including the same cached instance\n```\n\nThe closure can be synchronous or `async`, and both forms also take an `onMainActor:` factory. While it runs, the current task uses its own container and the shared one is never touched. This means nothing has to be restored if the closure throws, and closures running at the same time in different tasks don't affect each other.\n\n**What to know when using it**\n- **Fresh instances:** every dependency is rebuilt inside the closure, so anything that uses the overridden one picks it up. Unrelated dependencies therefore also start without their earlier state.\n- **Changes inside the closure:** instances resolved and plain `override` calls made inside are discarded when it ends.\n- **Tasks:** child tasks and a `Task { }` started inside inherit the override. A `Task` that outlives the closure keeps the override until it finishes. `Task.detached` and dispatch queues don't see it.\n- **Previews:** SwiftUI evaluates `body` after the closure has returned. Only what is resolved while the view is being created gets the override, such as with `resolve: .captured`. Views that resolve lazily still need `overrideResettingAll`.\n\nThe doc comments and the README cover all of this, except that unrelated state starts fresh, which they only imply.\n\n**Checks**\n- **Passed:** all 18 tests pass on macOS with `xcodebuild`, 9 of them test functions for this change. The package also builds for iOS without compiler warnings.\n- **Demo project not built:** it expects the package in a folder named `snap-dependencies`, which this worktree isn't. I didn't change any demo code.\n- **`swift test` crashes:** it stops with \"Override is not allowed!\" at the first existing override test, because it isn't recognized as a test run. That check isn't new, so use `xcodebuild` for the tests.\n\nMy review checked the diff against the conventions. It led to replacing a deprecated `withValue` call that caused warnings.",
+  "permission_denials": [],
+  "total_cost_usd": 0.8909636,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 11921,
+      "cacheReadInputTokens": 398518,
+      "cacheCreationInputTokens": 71598,
+      "webSearchRequests": 0,
+      "costUSD": 0.8909636,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3790,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71598,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

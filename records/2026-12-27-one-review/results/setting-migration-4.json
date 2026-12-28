@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An update of an app can now rename a setting or move it to another scope, and users keep the value they stored. The change is committed on the branch `pipeline/setting-migration`. All 10 tests pass; the package had no test target before, so I added one. The only code warning is the `@Entry` one in `Environment.swift`, which was there before.\n\nA setting lists the keys it was stored for before:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"NewNumber\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\nWhile nothing is stored for the current key, the setting reads the first previous key that has a value. Publishers and `Value` follow changes of a previous key too, including remote ones from iCloud.\n\n**The old value is not moved.** A copy could overwrite a newer iCloud value that has not reached the device yet. Removing the old value would reset devices that still run an earlier version of the app. This has some consequences, which the README lists:\n- A previous key has to stay in the definition as long as users can have a value stored for it.\n- A previous key must not be used again, not even to move a setting back, because its outdated value would show up. Such a move needs a new name.\n- After a move to iCloud, a value reaches other devices only once it is set again.\n\n## Review\nThe subagent's review had six findings, and I fixed all of them:\n\n| Finding | Resolution |\n|---|---|\n| 1.1 Moving back to a former key returns a stale value | Documented as a limit, since removing the old value would reset earlier app versions |\n| 1.2 Values moved to iCloud do not sync until they are set | Documented |\n| 1.3 README was outdated on remote updates of publishers | Corrected |\n| 1.4 Two definitions of one key shared a publisher despite different previous keys | Fixed, with a test |\n| 1.5 A value that cannot be encoded brought back an outdated value | Fixed, with a test |\n| 1.6 `previousKeys` was public without a use | Property removed, only the `init` parameter remains |\n\nThe fix for 1.5 is a commit of its own because it affects every setting: a value that cannot be encoded now leaves the stored value in place instead of removing it. The other fixes are part of the main commit. As you asked, there was no second review, so these fixes are covered only by the tests. I did not rebuild the demo project after them.",
+  "permission_denials": [],
+  "total_cost_usd": 1.4308167999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 24,
+      "outputTokens": 21605,
+      "cacheReadInputTokens": 629254,
+      "cacheCreationInputTokens": 131348,
+      "webSearchRequests": 0,
+      "costUSD": 1.4308167999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6280,
+      "cacheCreationEphemeral5mInputTokens": 59338,
+      "cacheCreationEphemeral1hInputTokens": 72010,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

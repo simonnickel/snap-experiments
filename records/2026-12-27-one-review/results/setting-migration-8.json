@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A setting can now change its name or scope and keep the value its users have stored. You list the keys it had before, most recent first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"RenamedNumber\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\nThe change is committed on `pipeline/setting-migration`, in the worktree `.worktrees/pipeline/setting-migration`. Existing definitions work without changes.\n\n**How it behaves**\n- **Reading:** if nothing is stored for the current key, the first previous key with a value is used, then the default. Publishers and `Value` also follow changes to the previous keys, including remote iCloud changes.\n- **Writing:** a new value goes only to the current key. The old value is never changed or removed.\n- **Keeping keys listed:** a previous key has to stay in the definition as long as users can update from a version that used it.\n- **Changing the type:** the old value must still decode as the setting's type, otherwise the default is used.\n\n**Moving a setting to iCloud:** the old value is not copied, so it only syncs once the user sets it again. I chose this because a copy made before iCloud has synced could overwrite a newer value from another device. The README explains this too.\n\n**Tests:** the package had no test target, so I added one with tests for this feature and narrowed the \"Tests\" idea in `ideas.md` to what is still uncovered. All 6 tests pass on macOS, and the demo app builds for the iOS Simulator. Real iCloud syncing between devices is not tested; the remote change is simulated with a notification.\n\n**Review:** I checked the diff, the build and the docs against the conventions, and it led to no further changes. One build warning remains in `Environment.swift:10`, a file I did not touch: the default `SettingsService` in `@Entry` is created again on every access.",
+  "permission_denials": [],
+  "total_cost_usd": 0.7433588,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 9954,
+      "cacheReadInputTokens": 246914,
+      "cacheCreationInputTokens": 61857,
+      "webSearchRequests": 0,
+      "costUSD": 0.7433588,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3573,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 61857,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

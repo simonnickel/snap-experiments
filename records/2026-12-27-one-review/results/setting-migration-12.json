@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope without users losing their stored value. The change is one commit on `pipeline/setting-migration`. All 7 tests pass and the demo app builds for iOS. The only compiler warning is about `Environment.swift:10`, which I did not touch.\n\nA setting now lists the keys it was stored under before:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"FavoriteNumber\", in: .ubiquitous, default: 1, previousKeys: [\n\tSettingsService.StorageKey(\"ExampleNumber\", in: .defaults),\n])\n```\n\nWhile nothing is stored under the current key, the setting returns the value of the first previous key that has one. Observers also follow remote iCloud changes to a previous key.\n\n**No copying:** old values are only read, never copied or removed. Removing them would reset the setting on devices still running an older version, and an early copy could overwrite a newer iCloud value. I recorded this in `docs/decisions.md`. It has these limits, which the README also covers:\n- Previous keys must stay in the definition, and their stores must stay available.\n- A setting must not go back to a key it used before, because the outdated value there would win.\n- A setting renamed within iCloud stops syncing with devices on an older app version once it is set again.\n\n**Tests:** the package had no test target, so I added one and narrowed the \"Tests\" idea in `docs/todo/ideas.md` to what is still missing.\n\n## Review\nThe review reported 8 findings. I fixed 7 and rejected 1, and did not run a second review.\n- **Fixed in code:**\n  - Setting a value that cannot be encoded, such as an infinite `Double`, brought back the old key's value. It now leaves the stored value unchanged, and a test covers this. This applies to every setting; before, such a value reset the setting to its default.\n  - The `previousKeys` property is now internal.\n- **Fixed in documentation:** the limits above, how a setting moved out of iCloud behaves, and two outdated descriptions.\n- **Rejected:** a decoding error logs the setting's current key even if the data came from a previous one. The message still names the right setting, and tracking the source key would add code just for a log line.",
+  "permission_denials": [],
+  "total_cost_usd": 1.4831961999999999,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 26,
+      "outputTokens": 21111,
+      "cacheReadInputTokens": 727276,
+      "cacheCreationInputTokens": 136833,
+      "webSearchRequests": 0,
+      "costUSD": 1.4831961999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6798,
+      "cacheCreationEphemeral5mInputTokens": 59749,
+      "cacheCreationEphemeral1hInputTokens": 77084,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

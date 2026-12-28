@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed on `pipeline/scoped-override`. All 23 tests pass, 13 of them new, and the package also builds for iOS.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: {\n    // resolves ServiceTest\n}\n// resolves the same instances as before\n```\n\nThe closure can be `async` and can throw, and there is an `onMainActor:` variant like the one for `override`.\n\n**How it behaves**\n- **Inside the closure**, every dependency is built anew on first access, so one that was already cached with the old value picks up the override. State held by other cached dependencies is therefore not visible inside.\n- **After the closure**, the container returns its earlier instances and overrides, also when the closure throws. Anything built inside is discarded.\n- **A plain `override` called inside the closure** stays in effect afterwards, because it wasn't tied to the closure.\n\n**Limits**\n- **Previews:** SwiftUI evaluates a view's `body` after the closure has returned, so wrapping a view in `withOverride` does not affect what it resolves there. It works for things built inside the closure, such as a model with `.captured` dependencies. For the views themselves, `overrideResettingAll` is still the right call.\n- **Parallel tests:** the override applies to the whole process while the closure runs, so tests that share the container still have to run serialized.\n\nThe README and doc comments cover both limits.\n\nA plain `swift test` crashes with \"Override is not allowed!\", because `ProcessInfo.isTest` in `snap-foundation` only recognizes a test run by a variable that Xcode sets. This was already the case before this change, and I left it as is. The tests run through `xcodebuild`, or with `XCTestConfigurationFilePath= swift test`.\n\nI reviewed the change myself by removing eight parts of the container logic one at a time. Each removal made a test fail or crashed the test run, and nothing needed changing.",
+  "permission_denials": [],
+  "total_cost_usd": 1.0886626000000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 20,
+      "outputTokens": 17053,
+      "cacheReadInputTokens": 636253,
+      "cacheCreationInputTokens": 77534,
+      "webSearchRequests": 0,
+      "costUSD": 1.0886626000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4939,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 77534,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

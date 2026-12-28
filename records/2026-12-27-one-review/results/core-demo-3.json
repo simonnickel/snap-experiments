@@ -1,0 +1,78 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The demo project exists and is committed on the branch. Its author is checking it once more before the independent reviews.",
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01A6D1DsP7hsip64gNuM2gbq",
+      "tool_input": {
+        "command": "cd /Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3/snap-core/.worktrees/pipeline/demo-project/Sources/SnapCore/SwiftUI; cat ViewModifier/*.swift Environment/*.swift; cat View+K* ../../../docs/todo/toggle-tapable-workaround/todo.md; cat ../../../.swiftpm/xcode/xcshareddata/IDETemplateMacros.plist ../../../Package.resolved; ls -a /Users/simonnickel/Development/snaps/ /Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3 2>&1 | head -40"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01XSwMdWHzSSWPCBjLya97Jh",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-a8646acb/claude-501/shots/m1.jpg"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01RmqN1iL4DLwDksV5QtyDqE",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-a8646acb/claude-501/shots/m2.jpg"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01UCYweSdU4XL9pN6PAvY3jc",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-a8646acb/claude-501/shots/m3.jpg"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01GR47hGkYTtSnzimzpkFaw5",
+      "tool_input": {
+        "command": "cd $TMPDIR; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; python3 -I - <<'E'\nimport os\np=os.environ[\"TMPDIR\"]+\"/mactests/MacTests.swift\"; s=open(p).read()\ns=s.replace(\"\t\t\t\tlet m = n.object as! NSMenu\\n\",\"\t\t\t\tprint(\\\"OBS begin\\\", n.object as Any); fflush(stdout)\\n\t\t\t\tlet m = n.object as! NSMenu\\n\").replace(\"m.cancelTracking(); if\",\"print(\\\"OBS cancel\\\"); fflush(stdout); m.cancelTracking(); if\")\nopen(p,\"w\").write(s)\nE\n$TMPDIR/macsync.sh; cd $TMPDIR/mactest && swift test --disable-sandbox > ../mac.log 2>&1; grep -A3 \"OBS\\|atal\" ../mac.log | cut -c1-600 | head -30",
+        "timeout": 400000
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_011SSTcPrZxSGFLcXs4b6LyV",
+      "tool_input": {
+        "command": "cd $TMPDIR/shots; O=/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3/snap-core/.worktrees/pipeline/demo-project/.build/shots\n../montage $O/n1.jpg 500 mac-picker-{automatic,menu,palette,segmented,inline,radioGroup}.png\n../montage $O/n2.jpg 500 mac-toggle-{automatic,switch,button,checkbox}-1.png\n../montage $O/n3.jpg 500 mac-b-{1,2,3}.png mac-m-sheet-1.png mac-sheet.png mac-sheet-after.png\nL=$(ls -t /Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3/logs/*.log | head -1); grep -E \"^Test Case.*(passed|failed)|error:|^\\*\\* TEST\" $L | cut -c1-200"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01ThcpmxQmDBD5yGuTeLSWMK",
+      "tool_input": {
+        "command": "grep -E \"OBS|^Test Case.*(passed|failed)\" /Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3/logs/xcodebuild-022353-14389.log | grep -v \"texts '\" | sed 's/OBS vp-iPad 27.2 -\\[ContentTests //' | cut -c1-330\ncd $TMPDIR/shots; O=/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/core-demo-3/snap-core/.worktrees/pipeline/demo-project/.build/shots; P=vp-iPad-27.2\ng(){ n=$1; shift; ../montage $O/$n.jpg 900 \"$@\"; }\ng p1 $P-page-start.png $P-page-EmptyNoSpaceView-{0,1,2}.png\ng p2 $P-page-PickerTapable-0.png $P-page-ScrollViewWith-{0,1}.png $P-page-ScrollViewWithBottomView-0.png\ng p3 $P-page-ToggleTapable-0.png $P-page-controlState-0.png $P-page-enabled-0.png $P-page-framed-0.png\ng p4 $P-page-modalPresentation-{0,1}.png $P-page-ReloadOnAppearModifier-0.png $P-Bottom-true-keyboard-end.png\ng p5 $P-modal-regular-{automaticDevice,sheet}.png $P-modal-compact-{automaticFixed,inspector}.png"
+      }
+    }
+  ],
+  "total_cost_usd": 29.284961999999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 2207,
+      "outputTokens": 273261,
+      "cacheReadInputTokens": 27053400,
+      "cacheCreationInputTokens": 3582488,
+      "webSearchRequests": 0,
+      "costUSD": 29.284961999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 65314,
+      "cacheCreationEphemeral5mInputTokens": 3419890,
+      "cacheCreationEphemeral1hInputTokens": 162598,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

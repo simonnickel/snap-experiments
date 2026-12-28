@@ -1,0 +1,63 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The demo project is in one commit on `pipeline/demo-project`, in the worktree `.worktrees/pipeline/demo-project`, with the review findings resolved.\n\n`SnapCoreDemo` follows the setup in `package-template.md`. It has one screen for each of the five views and five view modifiers, saying what each is for and letting you try it, next to the plain SwiftUI version where that helps. The README has a new \"Demo project\" section.\n\n**Checks:** The demo builds for iOS and macOS without code warnings, but only with the asset catalog left out, because the sandbox blocks its compiler. The package's 15 tests pass. I tried the screens with throwaway UI tests on an iPhone simulator (iOS 27.2).\n\n**Review: 5 findings, 4 fixed**\n- **Disclosure groups:** tapping one group in the `EmptyNoSpaceView` screen toggled both. They now work separately.\n- **Private config:** `config-private.xcconfig`, which holds your team ID, was being copied into the built app. It no longer is.\n- **Large text:** the explanation in the `ScrollViewWith` screen was cut off at the largest text size. It now scrolls with the content.\n- **Wording:** two texts now use contractions, as `ux.md` asks.\n- **Rejected:** a README screenshot, because I couldn't view images here to check one.\n\n**Workarounds on iOS 27.2** (the demo texts say this too):\n- `PickerTapable` behaves like a plain `Picker`.\n- `EmptyNoSpaceView` adds a small gap where `EmptyView` adds none.\n\n**Left for you**\n- Build once in Xcode with the asset catalog. A new checkout first needs its own `config-private.xcconfig`; the README explains how.\n- Look over the screens, since I only checked them by element positions and values. I haven't tried them on macOS or iOS 17.\n- Add an app icon and, if you want one, a README screenshot. The icon is empty for now.\n- `snap-navigation` has the same `config-private.xcconfig` entry, so its demo probably bundles your team ID too. I didn't change it or add a TODO, because it's outside this repository.",
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01BnrhiCJsM6YUyadXoYKczB",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-80c6a0cf/claude-501/shots/sheet.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_011rJapJdT1mcD67kTYZQ9QJ",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-80c6a0cf/claude-501/rv/m3.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_013D1818cgKz8MspiWSfZtNP",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-80c6a0cf/claude-501/rv/m2.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01NVywuUpqsx5kkUo5kSL9yP",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-80c6a0cf/claude-501/rv/m1.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_013enNmTzXuzdiyv1UdZX8oN",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-80c6a0cf/claude-501/rv/m4.png"
+      }
+    }
+  ],
+  "total_cost_usd": 4.9709526,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 98,
+      "outputTokens": 63605,
+      "cacheReadInputTokens": 5732808,
+      "cacheCreationInputTokens": 403968,
+      "webSearchRequests": 0,
+      "costUSD": 4.9709526,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12738,
+      "cacheCreationEphemeral5mInputTokens": 226615,
+      "cacheCreationEphemeral1hInputTokens": 177353,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

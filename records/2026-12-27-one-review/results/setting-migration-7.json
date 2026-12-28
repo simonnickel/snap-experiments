@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope, and users keep their stored value. This is one commit, `cfaaab7`, on `pipeline/setting-migration`. All 7 tests pass on macOS and the package builds for iOS, but the tests did not run on iOS and I did not build the demo project.\n\nYou list where the setting was stored before:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"NewNumber\", in: .ubiquitous, default: 1, previousKeys: [\n\t.init(\"ExampleNumber\", in: .defaults),\n])\n```\n\n**How it behaves**\n- **Lookup:** as long as nothing is stored for the current key, the setting uses the first previous key that has a value. `get`, `value(_:)` and publishers all follow this, including remote iCloud changes to a previous key.\n- **Old values stay in place:** they are never moved or deleted. Deleting one from iCloud would reset devices that still run the older app version, and copying a local value to iCloud could overwrite one that has not synced yet.\n- **Moving to `.ubiquitous`:** a device's old value only syncs once the user sets the setting again.\n- **Keep previous keys listed:** removing one resets users who have not set the setting since the change.\n\n**Also in the commit**\n- The package's first test target\n- A README section\n- A public `StorageKey` initializer\n- An update of the \"Tests\" idea in `ideas.md`\n\n**Review:** it had 6 findings. I fixed 5 and amended them into the commit:\n- **1.1:** returning to an earlier key would bring back an outdated value. The documentation of `Setting.init` now says to use a new name instead.\n- **1.2:** a value that cannot be encoded no longer erases the stored one. This applies to every setting, not only migrated ones.\n- **1.3:** the README's publisher section now covers previous keys in iCloud.\n- **1.5:** the reason for keeping old values now covers all scopes.\n- **1.6:** the README no longer repeats the rules from the documentation of `Setting.init`.\n\nI rejected 1.4, which suggested falling back to a previous key when the current value is unreadable. An unreadable value already led to the default, and falling back could bring back an outdated value.\n\nThe build still shows one warning in `Environment.swift:10`. It was there before, so I left it.",
+  "permission_denials": [],
+  "total_cost_usd": 1.5049282000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 30,
+      "outputTokens": 21020,
+      "cacheReadInputTokens": 813146,
+      "cacheCreationInputTokens": 138211,
+      "webSearchRequests": 0,
+      "costUSD": 1.5049282000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6303,
+      "cacheCreationEphemeral5mInputTokens": 61303,
+      "cacheCreationEphemeral1hInputTokens": 76908,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

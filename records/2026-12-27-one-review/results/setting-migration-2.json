@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now change a setting's key or scope and keep the stored value. The setting lists the keys it used before, most recent first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"Number\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\nThe change is committed on `pipeline/setting-migration`, in the worktree `.worktrees/pipeline/setting-migration`. The 7 new tests pass, and the demo app builds for the iOS Simulator. I haven't tried it with real iCloud sync.\n\n**How it works:** if nothing is stored for the current key, `get`, `publisher` and `value` use the first previous key that has a value. Setting the value writes only to the current key.\n\n**Why the old value isn't moved:** removing it from iCloud would reset devices still on the older app version. Writing it to iCloud could overwrite a newer value that hasn't synced yet.\n\nThis has some consequences, which are also in the README:\n- **Moved to iCloud:** a setting moved to `.ubiquitous` only starts syncing once it is set again.\n- **Moved out of iCloud:** the setting still follows changes other devices make to the old key until it is set.\n- **Old keys can't be reused:** this applies to other settings and to moving a setting back, because the outdated value would be found.\n- **Same type only:** the old value must be decodable as the setting's current type, otherwise the default is used.\n\n**Also changed:** `StorageKey` now has a public initializer, and the package has its first test target. I narrowed the \"Tests\" idea in `docs/todo/ideas.md` to what is still uncovered.\n\n**Review:** I checked the change for correctness, conventions, tests and documentation, and only renamed one test. The build still shows a warning in `Environment.swift` about the `@Entry` default value. It was there before, so I left it alone.",
+  "permission_denials": [],
+  "total_cost_usd": 0.6894784,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 8978,
+      "cacheReadInputTokens": 234832,
+      "cacheCreationInputTokens": 57864,
+      "webSearchRequests": 0,
+      "costUSD": 0.6894784,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2987,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 57864,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

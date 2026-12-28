@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A setting can now change its key or scope without losing the stored value. You list where it used to be stored, the most recent place first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"Number\", in: .ubiquitous, default: 1, previousKeys: [\n\t.init(\"ExampleNumber\", in: .defaults),\n])\n```\n\n**How it behaves**\n- **Reading:** while nothing is stored for the current key, the first previous key that has a value is used.\n- **Writing:** a new value is stored only for the current key.\n- **Updates:** publishers and `Value` also follow the previous keys, for example when an old value arrives from iCloud after launch.\n\n**The old value is never moved or deleted.** With iCloud, deleting it could take the value from devices that have not updated yet. Copying it on read could overwrite a newer value that has not synced yet. This has a few consequences, which the README also covers:\n- A setting moved from `.defaults` to `.ubiquitous` starts syncing only once it is set again.\n- Previous keys have to stay in the definition as long as users may have values stored there.\n- A previous key must not be used for another setting, and a setting must not change back to a key it had before. Either would read the old value again.\n\n**Review:** I checked the diff against the review conventions and made `previousKeys` internal, to keep the public API small. The initializer of `StorageKey` is now public, since the new parameter needs it.\n\n**Tests:** the package had no test target, so I added one with 7 tests, and all pass. They use in-memory stores, so syncing through real iCloud is not tested. The package also builds for iOS. The build still shows one warning, in `Environment.swift`, which was there before this change.\n\nI also updated the \"Tests\" idea in `docs/todo/ideas.md` to list what is still not covered. The change is committed on `pipeline/setting-migration`, in `.worktrees/pipeline/setting-migration`, and not pushed.",
+  "permission_denials": [],
+  "total_cost_usd": 0.9211858000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 12165,
+      "cacheReadInputTokens": 413589,
+      "cacheCreationInputTokens": 74389,
+      "webSearchRequests": 0,
+      "costUSD": 0.9211858000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3541,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 74389,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

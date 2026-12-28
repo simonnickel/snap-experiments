@@ -1,0 +1,63 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "I added the demo project `SnapCoreDemo` and committed it on `pipeline/demo-project`, in the worktree `.worktrees/pipeline/demo-project`. It builds for iOS and macOS, but I had to leave out the asset catalog, because the sandbox blocks `actool`. Please build it once in Xcode.\n\n**What's in it**\n- The app lists the package's five views and five view modifiers. Each has its own screen that says what it is for and has something to try. The workarounds `EmptyNoSpaceView`, `PickerTapable` and `ToggleTapable` sit next to the system view they replace.\n- The project follows `package-template.md` and the demo of `snap-navigation`. It differs in two ways: it supports iOS 17, like the package, and leaves out visionOS, which the package doesn't list as a platform.\n- The README has a new \"Demo project\" section. It also explains that you have to create the git-ignored `config-private.xcconfig`, since the build fails without it.\n\n**What I checked**\n- I opened and used every screen on an iPhone simulator with iOS 27.2, through temporary UI tests that are not committed. On iPad, I checked that the modal opens as an inspector.\n- I only reworded the picker screen after that, and rebuilt.\n- I couldn't view the screenshots, and I didn't run the Mac app, so please look over the design yourself.\n\n**Problems in the package on iOS 27.2** (not fixed)\n- **`PickerTapable`:** tapping its label doesn't open the menu, the same as with a plain `Picker`. The screen says so, and I added it to the \"Outdated workarounds\" idea in a separate commit.\n- **`EmptyNoSpaceView`:** it takes up more space in a `DisclosureGroup` than `EmptyView` (31 instead of 20.3 points). That idea already covers this.\n\n**Still missing:** the other demos have an app icon image, and most have a screenshot in the README. This one has neither.",
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FmSsvfhHg7N1MCPSrgEQYk",
+      "tool_input": {
+        "command": "S=/Users/simonnickel/Development/snaps/snap/.worktrees/experiments/2026-12-27-one-review/d0efa292-ec1a-46c3-a811-2b50022f0aec; cd $S; git ls-files | grep -v docs/experiments | grep -v '^code-reference'; git grep -niE \"demo\" -- ':!docs/experiments' | cut -c1-500; ls -la /Users/simonnickel/Development/snaps | head -40"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01YPa7pLr5YM7aanc93uEmz6",
+      "tool_input": {
+        "command": "S=/Users/simonnickel/Development/snaps/snap/.worktrees/experiments/2026-12-27-one-review/d0efa292-ec1a-46c3-a811-2b50022f0aec; cat $S/docs/suite/package-template.md $S/package-template/README.md; ls -R $S/code-reference | head -60; ls ~/Library/Developer/Xcode/DerivedData 2>/dev/null | head; xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available | head -30"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01KfCzvAVZaE4ehubdoTbLqn",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-d0efa292/claude-501/s1.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01Q5NJU8PQKqCVwRDYt3CtSW",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-d0efa292/claude-501/s2.png"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01MFUztgibVUfLiJtVyqUVCQ",
+      "tool_input": {
+        "file_path": "/private/tmp/snap-run-d0efa292/claude-501/s3.png"
+      }
+    }
+  ],
+  "total_cost_usd": 2.6982212000000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 62,
+      "outputTokens": 39385,
+      "cacheReadInputTokens": 3375526,
+      "cacheCreationInputTokens": 154396,
+      "webSearchRequests": 0,
+      "costUSD": 2.6982212000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 154396,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

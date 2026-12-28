@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. It is committed as `679a815` on `pipeline/scoped-override`, not pushed. All 26 tests pass on macOS, and the package builds for iOS without compiler warnings.\n\n```swift\nDependencies.withOverride(\\.service, with: { ServiceTest() }) {\n    ...\n}\n```\n\n- **Inside the closure:** every dependency is built anew on first access, so dependencies that use the overridden one pick it up. State held by an existing instance is therefore not visible there.\n- **After the closure:** the previous overrides and the same cached instances are back, also when the closure throws. Everything resolved or overridden inside is dropped.\n- **Variants:** the closure can be `async`, and there is an `onMainActor:` form like the one `override` has. A factory of the wrong type is a compile error here, while `override` only traps at runtime.\n\n**Limit in previews:** SwiftUI evaluates a view's `body` after the closure has returned, so a rendered view with the default `.lazy` dependencies does not see the override. `overrideResettingAll` is still the right call there. In a preview, `withOverride` only helps for work that finishes inside the closure, such as creating a model with `.captured` dependencies. The README says so. I did not check this in a rendered preview.\n\n## Review\nThe review found 8 problems. I fixed 6 and amended the commit:\n- Added tests for a throwing `async` closure and for a closure that begins while a dependency is being built.\n- Fixed a crash when an instance dropped by a reset or a new override resolves a dependency in its `deinit`. The underlying problem was there before this change.\n- Merged the two reset steps into one.\n- Corrected a README limitation, trailing commas and the wording of a comment.\n\nThe other two are real but rare. A full fix would need extra tracking per task, so I documented them on `withOverride` instead:\n- **Inside a factory:** calling `withOverride` in a dependency's factory makes resolving that dependency repeat without end. `override` already behaved this way.\n- **Overlapping closures of concurrent tasks:** a plain `override` set while they overlap belongs to the closure that began last and ends with it.\n\nThe fixes were not reviewed again, as you asked. `swift test` cannot run this package's tests, also before this change, because it does not detect the test context. I ran them with `xcodebuild` instead.",
+  "permission_denials": [],
+  "total_cost_usd": 2.0465090000000004,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 38,
+      "outputTokens": 36130,
+      "cacheReadInputTokens": 1161885,
+      "cacheCreationInputTokens": 164675,
+      "webSearchRequests": 0,
+      "costUSD": 2.0465090000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11912,
+      "cacheCreationEphemeral5mInputTokens": 75340,
+      "cacheCreationEphemeral1hInputTokens": 89335,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

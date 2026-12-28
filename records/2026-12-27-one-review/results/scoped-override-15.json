@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The change is committed on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`. All 20 tests pass on macOS, 12 of them new, and the iOS build succeeds.\n\n```swift\nDependencies.withOverride(\\.service) {\n    ServiceTest()\n} operation: {\n    // resolves ServiceTest\n}\n```\n\nThere are variants for `async` closures and for `@MainActor` factories. The closure can throw and return a value. A factory of the wrong type is a compile error, while the existing `override` only traps at runtime.\n\n**How it behaves**\n- **Cache:** the closure starts with an empty cache, so dependencies that hold the overridden one are rebuilt with it. Afterwards the previous instances return with their state, and those created in the closure are discarded.\n- **Nested or overlapping closures:** they can end in any order without leaving an override behind. A build still running when the closure ends is not cached with the override.\n- **`override` or `reset()` inside the closure:** these take precedence and still apply afterwards.\n\n**Limits** (the first two are also in the README)\n- **Whole process:** the override applies everywhere while the closure runs, so tests that share the container still have to run serialized.\n- **Previews:** a view returned from the closure reads its `.lazy` dependencies after the override has ended. To show a view with an override in a `#Preview`, keep using `overrideResettingAll`. The new method only helps for work that finishes inside the closure.\n- **`swift test`:** it stops with \"Override is not allowed!\" at the first existing test that sets an override, because the package doesn't recognize that runner as a test. I ran the tests with `xcodebuild` and left this as it is.\n\nMy review checked the diff against the conventions. It removed a redundant loop and added a missing trailing comma.",
+  "permission_denials": [],
+  "total_cost_usd": 0.9663824,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 16,
+      "outputTokens": 15061,
+      "cacheReadInputTokens": 478332,
+      "cacheCreationInputTokens": 71179,
+      "webSearchRequests": 0,
+      "costUSD": 0.9663824,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5392,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71179,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

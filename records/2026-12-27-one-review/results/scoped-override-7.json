@@ -1,0 +1,35 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. The change is one commit, `0419c6b`, on `pipeline/scoped-override` in `.worktrees/pipeline/scoped-override`. All 23 tests pass on macOS. I did not check iOS, the demo project or a real `#Preview`.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: {\n    // `\\.service` resolves to `ServiceTest`.\n}\n```\n\nIt works with synchronous and asynchronous closures, and has a variant for `@MainActor` dependencies.\n\n## Behavior\n- **Inside the closure:** every dependency resolves to a new instance, not only the overridden one. The container does not know which cached instances hold on to the overridden dependency.\n- **After the closure:** the instances from before are back, also when the closure throws. An override set inside with plain `override` stays in effect.\n- **Concurrency:** the override applies to the whole container, so tests that share a dependency still have to run serialized.\n- **Previews:** SwiftUI evaluates the `body` of a view after the closure has ended, so the override does not reach dependencies resolved there. It only suits an owner that resolves inside the closure. For views, `overrideResettingAll` remains the right choice, and the README says so.\n\n## Review\nThe review had six findings, and I fixed all of them in the same commit:\n1. The end of a scope crashed when a dependency resolved another one in its `deinit`. The same problem already existed in `override` and `reset`, and is fixed there too.\n2. No test covered a scope that starts while a dependency is being built.\n3. No test covered that `overrideResettingAll` clears the other instances.\n4. The README sample caused a compiler warning.\n5. The README limitation \"One instance per `KeyPath`\" was outdated.\n6. \"Scope\" named two concepts, so the internal `OverrideScope` is now `Invalidation`.\n\nThe new tests for 1 to 3 fail when the code they cover is removed. There was no second review, so nobody but me has checked these fixes.\n\n`swift test` crashes in this package with \"Override is not allowed!\", because test detection relies on an environment variable that is not set there. That check is not part of this change, so I ran the tests with `xcodebuild`.",
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_011rNYFQaGxX5a4woLFUEMMi",
+      "tool_input": {
+        "command": "ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -5; cd /Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/scoped-override-7/snap-dependencies/.worktrees/pipeline/scoped-override; git status --short; git show 859483d5:Sources/SnapDependencies/Dependencies+Container.swift | sed -n '/MARK: - Override/,$p'; grep -n \"overrid\" -ri SnapDependenciesDemo --include='*.swift' | head -20"
+      }
+    }
+  ],
+  "total_cost_usd": 1.936978,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 40,
+      "outputTokens": 34593,
+      "cacheReadInputTokens": 1203800,
+      "cacheCreationInputTokens": 153034,
+      "webSearchRequests": 0,
+      "costUSD": 1.936978,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11724,
+      "cacheCreationEphemeral5mInputTokens": 73358,
+      "cacheCreationEphemeral1hInputTokens": 79676,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

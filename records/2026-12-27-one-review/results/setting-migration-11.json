@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope without resetting it to its default. It is one commit, `f8ec26b`, on `pipeline/setting-migration`. All 7 tests pass and the iOS Simulator build succeeds. Both builds still show the `@Entry` warning in `Environment.swift`, which this change does not touch.\n\nYou list the keys a setting was stored for before, the most recent first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\"FavoriteNumber\", in: .ubiquitous, default: 1, previousKeys: [.init(\"ExampleNumber\", in: .defaults)])\n```\n\n**How it behaves**\n- The setting reads the first value it finds for a previous key until a value is stored for the current one.\n- Publishers and `Value` also follow iCloud changes of a previous key.\n- Old values are neither copied nor removed. Copying could overwrite a newer iCloud value, and removing would reset devices that still run an earlier version. The reasons are in the new `docs/decisions.md`.\n- As a consequence, a setting moved to `.ubiquitous` only syncs once it is set again.\n\nI also added the package's first test target and updated the \"Tests\" idea in `docs/todo/ideas.md` to match.\n\n**Review:** the subagent reported four findings. All held and are resolved. There was no second review, so these fixes are covered only by the tests and builds.\n\n| Finding | Resolution |\n|---|---|\n| Moving a setting back to an earlier key brings back the outdated value there | Documented as a limit: use a new name instead. A test covers that route. |\n| The store of a previous scope has to stay available | Documented |\n| Setting a value that cannot be encoded brought back the previous key's value | Fixed with a test: the stored value now stays. This applies to every setting, where a failed encoding used to reset it to the default. |\n| A setting moved out of `.ubiquitous` follows iCloud until it is set again | Added to the README |\n\nThe tests use in-memory stores and a simulated iCloud notification. Moving a setting to or from real iCloud storage is not tested.",
+  "permission_denials": [],
+  "total_cost_usd": 1.5167150000000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 30,
+      "outputTokens": 20967,
+      "cacheReadInputTokens": 814095,
+      "cacheCreationInputTokens": 138799,
+      "webSearchRequests": 0,
+      "costUSD": 1.5167150000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7317,
+      "cacheCreationEphemeral5mInputTokens": 58652,
+      "cacheCreationEphemeral1hInputTokens": 80147,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

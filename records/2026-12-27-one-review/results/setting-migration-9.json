@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: an app update can now change a setting's key, its scope or both without resetting the stored value. All 17 tests pass, but delivery through iCloud is not covered and needs your check on two devices.\n\n- **Branch**: `pipeline/setting-migration`, starting from `ce7175c`\n- **Worktree**: `.worktrees/pipeline/setting-migration`\n- **Handover**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-27-one-review/setting-migration-9/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md)\n\nNothing is pushed, merged or cleaned up.\n\n## Summary\n\n> An update of an app can change the key of a setting, its scope or both without resetting the setting for its users.\n>\n> - **Definition**: `Setting` takes its former locations in the new parameter `formerLocations`, from the newest to the oldest. It is empty by default, so existing definitions compile and behave as before. `StorageKey` has a public initializer to name a location.\n> - **Reading**: `get`, `publisher` and `Value` use the first location that stores a value, starting with the current one. The default applies when none does, or when the value found cannot be decoded. The rule is applied on every read and nothing is copied, so there is no migration to start or wait for.\n> - **Writing**: `set` stores the value at the current location only. Former values stay as they are.\n> - **Publishers**: A change from iCloud also triggers the publishers of settings with only a former location in `.ubiquitous`, so a former value that arrives after the launch is noticed. Such a publisher can emit an unchanged value.\n> - **Tests**: The package has its first test target, `SnapSettingsServiceTests`. Its 17 tests replace every store with one in memory and pass.\n> - **Documentation**: The README has a new section, `## Change the key or scope`, with an example, the rules for former locations and the limitations.\n>\n> The main limitations are:\n>\n> - A former location has to stay in the definition permanently, with its store available.\n> - A former location cannot be used for another setting, and a setting cannot return to one. The service does not detect either, so only the README states it.\n> - A setting that moves to `.ubiquitous` is not synced until it is set.\n> - Devices with different versions of the app do not stay in sync.\n\nThe steps for the iCloud check are in the handover, under `## Checks for the user`.\n\n## Open findings\n\nNone in the Handover stage or any earlier one. Every stage reached its review limit. The fixes from each last review were checked, but there was no further full review after them.\n\n## Learning to decide\n\n- **Content of a check left to the user**: The Plan stage does not say what such a check has to state. Two reviews found gaps in the same iCloud check: first which app version each device runs, then which app and setup to use.\n  - **Would change**: `## Verification` in `### Document` of `snap/agents/workflow/pipeline/stages/2-plan.md`, to ask for the setup, the steps and the expected results.\n\n## Metrics\n\n| Stage | Steps | Iterations | Findings | Time | Cost | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 5 | 1 (limit) | 5 | 3m 19s | 301k (12%) | 0 |\n| Plan | 8 | 2 (limit) | 8 | 7m 35s | 530k (21%) | 0 |\n| Execution | 12 | 3 (limit) | 6 | 15m 21s | 912k (36%) | 1 (Bash) |\n| Handover | 5 | 1 (limit) | 2 | 2m 36s | 383k (15%) | 3 (Bash) |\n| Main session | – | – | – | – | 409k (16%) | 0 |\n| **Total** | 30 | 7 | 21 | 31m 12s | 2.5M (100%) | 4 (Bash) |\n\nThe setup of the worktree reported one problem: the import of the SNAP instructions is not approved there. A new session in the worktree would have the skills without the instructions until you run `/snap-setup-project` and allow the import.",
+  "permission_denials": [],
+  "total_cost_usd": 10.592050400000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 398,
+      "outputTokens": 142300,
+      "cacheReadInputTokens": 13672407,
+      "cacheCreationInputTokens": 941165,
+      "webSearchRequests": 0,
+      "costUSD": 10.592050400000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 48733,
+      "cacheCreationEphemeral5mInputTokens": 839781,
+      "cacheCreationEphemeral1hInputTokens": 101384,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

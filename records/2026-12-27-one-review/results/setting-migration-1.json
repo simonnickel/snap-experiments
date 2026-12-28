@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "An app update can now rename a setting or move it to another scope, and users keep their stored value. The change is one commit, `e81ad81`, on `pipeline/setting-migration`. All 11 tests pass and the package builds for the iOS Simulator. I did not build the demo project or test against real iCloud.\n\nYou list the old keys in the setting's definition, most recent first:\n\n```swift\nstatic let exampleNumber = SettingsService.Setting<Int>(\n\t\"RenamedNumber\",\n\tin: .ubiquitous,\n\tdefault: 1,\n\tpreviousKeys: [.init(\"ExampleNumber\", in: .defaults)],\n)\n```\n\n**How it behaves**\n- **Reading:** until a value is stored for the new key, the setting uses the first value it finds under a previous key. Publishers and `Value` follow the old keys too, including changes arriving from iCloud.\n- **Old values stay in place:** they are never removed, because devices on an earlier app version still need them. They are also not copied, because a copy could overwrite a newer value still arriving from iCloud.\n- **Moving to iCloud:** a setting moved to `.ubiquitous` only syncs once its value is set again.\n- **Moving off iCloud:** a value moved from `.ubiquitous` to `.defaults` is copied when it is first read, so the local setting no longer depends on iCloud.\n\nThe package had no tests, so I added a test target. The README has a new section, \"Changing the key or scope\", with these rules.\n\n**Review:** the subagent reported 7 findings. I fixed six and amended them into the commit:\n- **iCloud to local:** I added the copy described above.\n- **Failed encoding:** a value that cannot be encoded no longer erases the stored one. This changes `set` for every setting, not only renamed ones.\n- **Smaller fixes:** I added a test for unreadable old values, clarified two points in the README, and made the `previousKeys` property internal.\n\nI kept the behavior in the seventh. If the first stored value cannot be decoded, the setting uses its default and does not try older keys, since that could bring back an outdated value. The README now says so, and a test covers it. The fixes made after the review were not reviewed again, as you asked.\n\nThe build still shows one warning, about `@Entry` in `Environment.swift:10`, which was there before this change.",
+  "permission_denials": [],
+  "total_cost_usd": 1.6279420000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 30,
+      "outputTokens": 26303,
+      "cacheReadInputTokens": 799400,
+      "cacheCreationInputTokens": 141775,
+      "webSearchRequests": 0,
+      "costUSD": 1.6279420000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8474,
+      "cacheCreationEphemeral5mInputTokens": 64106,
+      "cacheCreationEphemeral1hInputTokens": 77669,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "A test or a preview can now override a dependency for just one closure, using the new `Dependencies.withOverride`. It is committed as `8335335` on `pipeline/scoped-override`, in the worktree `.worktrees/pipeline/scoped-override`. All 21 tests pass on macOS. After that run I only re-wrapped one doc comment.\n\n```swift\nDependencies.withOverride(\\.service) { ServiceTest() } operation: { ... }\n```\n\nThere are sync and async versions, each also with an `onMainActor:` factory.\n\n## Behavior\n- **After the closure:** the earlier overrides and the exact same cached instances apply again, also when the closure throws.\n- **Inside the closure:** every dependency is built fresh, so none of them still holds the original one. State you put into a dependency before the closure is therefore not visible inside it.\n- **Overlapping closures:** the override lives in a separate container that only the closure's own task sees, so async closures running at the same time don't affect each other.\n- **Not reached:** `Task.detached`, dispatch queues and SwiftUI views rendered after the closure don't see the override. In a `#Preview` it therefore only helps for owners that use `resolve: .captured`. `overrideResettingAll` is still the way to go for lazy dependencies.\n\n## Review\nThe review had five findings, which I amended into the commit where I fixed them:\n\n| Finding | Resolution |\n|---|---|\n| 1.1 An outer override stays in effect in a nested `withOverride` that outlives it through a `Task` | Documented, not fixed. This is a rare exception to \"as if never set\". Fixing it would swap instances while the inner closure is still running. |\n| 1.2 Docs still said every caller gets the same instance | Fixed |\n| 1.3 A nested closure runs the factories of outer overrides again | Documented how to share a mock, and added a test |\n| 1.4 An ended closure's instances stay in memory while a `Task` from it runs | Rejected. They are freed with the `Task`, and clearing them earlier would complicate resolves still in progress. |\n| 1.5 Two documented limits had no test | Added one for `.captured`. Rejected one for `Task.detached`, since it would only test Swift itself. |\n\n## Not checked\n- I didn't build the demo project or compile the README samples.\n- `swift test` already crashed before this change with \"Override is not allowed!\", because it isn't recognized as a test run. I used `xcodebuild` instead and left that problem alone.",
+  "permission_denials": [],
+  "total_cost_usd": 1.7697015999999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 32,
+      "outputTokens": 25859,
+      "cacheReadInputTokens": 907363,
+      "cacheCreationInputTokens": 163345,
+      "webSearchRequests": 0,
+      "costUSD": 1.7697015999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7803,
+      "cacheCreationEphemeral5mInputTokens": 78613,
+      "cacheCreationEphemeral1hInputTokens": 84732,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
