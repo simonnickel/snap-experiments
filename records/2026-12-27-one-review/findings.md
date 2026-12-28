@@ -77,7 +77,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: The rule added for the earlier finding asks to state the limits, "also those that the task and the plan mention only in passing". In `scoped-override-9`, each of the five full reviews of Plan and Execution still found a limit that no document named. The run suggests that a check of the documentation starts from the behavior of the change and not from a list in the plan.
 - **Suggestion**: Extend the rule of the approach: look for limits by using the change together with the existing functions, before the first review.
 - **Doubt**: The user does not want the pipeline to become more formal. The later reviews found these limits, so the finished change has them documented.
-- **Resolution**: Open
+- **Resolution**: Rejected. The reviews find these limits, and since finding 1.7 they check a change together with existing code. The next experiment tests a search for limits in a plain session first.
 
 ### 1.9 Tests that share global state crash in a second package
 
