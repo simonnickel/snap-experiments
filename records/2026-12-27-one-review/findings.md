@@ -120,9 +120,9 @@ The findings of the experiment, from the learnings of its runs, their comparison
 
 - **Kind**: Rules
 - **Location**: `snap/docs/suite/package-template.md`, `## Demo project`
-- **Problem**: All three runs of `core-demo` added `config-private.xcconfig` with the team id to the target, so it is copied into the app. The template says to add only `Assets.xcassets` of the folder. The project file holds a list named `membershipExceptions`, which reads as if it excluded its files, but adds them when the folder is no member of the target. The review of `core-demo-1` found it, `core-demo-2` shipped it. The demo projects of the suite are correct.
+- **Problem**: All three runs of `core-demo` added `config-private.xcconfig` with the team id to the target, so it is copied into the app. The template says to add only `Assets.xcassets` of the folder. The project file holds a list named `membershipExceptions`, which reads as if it excluded its files, but adds them when the folder is no member of the target. The review of `core-demo-1` found it, `core-demo-2` shipped it. The demo project of `snap-dependencies` has the same mistake.
 - **Suggestion**: Add the reason and the pitfall to the step: a file listed in `membershipExceptions` is part of the target, and the private file must not be.
-- **Resolution**: Open
+- **Resolution**: Fixed differently. The template keeps the assets in a folder of their own, `Resources`, so no file of `Project` is in the target. The demo project of `snap-dependencies` follows it.
 
 ### 1.14 Most solutions let concurrent calls of `set` crash
 
