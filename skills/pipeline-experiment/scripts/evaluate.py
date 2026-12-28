@@ -56,7 +56,8 @@ def table(text, heading):
     return [dict(zip(rows[0], row)) for row in rows[2:]]
 
 
-def tokens(text):
+def amount(text):
+    """The number of a cost, in USD or, as earlier runs wrote it, in tokens."""
     match = re.match(r"([\d.]+)([kM]?)", text)
     return float(match.group(1)) * {"": 1, "k": 1e3, "M": 1e6}[match.group(2)] if match else 0
 
@@ -107,7 +108,7 @@ def read_run(folder, record, repository, left_out=(), kept=()):
         reason = "no cost"
     summary = {row["Stage"]: row for row in table(metrics, "Summary")}
     steps = table(metrics, "Steps")
-    total = sum(tokens(step["Cost"]) for step in steps)
+    total = sum(amount(step["Cost"]) for step in steps)
     # Earlier runs wrote both sizes in the line of the change.
     solution = re.search(r"\*\*(?:Change|Solution)\*\*: \d+ files?, (\+\d+ −\d+)", metrics)
     documents = re.search(r"Item documents.*?: \d+ files?, \+(\d+)", metrics)
@@ -131,7 +132,7 @@ def read_run(folder, record, repository, left_out=(), kept=()):
                         for count in re.findall(r"rejected (\d+)", row["Resolutions"])),
         "later_reviews": len(later_reviews),
         "empty_reviews": sum(step["Found"] == "nothing" for step in later_reviews),
-        "shares": {step: sum(tokens(row["Cost"]) for row in steps if row["Step"] == step) / total for step in STEPS}
+        "shares": {step: sum(amount(row["Cost"]) for row in steps if row["Step"] == step) / total for step in STEPS}
         if total else {},
     }
 

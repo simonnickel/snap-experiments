@@ -36,9 +36,9 @@ def add_transcript(path, run, main=False):
     usage, transcript = metrics.new_usage(), metrics.Transcript()
 
     def close():
-        run["stages"][stage] += metrics.dollars(usage["cost"])
-        run["steps"][step] += metrics.dollars(usage["cost"])
-        run["start"] += metrics.dollars(usage["start_cost"])
+        run["stages"][stage] += usage["cost"]
+        run["steps"][step] += usage["cost"]
+        run["start"] += usage["start_cost"]
         if not main:
             run["time"] += sum((end - begin).total_seconds() for begin, end in usage["intervals"])
 

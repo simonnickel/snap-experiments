@@ -124,6 +124,14 @@ class ReadTest(unittest.TestCase):
                 run = self.read(self.record(f"idea-{number}", {"metrics.md": METRICS.replace(line, content), "4-handover.md": ""}))
                 self.assertEqual((run["change"], run["documents"]), expected)
 
+    def test_shares_of_a_cost_in_usd(self):
+        content = METRICS
+        for old, new in {"100k (": "0.40 USD (", "0.3M (": "1.20 USD (", "200k (": "0.80 USD (", "50k (": "0.20 USD ("}.items():
+            content = content.replace(old, new)
+        run = self.read(self.record("idea-1", {"metrics.md": content, "4-handover.md": ""}))
+        self.assertEqual({step: round(share, 2) for step, share in run["shares"].items()},
+                         {"make": 0.3, "review": 0.4, "check": 0.05, "resolve": 0.05, "run": 0.2})
+
     def test_run_without_a_handover_is_left_out_unless_kept(self):
         record = self.record("idea-1", {"metrics.md": METRICS})
         self.assertEqual(self.read(record)["left_out"], "no handover")
