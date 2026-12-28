@@ -117,7 +117,7 @@ FAILED_SESSIONS = 2
 # How long a session waits for a background subagent after its last turn, in milliseconds. The default of 10 minutes
 # stops a run while a step still works, which mostly affects the slower options and so biases the comparison. Without a
 # limit, a subagent that is stuck would block the call.
-SUBAGENT_WAIT = 60 * 60 * 1000
+SUBAGENT_WAIT = 90 * 60 * 1000
 # The branches of a run that its bundle holds, named as described in `snap-pipeline-branch`.
 RUN_BRANCHES = "pipeline/*"
 # The servers the shell commands of a run reach, for the dependencies of the packages.

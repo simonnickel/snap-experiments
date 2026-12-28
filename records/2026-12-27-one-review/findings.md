@@ -23,7 +23,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: `core-demo-3` was stopped in its Execution stage, for 29.28 USD, while a subagent was still running UI tests. The limit was raised from 10 to 60 minutes for the same reason. For the code inputs, no run came near it.
 - **Suggestion**: Raise it to 3 hours. A run that hangs is then noticed later, but `--parallel` keeps the others going.
 - **Doubt**: It matters only for an input as large as `core-demo`.
-- **Resolution**: Open
+- **Resolution**: Fixed with 90 minutes instead of 3 hours. The subagent was waiting for its last UI tests when it was stopped, so a little more time is enough.
 
 ### 1.3 A check of `setting-migration` can be read in two ways, and the others separate nothing
 
