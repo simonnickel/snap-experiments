@@ -65,6 +65,7 @@ The skill `pipeline-experiment-plan` plans an experiment and writes its `options
 - Record the findings in `findings.md` of the experiment's folder, as described in `snap/agents/workflow/recording-findings.md`.
 - Let a fresh subagent compare `findings.md` with `notes.md`, `measures.md`, `comparison.md` and the output of `scripts/sources.py`, entry by entry. Where they concern a rule of `snap/`, it reads the rule. It reports what is missing for each kind above, including a problem that recurs over several runs, and a finding that contradicts a decision in `notes.md`. Add what holds as a further review, after the same check against `main` and the earlier records. Tell the user which kinds of entries you left out and why.
 - Update each question of `docs/questions.md` the experiment says something about, as described there.
+- If an option ran a level of the pipeline without a change to it, add its runs to `docs/benchmark.md`, as described there.
 - Keep a change made for the experiment as `bundles/<label of its option>.bundle` in the experiment's folder.
 - Write the bundles of the runs again with the `bundle` command of the script.
 - Add the time and the share of the usage limit that Phases 3 and 4 took to `notes.md`, so the next experiment can estimate them. Name the runs that were still going meanwhile.
