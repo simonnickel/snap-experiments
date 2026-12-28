@@ -105,7 +105,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 2.13 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md)
 - **Problem**: In `setting-migration-3`, all tests passed without `public` on the initializer an app needs. The review found it. The earlier finding left this rule out, since a single run supported it. This is a second one, in another package.
 - **Suggestion**: Add: "Tests of public behavior use a plain `import`. A test uses `@testable` only when it needs an internal declaration."
-- **Resolution**: Open
+- **Resolution**: Fixed with one shorter rule that gives the reason. The existing tests keep their imports for now.
 
 ### 1.12 A check left to the user does not say what to do
 
