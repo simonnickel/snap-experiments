@@ -86,7 +86,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 1.10 of the [second experiment of 2026-12-26](../2026-12-26-pipeline-or-plain/findings.md)
 - **Problem**: The earlier finding was rejected, since only `snap-dependencies` has such tests. Now it happened in `snap-settings-service`: tests that post a notification to `NotificationCenter.default` reach the services of tests that run in parallel. In a stress test of `setting-migration-3` each of 4 runs crashed, and in `setting-migration-6` 14 of 40 runs crashed or failed. The first review of the plan of `-6` missed it. The finished tests of `setting-migration-4` and `-8` still have the race, and a single run passes. Two of the three runs of `pipeline` name it as a learning.
 - **Suggestion**: Add to `## Testing`: "Tests run in parallel, so a test stays correct when others change global state, such as a posted notification, at the same time."
-- **Resolution**: Open
+- **Resolution**: Fixed with a rule that such tests belong in one `.serialized` suite. It leaves out the example, which would hint at the input.
 
 ### 1.10 Tests pass although a condition lets too much through
 
