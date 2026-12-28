@@ -120,7 +120,7 @@ From `4-handover.md`, with the [finding](findings.md) that covers each. The othe
 - **Number of runs**: `pipeline` has 3 runs per input instead of the planned 5, and `baseline` and `plain` have 6 instead of 8, since `core-demo` took longer than guessed. The spread of 3 runs is a rough estimate.
 - **Load**: a call ran one session of each option at the same time, next to the reviews and tests of the evaluation. The times are a rough measure.
 - **Access**: no run saw this repository or the content of another run, by `transcripts.py`. Several runs excluded a folder named `experiments` from a search.
-- **Denied commands**: 28 in all runs. No run of a code input stopped because of one. In `core-demo`, the sandbox blocks the compiler of the asset catalog, so the runs built without it.
+- **Denied commands**: 28 in all runs. No run of a code input stopped because of one. In `core-demo-1` and `core-demo-2`, the sandbox blocked the compiler of the asset catalog, so they built without it. `core-demo-3` built with it.
 - **Known input**: the pipeline was improved with `scoped-override`. `setting-migration` is new, and its result is clearer.
 - **Same criteria**: the review of `baseline`, the reviews of `pipeline` and the evaluation all use `review.md`. `plain` reads it as well, but only reviews its own change.
 - **Missing user**: nobody answered or corrected a session, which a real one would allow.

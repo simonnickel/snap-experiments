@@ -11,9 +11,9 @@ The findings of the experiment, from the learnings of its runs, their comparison
 
 - **Kind**: Experiment
 - **Location**: `docs/inputs.md`, `### Occasional categories`, and `inputs/core-demo.md`
-- **Problem**: `core-demo` was guessed at 60 to 90 minutes per call and took 217. So `pipeline` has 3 instead of 5 runs for each deciding input. Its runs took 45, 55 and more than 217 minutes, most of it for builds and UI tests in the simulator. The compiler of the asset catalog is blocked in the sandbox, so no run could build the finished project.
+- **Problem**: `core-demo` was guessed at 60 to 90 minutes per call and took 217. So `pipeline` has 3 instead of 5 runs for each deciding input. Its runs took 45, 55 and more than 217 minutes, most of it for builds and UI tests in the simulator. The compiler of the asset catalog was blocked in `core-demo-1` and `core-demo-2`, so they could not build the finished project.
 - **Suggestion**: Note the time in `inputs/core-demo.md` and that it needs an experiment of its own. In `pipeline-experiment-plan`, let a new input whose time is unknown run last.
-- **Resolution**: Open
+- **Resolution**: Rejected. The time is now known from `notes.md`, which the next plan reads, and `core-demo` is the only input of its size.
 
 ### 1.2 The limit of one hour stops a subagent that still works
 
