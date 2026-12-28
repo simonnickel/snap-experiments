@@ -175,4 +175,4 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 2.4 of the [second experiment of 2026-12-26](../2026-12-26-pipeline-or-plain/findings.md)
 - **Problem**: A script of the evaluation printed the wrong exit status, so the crash of `scoped-override-5` showed as "0 tests passed" and was first missed. The earlier finding was rejected as a mistake in a script of the session. It has now happened in two experiments in a row, on the only check of `scoped-override` that any run fails.
 - **Suggestion**: Add that a check test counts as passed only when the output names the expected number of passed tests.
-- **Resolution**: Open
+- **Resolution**: Fixed as suggested, since the script is written anew for each experiment.
