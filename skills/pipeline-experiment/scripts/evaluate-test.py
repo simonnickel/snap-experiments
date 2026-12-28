@@ -110,6 +110,20 @@ class ReadTest(unittest.TestCase):
         self.assertEqual({step: round(share, 2) for step, share in run["shares"].items()},
                          {"make": 0.3, "review": 0.4, "check": 0.05, "resolve": 0.05, "run": 0.2})
 
+    def test_size_of_the_change(self):
+        line = next(line for line in METRICS.splitlines() if line.startswith("- **Change**"))
+        bullets = "- **Change**:\n  - **Solution**: {}\n  - **Item documents**: {}, without `metrics.md`"
+        cases = {
+            bullets.format("3 files, +126 −4", "5 files, +291 −0"): ("+126 −4", "291"),
+            bullets.format("no changes", "5 files, +291 −0"): (None, "291"),
+            bullets.format("3 files, +126 −4", "no changes"): ("+126 −4", None),
+            "- **Change**: no changes. Item documents without `metrics.md`: 5 files, +291 −0.": (None, "291"),
+        }
+        for number, (content, expected) in enumerate(cases.items(), 1):
+            with self.subTest(content=content):
+                run = self.read(self.record(f"idea-{number}", {"metrics.md": METRICS.replace(line, content), "4-handover.md": ""}))
+                self.assertEqual((run["change"], run["documents"]), expected)
+
     def test_run_without_a_handover_is_left_out_unless_kept(self):
         record = self.record("idea-1", {"metrics.md": METRICS})
         self.assertEqual(self.read(record)["left_out"], "no handover")

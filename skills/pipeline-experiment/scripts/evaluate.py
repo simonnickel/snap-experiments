@@ -108,7 +108,9 @@ def read_run(folder, record, repository, left_out=(), kept=()):
     summary = {row["Stage"]: row for row in table(metrics, "Summary")}
     steps = table(metrics, "Steps")
     total = sum(tokens(step["Cost"]) for step in steps)
-    change = re.search(r"\*\*Change\*\*: \d+ files?, (.+?)\. Item documents .*?: \d+ files?, \+(\d+)", metrics)
+    # Earlier runs wrote both sizes in the line of the change.
+    solution = re.search(r"\*\*(?:Change|Solution)\*\*: \d+ files?, (\+\d+ −\d+)", metrics)
+    documents = re.search(r"Item documents.*?: \d+ files?, \+(\d+)", metrics)
     later_reviews = [step for step in steps if step["Step"] == "review" and step["#"] != "1"]
     return {
         "record": record,
@@ -121,8 +123,8 @@ def read_run(folder, record, repository, left_out=(), kept=()):
         "cost": result.get("total_cost_usd"),
         "models": {model: usage.get("costUSD") or 0 for model, usage in (result.get("modelUsage") or {}).items()},
         "time": seconds(summary.get("Total", {}).get("Time", "")),
-        "change": change.group(1) if change else None,
-        "documents": change.group(2) if change else None,
+        "change": solution.group(1) if solution else None,
+        "documents": documents.group(1) if documents else None,
         "findings": {stage: summary[stage]["Findings"] for stage in STAGES if stage in summary},
         "iterations": {stage: summary[stage]["Iterations"].split()[0] for stage in STAGES if stage in summary},
         "rejected": sum(int(count) for row in table(metrics, "Findings")
