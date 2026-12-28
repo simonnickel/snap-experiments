@@ -57,7 +57,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: `scoped-override-7` and `-11` fixed a crash with a `deinit` after their review. Both fixes and their tests work in a debug build only. `setting-migration-1` solved a finding by copying the value of a setting that leaves iCloud, which caused three new problems (P17 to P19). The final messages say that nobody checked the fixes. In the pipeline, a check follows each resolve.
 - **Suggestion**: Let the path of 1.4 end with a check of the fixes by the reviewer, limited to the changed parts.
 - **Doubt**: It was not tested, and a check in a debug build would not have found the first two.
-- **Resolution**: Open
+- **Resolution**: Rejected. No instruction describes the path yet, and the check would have missed two of the three cases.
 
 ### 1.7 A review rarely tries the change together with what exists
 
