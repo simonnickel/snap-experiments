@@ -1,0 +1,5 @@
+[
+  {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium", "commit": "dbfb860ed5da72846a473de625bce3bc4b628226"},
+  {"label": "sonnet-all", "model": "claude-opus-5-6", "effort": "medium", "commit": "6f1b684a3258bd83d36130c82912cdfbf7e3f24f"},
+  {"label": "sonnet-task-handover", "model": "claude-opus-5-6", "effort": "medium", "commit": "5c1acb92ef00801931bd1e7630d09f91f4b5032d"}
+]
