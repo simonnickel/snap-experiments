@@ -151,7 +151,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: The id of a problem follows from its text and its runs, so a corrected run or word changes it, and the ratings have to be moved by hand. An input without rows also shows as 0.0 problems, which reads as a result.
 - **Suggestion**: Let `table` report an input without rows. Leave the ids as they are.
 - **Doubt**: The changed id is intended, so that a changed problem is rated again.
-- **Resolution**: Open
+- **Resolution**: Rejected. The changed id is intended, and an input without rows can also mean that its runs have no problem.
 
 ### 1.17 Failed calls that repeat
 
