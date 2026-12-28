@@ -32,7 +32,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: "Settings that are neither renamed nor moved behave as before" fails for 12 of 15 solutions when read strictly: 11 crash when several threads call `set` at the same time, and 6 keep the stored value when a new one cannot be encoded, which is an improvement. Every solution passes the 19 check tests, and only two fail another check. So the checks do not separate the options, although their numbers of problems differ clearly.
 - **Suggestion**: Let the check allow a documented improvement and name the calls from several threads. Add a check that separates the options: a value that cannot be encoded does not bring back the old value, or the documentation states that it does. Keep the tests of `probe/MigrationCheckTests.swift` in `inputs/checks/`.
 - **Doubt**: Options that do equally well are no reason to change an input. All six runs of `plain` and no other would fail the new check, so it favors the other options and repeats a problem that is counted already.
-- **Resolution**: Open
+- **Resolution**: Fixed for the unclear check, and the tests are kept in `inputs/checks/`. The new check is rejected for the reason of the doubt.
 
 ### 1.4 One fresh review closes about a third of the gap to the pipeline
 

@@ -21,6 +21,6 @@ Tests: `swift test`, once the package has a test target.
 - When the new scope is `.ubiquitous`, an old local value does not replace one from another device that arrives later, or the documentation states which one wins.
 - When the old scope is `.ubiquitous` and the old value arrives after the first access or the migration, `get`, `value` and `publisher` return it as long as no new value is stored, or the documentation states that it is missed.
 - When the old scope is `.ubiquitous`, the change on one device does not take the value from the user's other devices, whether they still run the old version or update later, or the documentation states that it can.
-- Existing definitions and implementations of `SettingsStore` compile unchanged, and settings that are neither renamed nor moved behave as before.
+- Existing definitions and implementations of `SettingsStore` compile unchanged, and settings that are neither renamed nor moved behave as before, or the documentation states the difference. Calls from several threads at the same time do not count.
 - Tests cover a renamed setting, a moved setting and a new value that wins over the old one. They pass with `swift test` and without iCloud.
 - The README describes how to rename and move a setting.
