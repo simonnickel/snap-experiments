@@ -119,4 +119,6 @@ Beyond Phase 3 of `pipeline-experiment`:
 
 ## Progress
 
-Not started.
+- **`haiku-trial`**: done on 2026-12-29. Every step used the model and the effort of `step-values.json`, so the setup works.
+- **Start commit**: the worktree `.worktrees/experiment-start` of `snap-dependencies` exists, at `859483d`.
+- **Rounds**: not started.

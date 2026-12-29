@@ -49,9 +49,10 @@ When a new result disagrees with an earlier one:
 - **Experiment**: the pipeline against one whose subagents use a cheaper model for a part of the work, on `flow-layout` and `scoped-override`. Wait for a few recorded pipeline runs on real items, which show what inputs matter.
   - **In the reviews**: a small saving needs about ten runs per option. Fewer findings are no sign of a better result, since a cheaper model can miss problems.
   - **In all stages**: if the quality is the same, options for single stages are not needed.
-- **Answer**: Not decided for the reviews, without a sign of a clear saving. Not tested for the stages.
+- **Answer**: Not decided for the reviews, without a sign of a clear saving. Not decided for all stages: Haiku reaches the handover, but its only run failed 3 of 15 checks.
 - **Evidence**:
   - [2026-12-24](../records/2026-12-24-without-plan-and-sonnet-reviews/comparison.md), Opus 5.6 with Sonnet 5.6 in the reviews: the same checks passed. It cost 3% more for `flow-layout` and 19% less for `scoped-override`, with 3 runs each.
+  - [2026-12-29](../records/2026-12-29-haiku-trial/notes.md#answers), Opus 5.6 with Haiku 5.5 in all steps: one run of `scoped-override` for 3.31 USD. Its reviews missed all three failed checks, one of them a crash.
 
 ## Which model and effort give the best result for their cost?
 

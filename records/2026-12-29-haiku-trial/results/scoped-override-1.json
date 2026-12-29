@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "You can now override a dependency for just the duration of a closure with `Dependencies.withOverride`. In practice **it works for async tests but not yet for previews**. I ran the tests on the final commit and all 18 pass, 9 of them new. Nothing is pushed or merged.\n\n- **Branch**: `pipeline/scoped-override`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-haiku-trial/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Gap: previews and synchronous tests\nI noticed this when reading the final code; no review raised it, and it isn't in the handover.\n- **Async only**: `withOverride` can only be called with `await`. A synchronous test or a `#Preview` body can't call it directly. A synchronous version would fix that for tests.\n- **Previews need more**: SwiftUI can evaluate a view after the closure has ended. A dependency resolved then would get the restored value, not the override. Previews probably need their own solution, and I'd settle that before merging.\n\n## Summary\nCondensed from [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-haiku-trial/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md):\n- `withOverride(_:with:perform:)` overrides one key while an async, throwing closure runs, and returns the closure's value. `withOverride(_:onMainActor:perform:)` does the same for `@MainActor` factories.\n- When the closure returns or throws, the key gets back its earlier override, or none. Scopes can be nested.\n- All cached instances are dropped on entry and exit, so nothing built with the override is served from the container afterwards.\n- The scope applies to the whole process, so scopes on the same key must not overlap in time.\n- Overrides of other keys set inside the closure stay in place after it.\n- The README has a new section on this and a note that overrides trap under `swift test`. Use `xcodebuild test` instead.\n\n## Not tested\n- Swift 6.3, which the README requires. Only 6.4.2 is installed here.\n- Entering a scope while a dependency is still being built.\n- The trap when `withOverride` is used outside previews and tests.\n\n## Review result\nThere are no open findings, and the handover lists no learnings. The Plan and Execution stages reached their review limits, so their last fixes, both to wording in the documents, were not reviewed again.\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.06 USD (3%) | 3m 49s | 5 | 1 (limit) | 2 | 1 (Bash) |\n| Plan | 0.10 USD (4%) | 5m 45s | 9 | 2 (limit, unreviewed) | 3 | 0 |\n| Execution | 0.19 USD (8%) | 12m 23s | 12 | 3 (limit, unreviewed) | 8 | 5 (Bash) |\n| Handover | 0.05 USD (2%) | 2m 50s | 3 | 1 | 0 | 0 |\n| Main session | 1.96 USD (83%) | – | – | – | – | 0 |\n| **Total** | 2.36 USD (100%) | 27m 14s | 29 | 7 | 13 | 6 (Bash) |\n\nEvery step ran with the configured model and effort (Haiku, medium). The worktree setup also reported that the import of the SNAP instructions isn't approved there. A session started in the worktree won't load them until you run `/snap-setup-project`.\n\nOptional next step: the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 3.3122489049999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 106,
+      "outputTokens": 23182,
+      "cacheReadInputTokens": 4938542,
+      "cacheCreationInputTokens": 142570,
+      "webSearchRequests": 0,
+      "costUSD": 2.5923323999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 724,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 142570,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 460,
+      "outputTokens": 249138,
+      "cacheReadInputTokens": 16287452,
+      "cacheCreationInputTokens": 872721,
+      "webSearchRequests": 0,
+      "costUSD": 0.719916505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165539,
+      "cacheCreationEphemeral5mInputTokens": 872721,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
