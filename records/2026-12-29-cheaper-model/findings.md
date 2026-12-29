@@ -65,7 +65,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `skills/pipeline-experiment/SKILL.md`, Phase 3
 - **Problem**: Six of nine solutions of `setting-migration` recurse without end when a subscriber writes the old key. No review and no comparison named it. It was found because the session looked at the list of an earlier experiment with the same input.
 - **Suggestion**: Let the comparison of an input also check the problems an earlier experiment with the same input counted, so the numbers of two experiments cover the same things.
-- **Resolution**: open
+- **Resolution**: Fixed. The session checks them when it confirms the problems, since the subagents do not read this repository.
 
 ### 1.8 Two documents define a problem differently
 
