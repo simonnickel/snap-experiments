@@ -90,7 +90,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `skills/pipeline-experiment-plan/SKILL.md`
 - **Problem**: The simulation gave a chance of 25 to 51% for "not decided" with a real difference of 0 or 1, which is what happened. A saving of about 1.40 USD per run takes about 80 runs to pay for the 110 USD of two more rounds.
 - **Suggestion**: Let a plan compare the cost of an experiment with what its best result saves, before the first run.
-- **Resolution**: open
+- **Resolution**: Rejected. The usage limits are usually not used up, so the cost of a run over night does not compare with a saving. The user keeps the 3 rounds.
 
 ### 1.11 The checks of `setting-migration` separate nothing again
 
