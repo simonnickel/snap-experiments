@@ -23,7 +23,7 @@ The findings of the experiment, from its single run. The kinds are those of Phas
 - **Problem**: The prompt says to commit only what the stage's definition puts in commits and to leave every other change uncommitted. The definition of the Plan stage names no commit, but Haiku committed `2-plan.md`, as in an earlier trial. The three other stages did it right. The only effect was a commit of its own for the plan.
 - **Suggestion**: State in the prompt of a stage without commits that it commits nothing, as the prompt of a review does.
 - **Doubt**: It is harmless, and only seen with Haiku, which is not used.
-- **Resolution**: open
+- **Resolution**: Rejected. The rule already covers the case, and the only effect is one more commit on the item's branch. If Sonnet does the same in [cheaper-model](../2026-12-29-cheaper-model/notes.md), that is a reason to change the prompt.
 
 ### 1.3 The cost of Haiku in `metrics.md` is too low
 
