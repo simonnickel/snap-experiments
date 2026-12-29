@@ -57,7 +57,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `snap/agents/workflow/pipeline/stages/2-plan.md`, `## Review criteria`
 - **Problem**: Three of nine runs of `setting-migration` stated that an old key can be dropped once no user updates from a version that used it, in the task of `-7` and the plans of `-6` and `-9`, all written by Opus. The plans decided not to copy values, which makes the statement wrong. No review of a plan noticed it. The Execution reviews found it in `-6` and `-7`, the latter only in the third one. In `-9` it is in the README, and following it resets the setting of users.
 - **Suggestion**: Extend "Failing situation" or add a criterion: a statement the change is to document does not hold with the approach. `setting-migration-7` recommends the same.
-- **Resolution**: open
+- **Resolution**: Fixed with a criterion of its own, "Wrong statement", since "Failing situation" is about requirements.
 
 ### 1.7 Known problems are found only when someone looks for them
 
