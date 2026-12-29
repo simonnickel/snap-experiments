@@ -6,6 +6,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 
 **Source**: the records of the runs and the comparison
 **Found**: 15 findings, 7 of them of doubtful value
+**Resolved**: 9 of 15 were fixed, among them a review criterion for statements the plan makes wrong, one definition of a problem and the cause of the failed demo builds. The others were rejected.
 
 ### 1.1 Sonnet for all stages leaves more problems
 
@@ -31,7 +32,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 1.21 of the [second experiment of 2026-12-24](../2026-12-24-setup-changes-no-plan-one-review/findings.md)
 - **Problem**: `scoped-override-2` and `-8` knew that a value has to be released after the lock, planned it and tested it. They return it from `withLock` and discard it with `_ =`, and a release build crashes. For `-2`, keeping the value alive with `withExtendedLifetime` fixed it. For `-8`, the cause follows from the source. `-4`, `-6` and `-7` use the same pattern and pass, so whether it crashes depends on the optimizer. Earlier runs crashed the same way. A rule was rejected in 1.19 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md), since the lock only concerns `snap-dependencies`, whose item `release-outside-lock` covers it. New are only the two further runs, both with Sonnet.
 - **Suggestion**: Keep the decision, since still only one file of the suite uses a lock. A rule would also reveal a part of how `scoped-override` is solved.
-- **Resolution**: open
+- **Resolution**: Rejected, as before. Only one file of the suite uses a lock, and the item `release-outside-lock` of `snap-dependencies` covers it.
 
 ### 1.4 Few runs test a release build
 
@@ -100,7 +101,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: All nine solutions pass every check, although they have 5 to 15 serious and medium problems. The problems that differ are limits the documentation does not tell. In `scoped-override`, only the release build of the check on `deinit` separates the options.
 - **Suggestion**: No change. The checks show that a change works, and the problems how complete it is.
 - **Doubt**: Options that do equally well are no reason to change an input.
-- **Resolution**: open
+- **Resolution**: Rejected for the reason of the doubt. The checks show that a change works, and the problems how complete it is.
 
 ### 1.12 The build of a demo project fails now and then in the sandbox of the runs
 
@@ -143,12 +144,13 @@ The findings of the experiment, from the learnings of its runs, their comparison
   - A test of the isolation of a closure passes without the annotation when the closure is written in an isolated context (`scoped-override-2`).
 - **Suggestion**: Change nothing for so few runs, and look for them in the next experiment.
 - **Doubt**: Existing criteria cover the third and the fifth, and the others were seen once, apart from the fourth, which 1.12 causes.
-- **Resolution**: open
+- **Resolution**: Rejected. Existing rules cover the third and the fifth, 1.12 fixes the cause of the fourth, and the others were seen in one run each.
 
 ## Review 2
 
 **Source**: a comparison of the findings with the records by a fresh subagent
 **Found**: 6 findings, 3 of them of doubtful value. It also corrected facts of Review 1 and named the earlier decisions on 1.3, 1.8 and 1.13.
+**Resolved**: 3 of 6 added numbers to a question and two ideas. The others were rejected or need no change.
 
 ### 2.1 Later reviews found nothing more often than before
 
@@ -193,7 +195,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: In five of nine runs of `setting-migration`, no test failed when a change triggered the publishers of unrelated settings. In four, the plan let simulated iCloud changes reach tests that run in parallel, although the rule on tests with shared state was loaded.
 - **Suggestion**: Change nothing, since the reviews found all of them.
 - **Doubt**: The earlier finding was rejected for this reason.
-- **Resolution**: open
+- **Resolution**: Rejected, as before. The reviews found all of them.
 
 ### 2.6 Sonnet does not commit the plan
 
@@ -202,4 +204,4 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: 1.2 of the [trial of Haiku](../2026-12-29-haiku-trial/findings.md) would change the prompt if Sonnet commits the document of the Plan stage as Haiku did. In the transcripts, the commits of subagents with Sonnet belong to the Execution stage only.
 - **Suggestion**: Keep the prompt.
 - **Doubt**: It confirms a decision and names no problem.
-- **Resolution**: open
+- **Resolution**: No change. Sonnet keeps to the rule, so the prompt stays as it is.
