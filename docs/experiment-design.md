@@ -38,6 +38,7 @@ The skill, its script and the inputs should make these types possible. They are 
 - The results come first, as described in [Judging a result](#judging-a-result). Cost and time come second.
 - With equal results, an option is cheaper when its saving, as the mean over all inputs, is more than twice the standard error of that saving. A smaller one can be chance. The saving of an input is measured in percent of the mean cost of its baseline, so each input has the same weight. Name an input for which the option costs more.
 - Overlapping ranges do not show that two options are equally good. The answer states what the number of runs could not show.
+- Whether more runs are worth it depends on their chance to decide the question, the time they take and their share of the usage limit. Their cost in USD is not weighed against the saving of an option, since the usage limit is usually not used up.
 - A result that depends on one run is uncertain, such as a single failed check or a saving just above the limit. So is one that depends on a single decision several problems follow from, such as the design of a type, or on problems that only an unusual use of the change reaches. The answer says so.
 
 ## Judging a result
