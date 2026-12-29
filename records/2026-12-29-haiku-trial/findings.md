@@ -32,4 +32,4 @@ The findings of the experiment, from its single run. The kinds are those of Phas
 - **Problem**: The steps on Haiku cost 0.40 USD by `metrics.md` and 0.72 by Claude Code. The script leaves out the higher price of Haiku for a prompt over 100k tokens, as its comment states.
 - **Suggestion**: Add that price if Haiku is used for more than this trial.
 - **Doubt**: The limit is known, and the total of an experiment comes from Claude Code.
-- **Resolution**: open
+- **Resolution**: Rejected. The comment of `PRICES` states the limit, the costs of an experiment come from Claude Code, and no configuration uses Haiku. It is worth fixing once one does.
