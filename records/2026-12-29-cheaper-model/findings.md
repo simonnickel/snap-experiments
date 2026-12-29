@@ -128,7 +128,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: All nine runs of `setting-migration` read a list of old keys and copy nothing. In `scoped-override`, three keep the instances of other dependencies in the closure, and only they avoid the crash of a main actor dependency in it.
 - **Suggestion**: Use both when the features are built: the approach of `scoped-override-9`, which has the fewest problems of the three, and the documentation of `setting-migration-7`, which tells the most limits.
 - **Doubt**: Neither feature is planned right now.
-- **Resolution**: open
+- **Resolution**: Fixed differently. Each feature is an idea in its package that links to the comparison, since the input files describe the task and its checks. Later runs start from older commits, so they do not see the ideas.
 
 ### 1.15 Smaller gaps in the instructions named by single runs
 
