@@ -82,7 +82,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: Without the crash of concurrent `set` calls and the recursion of 1.7, `sonnet-task-handover` would be "enough" with +0.83 ± 1.42. Both need unusual code in the app, but are rated serious, like a loss of data in normal use. The levels do not consider how likely a situation is.
 - **Suggestion**: Let the rater mark a problem that needs unusual code of the user, and state the result without those as well.
 - **Doubt**: The levels leave out the likelihood on purpose, since raters judge it differently. The table "Other ways to count" already shows the effect.
-- **Resolution**: open
+- **Resolution**: Fixed differently. The answer says when a result depends on such problems, and the rater marks nothing, since raters would draw that line differently as well. The doubt has no source: neither the document nor its commit says that the levels leave out the likelihood on purpose.
 
 ### 1.10 Three rounds could not decide the option the user would like to use
 
