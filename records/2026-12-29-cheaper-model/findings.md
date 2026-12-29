@@ -109,7 +109,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 1.1 of [2026-12-27](../2026-12-27-one-review/findings.md)
 - **Problem**: `actool` could not read the asset catalog in seven of nine runs of `setting-migration`. The same build passed at other times in `-5`, `-6`, `-7` and `-9`, and runs of the same round failed in the same minutes. `-2` and `-4` never failed. Some runs built without the catalog instead, and some first left the build to the user. Parallel runs may share a process that holds the sandbox of another run, which was not confirmed.
 - **Suggestion**: Reproduce it with two builds at the same time, then keep the builds of parallel runs apart or let one wait for the other.
-- **Resolution**: open
+- **Resolution**: Fixed. The process is `ibtoold`, which Xcode keeps after a build and reuses for the next one, also when the builds do not run at the same time. The sandbox of a run no longer lets a build find it, so each build starts its own.
 
 ### 1.13 Ideas for the packages that `main` lacks
 

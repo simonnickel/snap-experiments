@@ -23,6 +23,9 @@ case "$FOLDER" in
 esac
 shift
 
+# Workaround (Xcode 27.2): Xcode reads asset catalogs through the process `ibtoold` and reuses it for later builds. It
+# keeps the sandbox of the run that started it, so the builds of other runs fail with "Operation not permitted". Without
+# access to the shared memory `ibd…`, a build does not find it and starts its own.
 PROFILE='(version 1)
 (allow default)
 (deny file-write* (subpath "/Users") (subpath "/Volumes"))
@@ -34,6 +37,7 @@ PROFILE='(version 1)
     (subpath (string-append (param "HOME") "/Library/Caches/org.swift.swiftpm"))
     (subpath (string-append (param "HOME") "/Library/org.swift.swiftpm")))
 (allow file-read* (literal (string-append (param "HOME") "/.gitconfig")))
+(deny ipc-posix-shm* (ipc-posix-name-regex #"^/?ibd"))
 (deny file-write* (literal (param "SCRIPT")))'
 
 mkdir -p "$RUN/logs"
