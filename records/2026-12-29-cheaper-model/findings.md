@@ -40,7 +40,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: The commands of the runs show a release build only for `scoped-override-3` and `-9`. The two runs with the crash of 1.3 tested debug builds only, and so did the blind reviews of the evaluation. The check of the input found it, since `docs/inputs.md` asks for a release build.
 - **Suggestion**: Add that a test of when a value is released also runs in a release build.
 - **Doubt**: It matters for few changes, and the known case is covered.
-- **Resolution**: open
+- **Resolution**: Rejected. The item `release-outside-lock` of `snap-dependencies` requires both builds, and `docs/inputs.md` asks for a release build of the check. A rule would load in every project for a rare case.
 
 ### 1.5 A plan states that something cannot be tested without trying it
 
