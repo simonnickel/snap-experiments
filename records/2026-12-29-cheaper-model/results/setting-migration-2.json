@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run for `setting-migration` is finished. An app update can now change a setting's name or scope and keep the stored value. All 14 tests pass on the final commit, but nothing has tested syncing between real devices.\n\n- **Branch**: `pipeline/setting-migration`, from `ce7175c`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-2/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary\nThis is the text of `## Summary` in [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-2/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> An update of an app can now change the name of a setting, move it to another scope or both, without losing the stored value.\n>\n> - **Stating former keys**: `Setting.init` takes `formerKeys`, a list of `StorageKey` with the most recent first and empty by default. `StorageKey` has a new public initializer for this.\n> - **Reading**: `SettingsService` resolves the value on every read. The first key that holds data decides it, starting with the current one, and without any the setting has its default. Data that cannot be decoded gives the default, not an older value.\n> - **Writing**: `set` changes only the current key. Nothing is copied or removed, so former values stay stored.\n> - **Publishers**: A publisher is cached by all keys of a setting. It follows writes of the service to any of them and remote changes of those in `.ubiquitous`. Requesting a publisher or `Value` of a setting with former keys resolves the value again.\n> - **Values that are not `Data`**: `get` of the `UserDefaults` and `NSUbiquitousKeyValueStore` conformances returns empty data instead of `nil` for such a value, so it counts as stored and gives the default.\n> - **Custom stores**: The `SettingsStore` protocol is unchanged in its requirements. Its doc comment now states that `get` returns `nil` only for a key without a value, since the service then reads the next former key.\n> - **Tests**: The package has a new test target, `SnapSettingsServiceTests`.\n> - **Documentation**: `README.md` describes how to change the name or scope of a setting and the limits of doing so. Most notably, a value moved into `.ubiquitous` is synced only once it is set again, and a former name and scope cannot be used again.\n> - **Ideas**: The idea \"Tests\" covers what is still untested, and \"Environment warning\" is added for a build warning that existed before.\n\n## Your checks\n- **Syncing**: test it with an app that has the iCloud entitlement on two devices. `4-handover.md` has the steps and expected results.\n- **Decisions**: the ones made without you are listed under `## Decisions to check`. The main one to confirm is that a value moved into iCloud syncs only once it is set again.\n\n## Findings and learnings\nNo findings are open, including those of the Handover stage. The handover records no learnings. The Task and Plan loops reached their review limits. The plan's last full review found one wording problem, and a follow-up check confirmed the fix.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.59 USD (11%) | 2m 28s | 5 | 1 (limit) | 2 | 0 |\n| Plan | 1.27 USD (24%) | 6m 43s | 8 | 2 (limit) | 3 | 1 (Bash) |\n| Execution | 1.56 USD (29%) | 9m 08s | 6 | 2 | 4 | 0 |\n| Handover | 0.65 USD (12%) | 2m 02s | 3 | 1 | 0 | 0 |\n| Main session | 1.28 USD (24%) | – | – | – | – | 0 |\n| **Total** | 5.35 USD (100%) | 22m 20s | 22 | 6 | 9 | 1 (Bash) |\n\nEvery subagent step ran with the configured model and effort, `sonnet` at `medium`.\n\nThe setup script reported that the import of SNAP's instructions is not approved for the new worktree. A session you start there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is your own review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 5.973082299999997,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 82,
+      "outputTokens": 20028,
+      "cacheReadInputTokens": 3155197,
+      "cacheCreationInputTokens": 108359,
+      "webSearchRequests": 0,
+      "costUSD": 1.8987994000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 325,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 108359,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 240,
+      "outputTokens": 136419,
+      "cacheReadInputTokens": 7114254,
+      "cacheCreationInputTokens": 799275,
+      "webSearchRequests": 0,
+      "costUSD": 4.074282899999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 82404,
+      "cacheCreationEphemeral5mInputTokens": 799275,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: an app update can now rename a setting or move it to another scope, and users keep their stored value. All 24 tests pass, and no findings are open in any stage. Syncing between real devices is untested and left for you.\n\n- **Branch**: `pipeline/setting-migration`, everything committed, nothing pushed or merged\n- **Worktree**: `.worktrees/pipeline/setting-migration` in the clone of `snap-settings-service`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-3/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> An update of an app can now change the name of a setting, its scope or both, and users keep their stored value.\n>\n> - **Declaring**: `Setting.init` has a new last parameter `previously: [SettingsService.StorageKey] = []` for the earlier locations, the one used last first. `StorageKey` has a public `init(_:in:)` to name them. Existing definitions compile unchanged.\n> - **Reading**: while the current location holds no data, `get(_:)`, the publisher and `Value` return the first readable value of the earlier locations. Unreadable data at the current location still gives the default. A current location without a store also falls back to the earlier values.\n> - **Writing**: reading changes nothing in a store, and no migration step runs. `set(_:to:)` writes only to the current location, and the earlier value stays stored.\n> - **Observing**: publishers are identified by all locations of a setting, and a change at any of these, through `set(_:to:)` or an external iCloud change, updates them. A publisher can emit an unchanged value again.\n> - **Logging**: the error for unreadable data now names the scope as well.\n> - **Tests**: the package has its first test target, `SnapSettingsServiceTests`. It covers the new behavior and reading and observing settings without earlier locations.\n> - **Documentation**: `README.md` has a new section on changing the name or scope of a setting, with the limits an app can run into. In `docs/todo/ideas.md`, the idea \"Tests\" is reduced to what is still uncovered, and \"Type changes\" and \"Value without a store\" are new.\n\nThe handover also lists the decisions to check and the steps for the two-device iCloud test. It records no learnings.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.73 USD (8%) | 3m 14s | 6 | 1 (limit, unreviewed) | 5 | 1 (Bash) |\n| Plan | 2.06 USD (24%) | 7m 10s | 8 | 2 (limit) | 7 | 2 (Bash) |\n| Execution | 3.27 USD (38%) | 13m 13s | 11 | 3 (limit) | 6 | 1 (Bash) |\n| Handover | 0.71 USD (8%) | 2m 08s | 3 | 1 | 0 | 1 (Bash) |\n| Main session | 1.83 USD (21%) | – | – | – | – | 0 |\n| **Total** | 8.60 USD (100%) | 27m 53s | 28 | 7 | 18 | 5 (Bash) |\n\n- **Review limits**: the Task, Plan and Execution loops stopped at their limits. The fix for the last Task finding, the reason of a decision, was not reviewed again.\n- **Models**: every step ran with the model and effort it was supposed to. Task and Handover used Sonnet at medium effort, and Plan and Execution used the session's Opus.\n\n## Problems during the run\n\n- **SNAP setup**: the setup of the worktree reported that the import of the SNAP instructions is not approved. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n- **Blocked command**: one read-only command in the Task stage was denied. The subagent did not retry it and wrote the task from the research it had already done.\n\nThe optional next step is the User Review with `/snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 9.153972600000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 312,
+      "outputTokens": 103726,
+      "cacheReadInputTokens": 11053434,
+      "cacheCreationInputTokens": 615360,
+      "webSearchRequests": 0,
+      "costUSD": 7.7147978,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 29255,
+      "cacheCreationEphemeral5mInputTokens": 498179,
+      "cacheCreationEphemeral1hInputTokens": 117181,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 84,
+      "outputTokens": 40576,
+      "cacheReadInputTokens": 2158168,
+      "cacheCreationInputTokens": 326972,
+      "webSearchRequests": 0,
+      "costUSD": 1.4391748,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23294,
+      "cacheCreationEphemeral5mInputTokens": 326972,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

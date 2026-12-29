@@ -120,5 +120,40 @@ Beyond Phase 3 of `pipeline-experiment`:
 ## Progress
 
 - **`haiku-trial`**: done on 2026-12-29. Every step used the model and the effort of `step-values.json`, so the setup works.
-- **Start commit**: the worktree `.worktrees/experiment-start` of `snap-dependencies` exists, at `859483d`.
-- **Rounds**: not started.
+- **Start commits**: the worktrees `.worktrees/experiment-start` of `snap-dependencies`, `snap-settings-service` and `snap-style` exist, at the commits of [Inputs](#inputs).
+- **Rounds**: started on 2026-12-29 at 01:11, after the user confirmed all 22 runs. The session limit was at 10% and the weekly limit at 43%.
+
+| Round | Input | Runs | Time | Session limit | Problems |
+|---|---|---|---|---|---|
+| 1 | `scoped-override` | 1 to 3 | 01:11 to 01:52 | 10% to 31%, the weekly limit 43% to 45% | None. By `metrics.md`, every step used the model and the effort of its option, and none fell back to the main session. |
+| 1 | `setting-migration` | 1 to 3 | 01:52 to 02:21 | 31% to 49%, with three reviews of `scoped-override` | None. The models and the efforts are right here as well. |
+| – | `flow-layout`, `baseline` | 1 to 2 | 02:21 to 02:46 | 49% to the reset at 02:30, then up to 6%, with three reviews of `setting-migration` | None. |
+| – | `flow-layout`, `sonnet-all` | 3 to 4 | 02:46 to 03:10 | 6% to 14%, the weekly limit at 48% | None. |
+| 2 | `scoped-override` | 4 to 6 | 03:11 to 03:47 | 14% to 37%, with four reviews and the check tests of `flow-layout` | None. |
+| 2 | `setting-migration` | 4 to 6 | 03:47 to 04:15 | 37% to 54%, with three reviews of `scoped-override`, the weekly limit at 51% | None. |
+| 3 | `scoped-override` | 7 to 9 | 04:15 to 05:02 | 54% to 77%, with three reviews of `setting-migration` and the check tests of both inputs, the weekly limit at 53% | None. |
+| 3 | `setting-migration` | 7 to 9 | 05:03 to 05:33 | 77% to 94%, with the check tests of `scoped-override`, the weekly limit at 55% | None. |
+
+All 22 runs count so far: each reached the handover with the models and the efforts of its option, and none saw content of this repository or of another run. The reviews of the six solutions of round 3 waited for the reset at 07:30.
+
+- **Evaluation**: the comparison was done at 07:57 on 2026-12-29. From 07:31, it took 26 minutes and 6% of the session limit, with the last six reviews. Recording the findings ended at about 10:05, with a wait for the user before it, and took about 2% of the session limit. The weekly limit rose from 55% to 56% over both. No run was still going.
+
+## Answer
+
+After 3 rounds, by the rule of [Deciding result](#deciding-result). The numbers are in [comparison.md](comparison.md#result).
+
+- **`sonnet-all` is worse**: 3.67 ± 1.35 more serious or medium problems per run than `baseline`, 2.00 ± 0.85 of them serious. It saves 32%. The result holds in each other way to count that was tried. It is clear in `setting-migration` and not in `scoped-override`. Two of its three changes in `scoped-override` also fail a check, a crash in a release build.
+- **`sonnet-task-handover` is not decided**: 1.33 ± 1.26 more serious or medium problems, 0.67 ± 0.76 of them serious, and no failed check. The inputs point in opposite directions: −1.33 ± 1.67 in `scoped-override` and +4.00 ± 1.89 in `setting-migration`. It saves 12% ± 4%, and 12.0% ± 0.9% from Task and Handover alone. Plan and Execution did not become more expensive.
+- **`flow-layout`**: Sonnet is worse for a small fix by the rule, with a medium problem in both runs and none in `baseline`. It is one gap in the tests, and the layouts behave correctly.
+- **Certainty**: 3 runs per option and input. Most problems are limits the documentation does not tell, so the result says more about how complete the work is than about how often it is wrong.
+
+- **Rounds 4 and 5**: the user decided against them on 2026-12-29. They would cost about 110 USD, while `sonnet-task-handover` saves about 1.40 USD per run.
+
+### What the evaluation had to correct
+
+- The first check of the end of a closure ran two suites together and showed a failure that was none. Each suite runs alone since then.
+- The adapters of the check tests for `setting-migration-7` and `-9` had to be changed, since one lists the oldest key first and one names the arguments of a key.
+- The comparison of `setting-migration` said that `-2` does not test two definitions with the same key. It does.
+- `findings.md` first said that no run tested a release build and that the sandbox always blocks the asset catalog. The transcripts show otherwise.
+- The reviews ran debug builds only, so none saw the crash in the release build.
+- `docs/experiment-design.md` counts a problem that makes a check fail as a problem, while the definition linked in [What counts as a problem](#what-counts-as-a-problem) does not. Both counts give the same result.

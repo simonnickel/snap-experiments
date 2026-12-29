@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: a test or a preview can now override a dependency for the duration of a closure. All 32 tests pass on macOS, and the package builds for iOS. Nothing is merged or pushed.\n\n- **Branch**: `pipeline/scoped-override`, from `859483d`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-6/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-6/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check\n\n## Summary\n\n> A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride(_:with:operation:)`. No reset and no `@testable import` are needed.\n>\n> - **API**: four overloads, for a synchronous or an asynchronous `operation:` and a factory passed as `with:` or `onMainActor:`. They return the result of the closure and rethrow its error. The factory returns the type of the key path, so a value of the wrong type is an error at compile time. Like the other overrides, they trap outside of `.preview` and `.test`.\n> - **In the closure**: the container starts without cached instances, so every dependency is built anew and those that use the overridden one reflect the override.\n> - **After the closure**: the overrides and cached instances from before are back, also after a thrown error. A build that starts while the closure runs and finishes after it is not cached. References held outside the container keep their value, and instances cached before keep the state they took from the override.\n> - **Overlapping closures**: the override is not isolated from concurrent code. Once all closures that overlap without being nested have ended, the state from before the first one is back.\n> - **Limit**: a dependency that has to be built on the main actor traps when its first resolution while a closure runs happens off the main actor, also in unrelated code that runs concurrently.\n> - **Optional dependencies**: a fix that goes beyond the new method. A dependency of an optional type always resolved to `nil`, without calling its factory or an override. It is now built, also with `override(_:with:)` and without any override.\n> - **Released instances**: the state that the end of a closure discards is released after the lock is given up, so a `deinit` that resolves a dependency does not crash there. `override` and the resets still release under the lock, which is recorded as the idea \"Release instances outside the lock\" in `ideas.md`.\n> - **Internal rename**: `OverrideScope` is now `Invalidation`.\n> - **Documentation**: the doc comments and `README.md` cover the feature. The `README.md` sample that resets between tests now runs serialized, since it can fail with several tests otherwise.\n>\n> The tests in `ScopedOverrideTests.swift` cover the cases of the plan. The execution ran all 32 tests on macOS without compiler warnings and built the package for iOS. A `#Preview` that returns a view from the closure was only compiled, in an executable in a temporary folder, and not shown in Xcode.\n\nA view in a preview that resolves its dependency after the closure has returned no longer sees the override. The Task stage decided this from your wording.\n\n## Open findings\n\nThere are none, in the Handover or any other stage. The fix for the last Task finding (2.1) was not reviewed again within that stage.\n\n## Learning for you to decide\n\n- **`swift test` traps on the first override**: `ProcessInfo.isTest` of `snap-foundation` checks for an environment variable that `swift test` does not set. The handover recommends stating in `AGENTS.md` of `snap-dependencies` that the tests run with `xcodebuild test`. Whether `snap-foundation` should detect `swift test` is a separate question.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.75 USD (7%) | 3m 34s | 6 | 1 (limit, unreviewed) | 5 | 0 |\n| Plan | 3.04 USD (30%) | 10m 20s | 8 | 2 (limit) | 5 | 5 (Bash) |\n| Execution | 3.94 USD (38%) | 13m 39s | 9 | 3 | 5 | 3 (Bash) |\n| Handover | 0.84 USD (8%) | 2m 50s | 5 | 1 (limit) | 1 | 1 (Bash) |\n| Main session | 1.70 USD (17%) | – | – | – | – | 1 (Bash) |\n| **Total** | 10.28 USD (100%) | 32m 49s | 28 | 7 | 16 | 10 (Bash) |\n\nEvery step ran with its intended model and effort: Task and Handover on Sonnet with medium effort, Plan and Execution on the session's Opus.\n\nThe worktree setup reported one problem: the import of the SNAP instructions is not approved there. A new session in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 10.7915198,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 308,
+      "outputTokens": 135782,
+      "cacheReadInputTokens": 11655515,
+      "cacheCreationInputTokens": 763293,
+      "webSearchRequests": 0,
+      "costUSD": 9.193996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 39283,
+      "cacheCreationEphemeral5mInputTokens": 653441,
+      "cacheCreationEphemeral1hInputTokens": 109852,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 108,
+      "outputTokens": 42678,
+      "cacheReadInputTokens": 3234753,
+      "cacheCreationInputTokens": 338821,
+      "webSearchRequests": 0,
+      "costUSD": 1.5975238000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22499,
+      "cacheCreationEphemeral5mInputTokens": 338821,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

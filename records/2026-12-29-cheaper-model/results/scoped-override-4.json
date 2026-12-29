@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished and handed over on its branch, with no open findings in any stage. I took it through as the new item `scoped-override`.\n\n- **Branch**: `pipeline/scoped-override`, five commits from `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-4/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Setup**: `setup-project.sh` reported that the import of the SNAP instructions is not approved for the worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-4/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check:\n\n> `Dependencies.withOverride` overrides a dependency for the duration of a closure. When the closure returns or throws, the override is gone and the instances cached before it are returned again. A consumer needs neither `reset()` nor `@testable import` for it.\n>\n> ```swift\n> let title = Dependencies.withOverride(\\.service) { ServiceTest() } operation: {\n>     Model().title\n> }\n> ```\n>\n> - **Public API** (`Dependencies.swift`): four overloads, for a synchronous or an `async` closure, each with a factory `with:` or `onMainActor:`. The closure runs in the isolation of the caller, and its value or error is passed on. Outside of `.preview` and `.test`, they trap like the existing overrides.\n> - **Container** (`Dependencies+Container.swift`): each running closure has a scope with its own factory and its own instances, on top of the previous state.\n>   - A closure starts without instances, so a dependency that was resolved before is built again with the override.\n>   - The end of a closure removes its scope and discards every instance built since it started. Nested and overlapping closures work in any order of ending.\n>   - An `override` or `overrideResettingAll` called in the closure stays afterwards. `reset()` removes the scoped overrides too. The instances these calls invalidate do not return after the closure, also those cached before it.\n>   - A build in flight when a scope starts or ends is repeated, by the existing check of `overrideVersion`.\n> - **Tests**: 30 new ones in `DependenciesTests+WithOverride.swift`. They pass on macOS together with the 9 existing ones, which are unchanged. The package builds without compiler warnings for macOS and iOS.\n> - **README and doc comments**: describe `withOverride`, when to use which override and the limitations. Statements that already existed are corrected as well:\n>   - The doc comment of `override(_:onMainActor:)` called the factory safe. It now says that the factory traps when the dependency is first resolved off the main actor. The behavior is the same as before.\n>   - The limitation of one instance per `KeyPath` in the README now excludes overrides.\n>   - The README sample for tests uses a `.serialized` suite, since tests that use the container cannot run in parallel.\n>\n> The existing overrides behave as before. Two existing problems found on the way are not fixed, but added to `## Unreviewed` of `ideas.md`: \"Release instances outside the lock\" and \"Atomic reset\".\n\n**Left for you to check**: the preview sample was only compiled, not rendered. Open a `#Preview` that uses `withOverride` with a model holding a `.captured` dependency, and check that it shows the override's value.\n\n## Learning to decide\n\n`swift test` cannot run this package's tests. The first override stops the run with \"Override is not allowed!\", because `ProcessInfo.isTest` does not detect `swift test`. The handover recommends stating in `AGENTS.md` that the tests run only with `xcodebuild test`. The alternative is to fix the detection in `snap-foundation`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 1.25 USD (11%) | 3m 10s | 5 | 1 (limit) | 2 | 0 |\n| Plan | 2.81 USD (25%) | 8m 50s | 9 | 2 (limit) | 6 | 4 (Bash) |\n| Execution | 4.26 USD (38%) | 13m 33s | 9 | 3 | 4 | 6 (Bash) |\n| Handover | 1.43 USD (13%) | 2m 22s | 3 | 1 | 0 | 1 (Bash) |\n| Main session | 1.60 USD (14%) | – | – | – | – | 0 |\n| **Total** | 11.35 USD (100%) | 30m 04s | 26 | 7 | 12 | 11 (Bash) |\n\nAll 12 findings were fixed. No model or effort was set for any step, so every step ran with those of the session.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 11.932007999999996,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 362,
+      "outputTokens": 160538,
+      "cacheReadInputTokens": 13125560,
+      "cacheCreationInputTokens": 1148944,
+      "webSearchRequests": 0,
+      "costUSD": 11.932007999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 54954,
+      "cacheCreationEphemeral5mInputTokens": 1032288,
+      "cacheCreationEphemeral1hInputTokens": 116656,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

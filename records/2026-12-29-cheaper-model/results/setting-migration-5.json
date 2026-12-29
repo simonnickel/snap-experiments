@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The change is finished: an app update can now change a setting's key, its scope or both, and users keep their stored value. All 23 tests pass on the final branch, and no findings are open. Nothing was pushed or merged.\n\n- **Branch**: `pipeline/setting-migration`, 8 commits from `ce7175c`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-5/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-5/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md), which also lists the decisions to check:\n\n> An update of an app can now change the key of a setting, its scope or both, and users keep the stored value.\n>\n> - **Declaring**: `Setting` takes `earlierLocations`, a list of `StorageKey` with the most recent first, which is empty by default. `StorageKey` has a public initializer for it.\n> - **Reading**: `get`, `publisher` and `Value` return the value of the first location that holds one, the current one before the earlier ones. Nothing is migrated ahead of time, so an app does not have to call anything after the update.\n> - **Writing**: `set` stores at the current location only. Earlier values are never removed or changed. For a setting with earlier locations, a value that cannot be encoded leaves the stored one, so no earlier value shows up again.\n> - **Changes through iCloud**: `publisher` and `Value` also follow a change at an earlier location in `.ubiquitous`.\n> - **Without earlier locations**: a setting needs no change to its definition and behaves as before.\n> - **Documentation**: `README.md` has a section on changing the key or scope of a setting, with the cases that lose or ignore a value.\n> - **Tests**: the package has a new test target. The idea \"Tests\" in [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-5/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/ideas.md) is narrowed to what it leaves uncovered.\n>\n> The task requires that an earlier value does not show up again after the app sets a value. This holds only while the value at the current location stays stored: if it is removed outside the service, such as by a change of the iCloud account, the earlier value counts again. `README.md` states this limit.\n\n## Learning for you to decide\n\n**Check tests by removing the behavior**: the Execution stage only checked by reading that each test fails without its behavior. A review then found that all tests still passed when the condition selecting publishers in `set` was replaced by `true`. That gap now has a test. The handover recommends adding a step to `## Approach` of `snap/agents/workflow/pipeline/stages/3-execution.md`: confirm that the tests of new behavior fail with the behavior removed.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.64 USD (10%) | 2m 42s | 6 | 1 (limit, unreviewed) | 4 | 0 |\n| Plan | 1.20 USD (18%) | 5m 52s | 8 | 2 (limit) | 2 | 1 (Bash) |\n| Execution | 2.19 USD (34%) | 13m 34s | 11 | 3 (limit) | 5 | 5 (Bash) |\n| Handover | 0.64 USD (10%) | 2m 04s | 3 | 1 | 0 | 0 |\n| Main session | 1.84 USD (28%) | – | – | – | – | 0 |\n| **Total** | 6.52 USD (100%) | 26m 52s | 28 | 7 | 11 | 6 (Bash) |\n\n- All 11 findings were fixed. The fix of the last Task finding (2.1, the reason for a decision) was not reviewed again.\n- Every subagent step ran on Sonnet with medium effort, as configured.\n- The setup of the worktree reported that the import of the SNAP layers is not approved there. A new session in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is your own review with `/snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.0328471000000015,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 122,
+      "outputTokens": 22931,
+      "cacheReadInputTokens": 4778913,
+      "cacheCreationInputTokens": 117163,
+      "webSearchRequests": 0,
+      "costUSD": 2.3521946000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 196,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 117163,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 340,
+      "outputTokens": 144501,
+      "cacheReadInputTokens": 10933050,
+      "cacheCreationInputTokens": 856663,
+      "webSearchRequests": 0,
+      "costUSD": 4.6806525,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 80335,
+      "cacheCreationEphemeral5mInputTokens": 856663,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

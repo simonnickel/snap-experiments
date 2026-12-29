@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run for `setting-migration` is finished: an app update can now change a setting's key or scope without losing the values its users have stored. The item is handed over with no open findings, but moves to and from real iCloud have not been tried.\n\n- **Branch**: `pipeline/setting-migration`, 7 commits from `ce7175c`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-9/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-9/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> An app can now change the key or the scope of a setting in an update without its users losing their stored value.\n>\n> - **Declaring a move**: the initializer of `Setting` takes `movedFrom`, a list of earlier locations with the most recent first, empty by default. The initializer of `StorageKey` is public, so an app can name such a location. Existing definitions compile unchanged.\n> - **Reading**: `get(_:)`, `publisher(_:)` and `Value` take the first location that holds data, starting with the current one. Data that cannot be decoded there gives the default. A scope without a registered store is logged and skipped.\n> - **No migration step**: nothing is copied or removed, and `set(_:to:)` writes only to the current location. So a move syncs nothing and does not replace a value in iCloud, and devices on a previous version of the app keep their value.\n> - **Publishers**: there is one per list of locations instead of one per key. It resolves the value again when one of its locations is set, or on an iCloud change when one of them is in `.ubiquitous`. It can emit an unchanged value, such as when a location that does not count is set.\n> - **Limitations**, described in the README and the doc comment of the initializer: the store of each earlier scope has to stay available, including the iCloud capability for `.ubiquitous`. A value left at an earlier location is found again when a setting moves back to it or another setting uses it. Once the current location holds a value, changes from devices on a previous version no longer reach the setting.\n> - **Tests**: the package has its first test target, `SnapSettingsServiceTests`, and the idea \"Tests\" is reduced to what it does not cover.\n> - **Documentation**: the README describes how to move a setting, and its sections on setup and the publisher cover earlier locations in `.ubiquitous`.\n\n## For you to check and decide\n\n- **Check with iCloud**: the tests replace the iCloud store. `## Checks for the user` in the handover describes how to try moves in both directions with two devices on one account.\n- **Learning to decide**: `SettingsService` is not isolated to an actor, so using it off the main thread can lead to access from two threads at once. This predates the change. The handover recommends adding it as an idea to `docs/todo/ideas.md`, which I have not done.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.63 USD (9%) | 2m 56s | 5 | 1 (limit) | 2 | 0 |\n| Plan | 1.96 USD (28%) | 6m 09s | 8 | 2 (limit) | 3 | 2 (Bash) |\n| Execution | 2.53 USD (36%) | 9m 16s | 6 | 2 | 2 | 2 (Bash) |\n| Handover | 0.54 USD (8%) | 1m 44s | 3 | 1 | 0 | 0 |\n| Main session | 1.33 USD (19%) | – | – | – | – | 0 |\n| **Total** | 7.00 USD (100%) | 22m 06s | 22 | 6 | 7 | 4 (Bash) |\n\n- Task and Plan stopped at their review limits. The fixes for their last findings were checked, and nothing was left open.\n- Every step ran with the model and effort it was supposed to.\n- The worktree setup reported that the import of the SNAP instructions is not approved there. A session you start in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.516390599999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 220,
+      "outputTokens": 86060,
+      "cacheReadInputTokens": 7121305,
+      "cacheCreationInputTokens": 579081,
+      "webSearchRequests": 0,
+      "costUSD": 6.344817999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23587,
+      "cacheCreationEphemeral5mInputTokens": 478057,
+      "cacheCreationEphemeral1hInputTokens": 101024,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 72,
+      "outputTokens": 34408,
+      "cacheReadInputTokens": 1697286,
+      "cacheCreationInputTokens": 263048,
+      "webSearchRequests": 0,
+      "costUSD": 1.1715726,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22346,
+      "cacheCreationEphemeral5mInputTokens": 263048,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

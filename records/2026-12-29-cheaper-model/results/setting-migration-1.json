@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The `setting-migration` run is complete: an app update can now change a setting's key, its scope or both without losing the stored value. All 19 tests pass, but nothing was tested against iCloud itself, and the demo app still needs a check from you.\n\n- **Branch**: `pipeline/setting-migration`, 5 commits from `ce7175c`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-1/snap-settings-service/.worktrees/pipeline/setting-migration`\n- **Document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-1/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md)\n\n## Summary from the handover\n\n> An update of an app can now change the key of a setting, its scope or both, and the setting keeps the value its users have stored.\n>\n> - **Definition**: `Setting` takes a new last parameter `earlierPlaces`, a list of the places former versions of the app used, the most recent first. A place is a `StorageKey`, which now has the public initializer `init(_:in:)`. Existing definitions and implementations of `SettingsStore` work without changes.\n> - **Reading**: `get(_:)`, `publisher(_:)` and `value(_:)` use the first place with stored data, starting with the current one. Without any, the default applies. Data that cannot be decoded ends the search and results in the default.\n> - **Remote changes**: A change from iCloud now updates the publishers of every setting that has its current or an earlier place in `.ubiquitous`, not only of those currently stored there.\n> - **Writing**: The code is unchanged. A new value is stored only at the current place, and earlier values are neither copied nor removed.\n> - **Tests**: The package has its first test target, `SnapSettingsServiceTests`, with 19 tests for settings with and without earlier places. They use a store in memory and simulate the notification of a remote change, so nothing was verified with iCloud itself.\n> - **README**: The new section \"Change the key or scope\" shows an example and lists the limits. \"Publisher\" covers earlier places.\n> - **TODO list**: The idea \"Tests\" in `ideas.md` is reduced to what stays open. Three ideas are new under `## Unreviewed`: \"Failed encoding\", \"Default of the environment value\" and \"Access level of `Setting`\".\n\n## For you to check\n\n- **Demo project**: Build and run `SnapSettingsServiceDemo.xcodeproj`. Its asset catalog could not be compiled in the sandbox. The handover lists what to try.\n- **Main tradeoff**: Earlier values are not copied, because a copy could overwrite newer iCloud values from another device. This has two consequences:\n  - A setting moved to `.ubiquitous` syncs only once it is set again.\n  - The app has to keep listing an earlier place for as long as users may have a value only there.\n\nThe handover lists the other decisions.\n\n## Findings and learnings\n\n- **Open findings**: None in the Handover or any other stage. The Task stage reached its limit of one review, so the fixes for its last two findings were not checked by a reviewer.\n- **Learnings**: The handover lists none.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 1.13 USD (13%) | 2m 59s | 6 | 1 (limit, unreviewed) | 5 | 0 |\n| Plan | 2.04 USD (23%) | 6m 07s | 6 | 2 | 3 | 3 (Bash) |\n| Execution | 3.05 USD (35%) | 10m 07s | 10 | 3 | 6 | 3 (Bash) |\n| Handover | 1.17 USD (13%) | 1m 36s | 3 | 1 | 0 | 2 (Bash) |\n| Main session | 1.38 USD (16%) | – | – | – | – | 0 |\n| **Total** | 8.77 USD (100%) | 22m 44s | 25 | 7 | 14 | 8 (Bash) |\n\nNo model or effort was set for any step, so all ran with those of the session (`claude-opus-5-6`, medium).\n\nThe worktree setup reported that the import of the SNAP instructions is not approved there. A session started in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 9.377960599999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 328,
+      "outputTokens": 115710,
+      "cacheReadInputTokens": 10494988,
+      "cacheCreationInputTokens": 929230,
+      "webSearchRequests": 0,
+      "costUSD": 9.377960599999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 34498,
+      "cacheCreationEphemeral5mInputTokens": 823463,
+      "cacheCreationEphemeral1hInputTokens": 105767,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run took `scoped-override` through all stages to the Handover. A test or a preview can now override a dependency for the duration of a closure.\n\n- **Branch**: `pipeline/scoped-override`, five commits from `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-3/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: [4-handover.md](docs/todo/done/scoped-override/4-handover.md)\n\n## Summary\n\n> A test or a preview can override a dependency for the duration of a closure with `Dependencies.withOverride(_:with:perform:)`, or `withOverride(_:onMainActor:perform:)` for a `@MainActor` factory. Both have a synchronous and an `async` variant, return the result of the closure, rethrow its error with typed `throws` and are allowed in the same contexts as the existing overrides.\n>\n> The override is a layer on top of the container:\n>\n> - Each running closure has a scope with its own factory and cached instance. The scope that began last on a `KeyPath` decides what it resolves to.\n> - The override and the instance the `KeyPath` had before are not changed, so ending a scope brings them back, also when closures of concurrent callers overlap and end in any order.\n> - The end of a closure drops its own instance and every instance cached since it began, so that no instance built with the override is served afterwards, apart from the limit on other threads below. Instances that a closure that still runs relies on are the exception. They are dropped only if their build used the override, which the container records in a `@TaskLocal`.\n> - A build that is still running when a closure begins or ends is discarded and repeated.\n> - A call of `override`, `overrideResettingAll` or `reset()` during a closure takes effect immediately and stays in effect.\n>\n> The existing overrides and `reset()` keep their behavior, with two fixes in the code they share with the new function:\n>\n> - Removed instances and factories are released after the lock. Before, a `deinit` that resolves a dependency crashed the process.\n> - `reset()` clears instances and overrides in one locked access.\n>\n> Limits, described in `README.md` or the doc comment of `withOverride`:\n>\n> - Every caller in the process sees the override while the closure runs.\n> - An instance built during a closure can be built again afterwards, so the state a mock recorded is read before the closure ends.\n> - A factory that resolves on another thread is not recorded, so with nested or overlapping closures such an instance can keep an ended override.\n> - Resolving a dependency whose factory calls `withOverride` crashes the process.\n>\n> Tests cover the situations of the plan, including a file that uses the function without `@testable import`. `README.md` describes the function, its use in tests and previews and the design.\n\n## Open points\n\n- **Handover findings**: none are open.\n- **Task stage**: it reached its limit of one iteration. All four findings are resolved, but no review checked the last two resolutions.\n- **Preview check left to you**: no preview was run. The handover document has the code to paste into the demo and the expected result.\n- **Worktree setup**: the setup script reported that the import of the SNAP instructions is not approved in the new worktree. A session started there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Learnings to decide\n\n1. **`swift test` does not work for the tests of this package, and nothing outside the item says so.** `ProcessInfo.isTest` checks a variable that `swift test` does not set, so every override traps. The proposal is to state in `AGENTS.md` that tests run with `xcodebuild test`, and to add fixing the detection to the ideas of `snap-foundation`.\n2. **The existing overrides probably crash inside a factory as `withOverride` does, but only `withOverride` documents it.** This follows from the code and was not tried out. The proposal is to cover `override` and `overrideResettingAll` in `## Limitations` of `README.md`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.80 USD (9%) | 3m 44s | 6 | 1 (limit, unreviewed) | 4 | 0 |\n| Plan | 2.73 USD (29%) | 9m 24s | 7 | 2 | 6 | 2 (Bash) |\n| Execution | 3.70 USD (39%) | 13m 22s | 6 | 2 | 6 | 0 |\n| Handover | 0.94 USD (10%) | 3m 25s | 3 | 1 | 0 | 0 |\n| Main session | 1.23 USD (13%) | – | – | – | – | 0 |\n| **Total** | 9.40 USD (100%) | 31m 49s | 22 | 6 | 16 | 2 (Bash) |\n\nEvery step ran with the model and effort it was supposed to: Sonnet at medium for Task and Handover, and the session's Opus at medium for Plan and Execution.\n\nThe optional next step is your own review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 9.877445000000007,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 224,
+      "outputTokens": 131079,
+      "cacheReadInputTokens": 8128792,
+      "cacheCreationInputTokens": 721327,
+      "webSearchRequests": 0,
+      "costUSD": 8.137163400000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 48303,
+      "cacheCreationEphemeral5mInputTokens": 627229,
+      "cacheCreationEphemeral1hInputTokens": 94098,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 104,
+      "outputTokens": 52717,
+      "cacheReadInputTokens": 3205611,
+      "cacheCreationInputTokens": 356937,
+      "webSearchRequests": 0,
+      "costUSD": 1.7402816,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32421,
+      "cacheCreationEphemeral5mInputTokens": 356937,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: an app can now change a setting's key, its scope or both without losing the value its users stored. All 17 tests pass, but the tests only simulate iCloud, so a move between real devices is still for you to check.\n\n- **Branch**: `pipeline/setting-migration`, five commits on top of `ce7175c`. Nothing is merged or pushed.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-4/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-4/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> An app can now change the key of a setting, its scope or both without its users losing the stored value. It states where the setting was stored before in the new parameter `previousKeys` of `Setting`, the most recent first:\n>\n> ```swift\n> static let exampleNumber = SettingsService.Setting<Int>(\n> \t\"NewKey\", in: .ubiquitous, default: 1,\n> \tpreviousKeys: [.init(\"OldKey\", in: .defaults)],\n> )\n> ```\n>\n> - **Lookup**: `SettingsService` looks a value up for the current key and scope first, then for each of the `previousKeys`, and uses the first data it finds. `get(_:)` and the publishers share this lookup, and `Value` builds on both.\n> - **Writing**: Setting a value stores it for the current key and scope only. Previous values are never copied, changed or removed.\n> - **Remote changes**: A publisher is registered for all keys of its setting. A change from iCloud triggers it when any of them is in the `.ubiquitous` scope, so a setting also follows a previous value that arrives late.\n> - **Public API**: `previousKeys` is new and optional, so existing definitions stay unchanged. `StorageKey` has a public `init(_:in:)` to state a previous key.\n> - **Tests**: The package has its first test target, with 17 tests that use in-memory stores and simulate remote changes. All pass. The idea \"Tests\" in `ideas.md` is reduced to the system stores, which they do not cover.\n> - **Documentation**: The section \"Changing the key or scope\" of the `README.md` explains the use, the limitations and the changes that are not supported. \"Publisher\" states when a remote change updates a publisher, and \"`.custom(id:)`\" what happens when a value is set in a scope without a store.\n>\n> The build shows a warning in `Environment.swift` that was there before the change. It is recorded as an idea in `ideas.md`, under `## Unreviewed`.\n\n`4-handover.md` also lists the decisions to check and the steps for the test with two devices.\n\n## Open findings\n\nNone, in the Handover or any other stage. All 9 findings of the run were fixed.\n\n## Learning for you to decide\n\n- **`AGENTS.md` describes `Setting` as not public**: The section \"Defining settings\" says `Setting<T>` is \"intentionally not marked `public`\" and that consumers never name it. It is public through its `public extension`, and consumers name it to define a setting. Correcting this would change `AGENTS.md` of this repository.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 1.05 USD (13%) | 2m 21s | 5 | 1 (limit) | 2 | 0 |\n| Plan | 1.80 USD (22%) | 4m 39s | 7 | 2 | 3 | 0 |\n| Execution | 2.33 USD (29%) | 7m 06s | 6 | 2 | 3 | 1 (Bash) |\n| Handover | 1.48 USD (18%) | 2m 25s | 5 | 1 (limit) | 1 | 1 (Bash) |\n| Main session | 1.37 USD (17%) | – | – | – | – | 0 |\n| **Total** | 8.03 USD (100%) | 18m 30s | 23 | 6 | 9 | 2 (Bash) |\n\nNo model or effort was configured for any step. All of them ran with those of the session, `claude-opus-5-6` at medium effort.\n\nThe setup of the worktree reported that the import of the SNAP instructions is not approved there. A new session in the worktree would have the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 8.590470000000003,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 284,
+      "outputTokens": 104381,
+      "cacheReadInputTokens": 8870720,
+      "cacheCreationInputTokens": 881383,
+      "webSearchRequests": 0,
+      "costUSD": 8.590470000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 35227,
+      "cacheCreationEphemeral5mInputTokens": 774498,
+      "cacheCreationEphemeral1hInputTokens": 106885,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

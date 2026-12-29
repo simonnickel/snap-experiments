@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The setting migration is finished: an app can now change the key of a setting, its scope or both, and users keep their stored value. All 26 tests pass, and I ran them once more after the last commit.\n\n- **Branch**: `pipeline/setting-migration`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-6/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-6/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> An app can now change the key of a setting, its scope or both, and its users keep their stored value.\n>\n> - **Declaring former locations**: `SettingsService.Setting` takes the new parameter `formerly`, an array of `StorageKey` ordered from the most recent to the oldest. `StorageKey` got a public initializer for it.\n> - **Lookup**: `get(_:)`, the publisher and `Value` use the first location that holds data, starting with the current one, then the default. Data that cannot be decoded ends the lookup with the default.\n> - **No copying**: A former value is looked up on every read and never copied or deleted. `set(_:to:)` writes only to the current location. A value of another device that arrives late from iCloud at the current location therefore wins over a former one, and a device that is not updated keeps its value.\n> - **Publishers**: They are stored by all locations of a setting. A write or a change from iCloud triggers each publisher with an affected location, also a former one.\n> - **Existing settings**: A setting without a former location behaves as before. Tests of this behavior were written first and passed unchanged after the change.\n> - **Tests**: The package got its first test target, which covers the existing and the new behavior. The idea \"Tests\" is therefore removed from `ideas.md`.\n> - **Documentation**: `README.md` has the new section \"Change the key or scope\" with the limits. The most important one is that a former location, and its store, has to stay permanently: removing it resets the setting for every user who has not set it since the location changed.\n> - **New ideas**: `ideas.md` has two new entries under `## Unreviewed`, for problems that exist without this change: \"Environment default\" (the build warning) and \"Thread safety\" (`SettingsService` has no synchronization).\n>\n> The package and the demo project build for the iOS Simulator with only the existing warning in `Environment.swift`. The demo project was built without its asset catalog, which the sandbox of the run could not process.\n\n## For you to check and decide\n\n- **Open findings of the Handover**: none. No finding of the other stages is open either.\n- **iCloud sync**: the tests only simulate a change from iCloud. `4-handover.md` lists the steps to check it with two devices.\n- **Learning**: the Execution stage first left the whole demo build to you, although it works without the asset catalog. A sentence in `## Approach` of `snap/agents/workflow/pipeline/stages/3-execution.md` could ask to run the part of a check that the environment allows before leaving it to the user. It happened once in this run.\n- **SNAP import**: the setup of the worktree reported that the import of the SNAP layers is not approved, so a new session there would have the skills without the instructions. I told each subagent to read the instructions directly. To fix it, run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.55 USD (7%) | 2m 34s | 3 | 1 | 0 | 0 |\n| Plan | 2.13 USD (27%) | 6m 49s | 8 | 2 (limit) | 3 | 2 (Bash) |\n| Execution | 3.12 USD (40%) | 10m 47s | 9 | 3 | 3 | 5 (Bash) |\n| Handover | 0.68 USD (9%) | 2m 22s | 3 | 1 | 0 | 0 |\n| Main session | 1.32 USD (17%) | – | – | – | – | 0 |\n| **Total** | 7.80 USD (100%) | 24m 48s | 23 | 7 | 6 | 7 (Bash) |\n\n- The Plan stage stopped at its limit of two iterations. Its last fix was checked, but no third full review followed.\n- Every step ran with the model and effort it was supposed to: Sonnet for Task and Handover, Opus for Plan and Execution, all at medium effort.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 8.433430599999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 258,
+      "outputTokens": 100403,
+      "cacheReadInputTokens": 8708914,
+      "cacheCreationInputTokens": 627710,
+      "webSearchRequests": 0,
+      "costUSD": 7.206284799999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 29851,
+      "cacheCreationEphemeral5mInputTokens": 522090,
+      "cacheCreationEphemeral1hInputTokens": 105620,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 56,
+      "outputTokens": 38051,
+      "cacheReadInputTokens": 1389713,
+      "cacheCreationInputTokens": 283021,
+      "webSearchRequests": 0,
+      "costUSD": 1.2271458000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26337,
+      "cacheCreationEphemeral5mInputTokens": 283021,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

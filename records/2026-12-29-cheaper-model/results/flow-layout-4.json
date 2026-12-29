@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always starts at the top edge, whatever its width, so the content no longer extends beyond the bottom. The run is complete up to the handover, and nothing is merged or pushed.\n\n- **Branch**: `pipeline/flow-layout-first-item`, started from `4f9c819`\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item`\n\n## Summary\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-4/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md):\n\n> `StyleFlowLayout` now places its first item at the top edge, whatever its width. Before, a first item that left less than the horizontal spacing free was placed lower by the vertical spacing:\n>\n> - If the item fit into the width, the content extended beyond the bottom of the layout.\n> - If the item was wider than the layout, the reported height included the offset, which left a gap at the top.\n>\n> The cause was that the first item could start a new line, in `sizeThatFits` and in `placeSubviews` under conditions that differed. Both methods now use one internal function, `arrangement(for:proposedWidth:spacingH:spacingV:)`. In it the first item never starts a new line, which fixes its position. Sharing the function makes the reported height and the placement break the lines at the same items. For every later item, the function uses the condition `sizeThatFits` used before, so the other line breaks and the spacing between items stay as they are. The public API is unchanged.\n>\n> - New tests in `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` cover the function. `Package.swift` adds `SnapStyleViews` to the test target for them.\n> - The tests do not reach `sizeThatFits` and `placeSubviews`, which were checked by reading the code.\n> - The doc comment of `StyleFlowLayout` now states two limits that stay, each recorded as an idea in `ideas.md`: \"Flow layout without a proposed width\" and \"Flow layout with an item wider than it\".\n\n- **Correction to the summary**: placement can change for later items too. The old `placeSubviews` counted the horizontal spacing twice when it checked whether an item fits. An item that nearly fills the line can now stay on it, where it used to be placed on the next one. This matches the height the layout already reported.\n- **Verification**: `swift test` passes with 86 tests, and the `SnapStyle` scheme builds for the iOS Simulator. The previews and the demo app were not looked at.\n\n## Open points\n\n- **Findings of the Handover stage**: none are open. All 7 findings of the run were fixed.\n- **Learnings**: none recorded.\n- **New ideas**: three are in `docs/todo/ideas.md` under `## Unreviewed`. They are the two limits above and build warnings in `Sources/4-View` that this change did not cause.\n- **SNAP import**: the setup of the worktree reported that the import of the instructions is not approved there. A session started in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow it.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.45 USD (10%) | 1m 33s | 5 | 1 (limit) | 1 | 0 |\n| Plan | 0.97 USD (22%) | 5m 16s | 6 | 2 | 2 | 2 (Bash) |\n| Execution | 1.22 USD (27%) | 9m 19s | 6 | 2 | 2 | 0 |\n| Handover | 0.59 USD (13%) | 1m 59s | 5 | 1 (limit) | 2 | 0 |\n| Main session | 1.25 USD (28%) | – | – | – | – | 0 |\n| **Total** | 4.49 USD (100%) | 20m 04s | 22 | 6 | 7 | 2 (Bash) |\n\nEvery step ran with the model and effort it was supposed to: Sonnet at medium.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 5.077870600000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 92,
+      "outputTokens": 19486,
+      "cacheReadInputTokens": 3215502,
+      "cacheCreationInputTokens": 100987,
+      "webSearchRequests": 0,
+      "costUSD": 1.8410844,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 180,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 100987,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 236,
+      "outputTokens": 94178,
+      "cacheReadInputTokens": 6318317,
+      "cacheCreationInputTokens": 665081,
+      "webSearchRequests": 0,
+      "costUSD": 3.2367861999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49247,
+      "cacheCreationEphemeral5mInputTokens": 665081,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

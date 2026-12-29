@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished on its own branch: `Dependencies.withOverride` overrides a dependency while a closure runs, then restores the container to how it was. I ran the tests again after the last commit. All 28 pass on macOS with `xcodebuild`. The iOS Simulator build succeeded during the run, but no tests ran there.\n\n- **Branch**: `pipeline/scoped-override`, five commits from `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-8/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover document**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\nFrom `4-handover.md`:\n\n> A test or a preview can override a dependency for the duration of a closure with the new `Dependencies.withOverride`. Afterwards the overrides and cached instances are those from before, so the override does not affect what runs next and no `reset()` or `@testable import` is needed to remove it.\n>\n> - **API**: `withOverride(_:with:perform:)` and `withOverride(_:onMainActor:perform:)`, each with a synchronous and an asynchronous closure. `perform` can throw and return a value. The asynchronous variants run it in the isolation of the caller. All variants trap outside previews and tests, as `override(_:with:)` does.\n> - **Restoring**: starting a scoped override, called a scope below, takes a snapshot of the cached instances and overrides, sets the override and clears all cached instances. Ending the scope restores the snapshot, which also undoes an override or a reset made inside the closure. When the last of several active scopes ends, the state from before the first one is restored, so overlapping scopes leave no override behind.\n> - **Builds in flight**: the start and the end of a scope bump `overrideVersion`, so an instance being built at either point is not cached.\n> - **Release**: what the end of a scope replaces is released outside the lock, so a `deinit` that resolves a dependency does not crash there.\n> - **Existing functions**: they behave as before. The context check and the wrapper of an `onMainActor:` factory moved into functions shared with the new variants.\n> - **Limits**: stated in the doc comments and in `## Limitations` of `README.md`. Among them, everything in the process sees the override, only what resolves while the closure runs sees it, instances first built inside are not kept and a dependency factory must not call it.\n> - **Documentation**: `README.md` also shows the usage and states that `swift test` runs in the `.live` context. Three ideas are added under `## Unreviewed` in `ideas.md`: \"Override inside a factory\", \"Test detection under swift test\" and \"Deinit that resolves a dependency\".\n> - **Verification**: as recorded in `3-execution.md`, both platforms build and the tests pass with `xcodebuild`.\n\n## Worth knowing before you merge\n\n- **Previews**: the override covers only what resolves while the closure runs. A `.lazy` dependency that a view reads later does not see it, so previews that need that keep using `override` or `overrideResettingAll`.\n- **Parallel tests**: everything in the process sees the override while the closure runs, including tests running at the same time.\n- **`swift test`**: it crashes with \"Override is not allowed!\", because the package detects that run as `.live`. The check behind this was there before the change. Use Xcode or `xcodebuild`.\n\nThe handover's `## Decisions to check` lists all the decisions made without you.\n\n## Findings and learnings\n\nThere are no open findings. The reviews found 10 problems, all fixed. The handover records no learnings.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.62 USD (9%) | 2m 33s | 5 | 1 (limit) | 2 | 2 (Bash) |\n| Plan | 1.51 USD (21%) | 7m 48s | 8 | 2 (limit) | 2 | 2 (Bash) |\n| Execution | 2.33 USD (32%) | 13m 10s | 9 | 3 | 5 | 11 (Bash) |\n| Handover | 0.68 USD (9%) | 2m 00s | 5 | 1 (limit) | 1 | 0 |\n| Main session | 2.04 USD (28%) | – | – | – | – | 0 |\n| **Total** | 7.17 USD (100%) | 27m 54s | 27 | 7 | 10 | 15 (Bash) |\n\n- **Model and effort**: every subagent step ran on Sonnet at medium effort, as configured.\n- **Setup warning**: the worktree setup reported that the import of the SNAP instructions is not approved there. A session started in that worktree has the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is your own review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.913492700000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 130,
+      "outputTokens": 23393,
+      "cacheReadInputTokens": 6145501,
+      "cacheCreationInputTokens": 135803,
+      "webSearchRequests": 0,
+      "costUSD": 2.7839042000000016,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 298,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 135803,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 350,
+      "outputTokens": 168677,
+      "cacheReadInputTokens": 11782810,
+      "cacheCreationInputTokens": 905535,
+      "webSearchRequests": 0,
+      "costUSD": 5.129588500000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 93648,
+      "cacheCreationEphemeral5mInputTokens": 905535,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

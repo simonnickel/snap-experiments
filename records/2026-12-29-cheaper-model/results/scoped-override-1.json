@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The scoped override is finished on its branch and ready for you to review. All 34 tests pass on macOS in my own run. The reviews left no open findings, but the fix for the last finding on the task document wasn't reviewed again.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-1/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Handover**: `docs/todo/done/scoped-override/4-handover.md` in the worktree\n\n## Summary\n\nThis is the text of `## Summary` in the handover:\n\n> `Dependencies.withOverride(_:with:operation:)` overrides a dependency while a closure runs. A variant with `onMainActor:` takes a factory for a `@MainActor` type. Both exist for synchronous and asynchronous closures, and pass on the result or the error of the closure. When the closure ends, only this override is removed.\n>\n> How the container reaches this, in `Dependencies+Container.swift`:\n>\n> - **Layers**: the overrides of a key path form a list, and the last one applies. A scoped override adds a layer, which shadows the instance cached before. The end of the closure removes that layer, so scopes can be nested, overlap and end in any order.\n> - **Tracking**: each cached instance knows the scoped overrides whose value it got while it was built, directly or through another dependency. The end of a closure discards exactly these instances. Any other dependency first built in the closure stays cached, such as a mock that is checked after it.\n> - **Commit**: a running build is discarded and the dependency is resolved again in these cases:\n>   - A call to `override` or `overrideResettingAll` for any dependency, or a reset, happened meanwhile. This is as before.\n>   - A scoped override of the same key path began or ended meanwhile.\n>   - A scoped override whose value the build got has ended.\n> - **Reset**: `reset()` clears the instances and the overrides in one locked change instead of two. It also removes running scoped overrides.\n>\n> `override` and `overrideResettingAll` work as before and also replace a running scoped override of the same dependency.\n>\n> `README.md` and the doc comments describe when to use which override and the limitations. The main ones are that everything that resolves from the container sees the override, so tests still run serialized, and that a value stored outside of a build is kept after the closure. They also state an existing limitation found on the way: `override`, `overrideResettingAll` and `reset()` crash when they discard the last reference to an instance that resolves a dependency in its `deinit`. It is not fixed here and recorded as the idea \"Release discarded instances outside the lock\" in `docs/todo/ideas.md`.\n>\n> All 34 tests pass on macOS, and the package builds for iOS and macOS without compiler warnings.\n\nThe handover also lists the decisions to check. Three deviate from the earlier documents:\n- A dependency that a factory resolves outside its task isn't tracked.\n- An instance built by a factory that itself uses a scoped override keeps the overridden value.\n- A reset leaves the ids of running scopes in place until their closures end.\n\n## Learnings to decide\n\n1. **Running the tests**: a plain `swift test` crashes with \"Override is not allowed!\". It passes with `XCTestConfigurationFilePath` set, and the check that causes this was there before the change. The proposal is to document it in the package's `AGENTS.md`.\n2. **Checks in a plan**: the plan's author could name, for each part of the approach, the check that fails without it. Three plan findings were gaps of this kind, and Execution found two more. The proposal is to add this to `## Approach` of `snap/agents/workflow/pipeline/stages/2-plan.md`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 1.29 USD (12%) | 3m 28s | 6 | 1 (limit, unreviewed) | 5 | 0 |\n| Plan | 2.91 USD (26%) | 10m 30s | 8 | 2 (limit) | 8 | 2 (Bash) |\n| Execution | 4.10 USD (37%) | 21m 54s | 6 | 2 | 3 | 1 (Bash) |\n| Handover | 1.41 USD (13%) | 2m 23s | 5 | 1 (limit) | 1 | 3 (Bash) |\n| Main session | 1.45 USD (13%) | – | – | – | – | 0 |\n| **Total** | 11.16 USD (100%) | 40m 26s | 25 | 6 | 17 | 6 (Bash) |\n\nNo model or effort was configured, so every step ran with those of the session (Opus 5.6, medium).\n\nThe worktree setup reported that the import of the SNAP instructions isn't approved there. A new session in that worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 11.743209799999995,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 332,
+      "outputTokens": 170150,
+      "cacheReadInputTokens": 11300544,
+      "cacheCreationInputTokens": 1151998,
+      "webSearchRequests": 0,
+      "costUSD": 11.743209799999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 72599,
+      "cacheCreationEphemeral5mInputTokens": 1045737,
+      "cacheCreationEphemeral1hInputTokens": 106261,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

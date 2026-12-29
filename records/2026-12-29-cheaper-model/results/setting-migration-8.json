@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished. A setting can now change its key, its scope or both, and users keep their stored value. I ran the tests again on the final branch and all 20 pass. Nothing was tried against real iCloud: remote changes are only simulated by posting the notification.\n\n- **Branch**: `pipeline/setting-migration`, starting from `ce7175c`, with five commits. It is not merged or pushed.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-8/snap-settings-service/.worktrees/pipeline/setting-migration`\n\n## Summary\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/setting-migration-8/snap-settings-service/.worktrees/pipeline/setting-migration/docs/todo/done/setting-migration/4-handover.md):\n\n> - A setting can state its former locations, so an update that changes its key, its scope or both keeps the stored value. They are passed as `formerKeys` to `Setting`, a list of `StorageKey` ordered from the most recent to the oldest, and `StorageKey` has a public initializer for it. A `SettingsStore` needs no change, and the app needs no migration call.\n> - `get` resolves the locations on every read. Data at the current location wins, and reads as the default if it cannot be decoded. Without data there, the first former location with a store and data that decodes applies, otherwise the default. An unusable former value is logged and skipped.\n> - The service never copies a former value to the current location or removes it. So a value that arrives from iCloud later still applies, and a former location has to stay stated.\n> - Publishers no longer carry data. They are signaled and then read the setting with `get`, so the publisher and `Value` give the same value. This also affects settings without former locations:\n>   - A new subscriber gets the stored value even if it was changed without the service.\n>   - Each subscriber reads the stores for each value.\n>   - A publisher keeps its service alive.\n> - A change of any location of a setting updates its publisher: a `set` of that key, and a remote change for a location in `.ubiquitous`.\n> - Two cases behave differently for a setting with former locations than for one without. A `set` whose value cannot be encoded leaves the stored value unchanged instead of removing it. A `set` without a store for the current location signals the publishers, so a `Value` returns to what `get` gives.\n> - The README describes how to move a setting and its limitations. An app version with the old definition does not see changes made at the new location, and the value type cannot change.\n> - The package has a new test target with 20 passing tests. They use in-memory stores, and a remote change is simulated by posting its notification, so nothing was tried against iCloud. The package builds for iOS and the demo project builds without changes, as `3-execution.md` records.\n> - In `ideas.md`, the idea \"Tests\" is narrowed to the coverage that is still missing, and \"Environment warning\" is added under `## Unreviewed` for a build warning that exists without this change.\n\n## Open findings\nNone are open in any stage. The Task stage stopped at its limit of one iteration, so the fix for its last finding (2.1) had no review of its own.\n\n## Learning for you to decide\n- **Asset catalogs in a sandboxed worktree**: `actool` failed with \"Operation not permitted\" on the demo project in the worktree, but the same files built from a copy in the temporary folder. The cause is unknown and it was seen only in this run. The handover suggests noting it in `snap/docs/todo/claude-permissions/todo.md`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.68 USD (11%) | 3m 15s | 6 | 1 (limit, unreviewed) | 3 | 1 (Bash) |\n| Plan | 1.19 USD (19%) | 6m 10s | 8 | 2 (limit) | 3 | 1 (Bash) |\n| Execution | 2.28 USD (36%) | 14m 34s | 9 | 3 | 3 | 1 (Bash) |\n| Handover | 0.64 USD (10%) | 1m 52s | 3 | 1 | 0 | 1 (Bash) |\n| Main session | 1.56 USD (25%) | – | – | – | – | 0 |\n| **Total** | 6.36 USD (100%) | 28m 14s | 26 | 7 | 9 | 4 (Bash) |\n\nEvery subagent step ran on the configured Sonnet at medium effort.\n\nThe worktree setup also reported that the import of the SNAP instruction layers is not approved for this folder. A session started there would have the skills without the instructions until you run `/snap-setup-project` and allow the import.\n\nOptional next step: do the User Review with `/snap-pipeline-5-user-review setting-migration`.",
+  "permission_denials": [],
+  "total_cost_usd": 6.894715800000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 104,
+      "outputTokens": 20884,
+      "cacheReadInputTokens": 3947149,
+      "cacheCreationInputTokens": 111677,
+      "webSearchRequests": 0,
+      "costUSD": 2.1009417999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 272,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 111677,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 308,
+      "outputTokens": 154062,
+      "cacheReadInputTokens": 10330130,
+      "cacheCreationInputTokens": 887810,
+      "webSearchRequests": 0,
+      "costUSD": 4.793774000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 93125,
+      "cacheCreationEphemeral5mInputTokens": 887810,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

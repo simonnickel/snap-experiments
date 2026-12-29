@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The first item of `StyleFlowLayout` now always starts at the top edge, and the reported height matches the lines the layout places. The run finished all stages up to the handover. According to the handover, all 85 tests pass on macOS and on an iOS simulator. I did not run them again myself.\n\n- **Branch**: `pipeline/flow-layout-first-item`, 5 commits, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md)\n\n## Summary of the handover\n\n> The first item of `StyleFlowLayout` now always starts at the top edge, and the reported height matches the lines the layout places.\n>\n> - **Cause**: `sizeThatFits` and `placeSubviews` each decided on their own when a line ends. Both could move the first item to a new line, which added the vertical spacing above it. The layout then showed empty space above the content or, where the two methods disagreed, content beyond its bottom edge.\n> - **Fix**: Both methods in `Sources/5-Views/Container/StyleFlowLayout.swift` now use one private calculation, `arrangement(of:proposedWidth:)`. It never starts a new line for the first item. The public API is unchanged.\n> - **Effect on later items**: They keep their position relative to the first item, with one exception. When items fill the proposed width up to a rounding error, the two methods could disagree about a line break. Such an item now moves up or down to the line that the reported size already assumed, as measured in [line-break-rounding.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/line-break-rounding.md).\n> - **Unchanged**: The reported width stays the same, and without a proposed width each item keeps its own line.\n> - **Documentation**: The doc comment of `StyleFlowLayout` states the limits: items wider than the layout, a missing proposed width and line breaks caused by rounding.\n> - **Tests**: The new `StyleFlowLayoutTests` render the layout and check positions and reported size. They cover the four cases of the task, lines of different heights and the rounding. `SnapStyleTests` depends on `SnapStyleViews` for them. All 85 tests of the package pass on macOS and on an iOS simulator.\n>\n> The idea \"Ideal width of `StyleFlowLayout`\" was added to [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-2/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/ideas.md), since placing all items on a single line without a proposed width is not part of this item.\n\n## Open points\n\n- **Open findings of the handover**: none\n- **Learnings**: none recorded\n- **Worktree setup**: it reported that the import of the SNAP instructions is not approved there. A session started in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.99 USD (13%) | 2m 19s | 5 | 1 (limit) | 1 | 1 (Bash) |\n| Plan | 2.52 USD (35%) | 11m 32s | 7 | 2 | 2 | 6 (Bash) |\n| Execution | 1.40 USD (19%) | 6m 57s | 3 | 1 | 0 | 1 (Bash) |\n| Handover | 1.17 USD (16%) | 1m 45s | 5 | 1 (limit) | 1 | 2 (Bash) |\n| Main session | 1.23 USD (17%) | – | – | – | – | 0 |\n| **Total** | 7.31 USD (100%) | 24m 13s | 20 | 5 | 4 | 10 (Bash) |\n\nNo model or effort was configured for any step. All steps ran with those of the main session, `claude-opus-5-6` at medium effort.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.859984999999998,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 306,
+      "outputTokens": 97452,
+      "cacheReadInputTokens": 9448580,
+      "cacheCreationInputTokens": 741514,
+      "webSearchRequests": 0,
+      "costUSD": 7.859984999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22812,
+      "cacheCreationEphemeral5mInputTokens": 637369,
+      "cacheCreationEphemeral1hInputTokens": 104145,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

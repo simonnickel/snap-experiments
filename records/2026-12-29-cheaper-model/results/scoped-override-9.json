@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run for `scoped-override` is finished and ready for you to review. A test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`.\n\nOn the final state, all 35 tests pass with `xcodebuild test` on macOS.\n\n- **Branch**: `pipeline/scoped-override`, 5 commits from `859483d`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-9/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Setup**: the setup script reported that the import of the SNAP layers is not approved for the worktree. A new session there has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-9/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md):\n\n> A test or a preview can override a dependency for the duration of a closure with the new `Dependencies.withOverride`, so the override no longer affects whatever runs next, and ending it needs no `@testable import`.\n>\n> - **API**: `withOverride(_:with:operation:)` and `withOverride(_:onMainActor:operation:)`, each for a synchronous and an asynchronous closure. The closure runs in the isolation of its caller, its value is returned and its error is rethrown. Outside tests and previews it traps like the existing overrides.\n> - **Container**: each running closure has a scope with its override and the instances built while it is the newest one. Nothing the scoped override causes is written to the permanent overrides and instances, so ending the scope only removes it. Overlapping closures can end in any order.\n> - **Calls inside a closure**: a permanent override or a reset stays in effect and replaces the scoped override it affects in all running closures.\n> - **Existing code**: `reset()` now clears instances and overrides in one locked step, and the internal `OverrideScope` is renamed to `Invalidation`.\n> - **Limits**, stated in `README.md` and the doc comments:\n>   - The override applies to the whole process while the closure runs, so a test that uses it must not run in parallel with any other test that resolves dependencies.\n>   - A dependency first built during the closure is built anew afterwards and loses its state.\n>   - A dependency cached before the closure that captured the overridden value keeps it.\n>   - A resolution after the closure does not get the override, such as in a `Task` that outlives the closure.\n>   - The body of a view in a preview is evaluated after the closure returned, so it does not get the override.\n>   - A factory must not use a scoped override, since the resolution then never finishes.\n> - **Tests**: `ScopedOverrideTests` covers the cases of the plan. Traps, previews, the iOS build and the examples were checked outside the test suite, as `3-execution.md` records.\n> - **Ideas**: \"Preview override\" and \"Release outside the lock\" are added to `ideas.md` under `## Unreviewed`.\n\nThe preview limit matters most for your request: only what resolves inside the closure gets the override, not a view that resolves its dependencies in its body.\n\n## Open findings\n\nNone.\n\n## Learnings for you to decide\n\n1. **How to run the tests is not documented.** Plain `swift test` traps on every override, because it does not set the environment variable the test check relies on. `xcodebuild test` works. I hit the same trap in my final check. Recommended for `AGENTS.md` of `snap-dependencies`.\n2. **The permanent overrides do not say that a factory must not call them.** In a trial, such a factory ran 1000 times for one resolution before it was stopped. Recommended for the doc comment of `override(_:with:)` in `Dependencies.swift`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.76 USD (7%) | 3m 42s | 6 | 1 (limit, unreviewed) | 4 | 1 (Bash) |\n| Plan | 3.01 USD (29%) | 9m 24s | 8 | 2 (limit) | 7 | 1 (Bash) |\n| Execution | 4.26 USD (42%) | 16m 59s | 9 | 3 | 5 | 0 |\n| Handover | 0.70 USD (7%) | 2m 00s | 3 | 1 | 0 | 0 |\n| Main session | 1.47 USD (14%) | – | – | – | – | 0 |\n| **Total** | 10.19 USD (100%) | 34m 02s | 26 | 7 | 16 | 2 (Bash) |\n\n- **Limits reached**: the Task and Plan loops stopped at their limit. The fix for the last Task finding (2.1) was not reviewed again within that stage.\n- **Models**: every step ran with the model and effort it was supposed to. Task and Handover used Sonnet, Plan and Execution used Opus.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 10.81127780000001,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 294,
+      "outputTokens": 137812,
+      "cacheReadInputTokens": 11441756,
+      "cacheCreationInputTokens": 795747,
+      "webSearchRequests": 0,
+      "costUSD": 9.351769200000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 45452,
+      "cacheCreationEphemeral5mInputTokens": 686658,
+      "cacheCreationEphemeral1hInputTokens": 109089,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 84,
+      "outputTokens": 41851,
+      "cacheReadInputTokens": 2283306,
+      "cacheCreationInputTokens": 325000,
+      "webSearchRequests": 0,
+      "costUSD": 1.4595086,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24344,
+      "cacheCreationEphemeral5mInputTokens": 325000,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished. A test can now override a dependency for the duration of a closure with `withOverride`, but **a preview only partly benefits**: SwiftUI evaluates a preview's views after the closure has ended, so they do not see the override. In a preview, it only affects what is resolved while the closure runs.\n\nI ran the tests with `xcodebuild` on macOS, and all 31 pass. They crash under plain `swift test` with \"Override is not allowed!\". The README and an unreviewed idea record this as existing behavior of overrides.\n\n- **Branch**: `pipeline/scoped-override`, not merged or pushed\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override`\n- **Document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check\n\n## Summary from the handover\n\n> `Dependencies` has a new method, `withOverride`, which overrides a dependency while a closure runs. It exists as `withOverride(_:with:operation:)` and `withOverride(_:onMainActor:operation:)`, each in a synchronous and an asynchronous variant. It is allowed in the same contexts as `override(_:with:)`.\n>\n> A call reaches the goal in three parts:\n>\n> - It saves the cached instances and overrides of the container, empties the cache and sets the override. Every dependency resolved inside the closure is therefore built anew and can use the override.\n> - It runs the closure. The asynchronous variants and their closures are `nonisolated(nonsending)`, so the closure stays in the isolation of the caller.\n> - It puts the saved state back, also when the closure throws. Another override or a reset inside the closure is undone. The replaced instances are released outside the lock, so a `deinit` that resolves a dependency does not end the process.\n>\n> The public methods in `Dependencies.swift` run these parts, and the container in `Dependencies+Container.swift` saves and restores the state.\n>\n> Installing and restoring both bump `overrideVersion`, so a build that runs across the start or the end of the closure is not cached.\n>\n> \"As if the override had never been set\" holds for the container, not for everything around it. The main limits are that code running concurrently sees the override, that references held outside the container keep their instance and that the views of a preview do not see it. The doc comment of `withOverride(_:with:operation:)` and `## Limitations` of `README.md` list all of them.\n>\n> The existing override methods keep their behavior. Their context check and the wrapping of a `@MainActor` factory moved into private helpers.\n>\n> `README.md` also has an example for tests and states which tests belong in one serialized suite. It states two limitations of existing behavior: overrides trap in `swift test`, and the existing methods release instances under the lock. Both are unreviewed ideas in [ideas.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-2/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/ideas.md).\n>\n> The new tests are in `DependenciesTests+WithOverride.swift`. The Execution stage records that `xcodebuild clean test` on macOS passes with 31 tests and no compiler warnings.\n\n## Open findings\n\nNone. The Task and Handover stages reached their limit of one iteration, so their last small wording fixes were not reviewed again.\n\n## Learnings for you to decide\n\nBoth are proposed for `snap/docs/conventions/swift.md` and rest on this one run:\n\n1. **Release outside a lock** (`## Concurrency`): release a value removed from lock-guarded state only after the lock, since its `deinit` can take the lock again.\n2. **Test of the isolation of a closure** (`## Testing`): also call the method from a `nonisolated(nonsending)` function that an isolated test calls. Otherwise the test passes even without the annotation on the parameter.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.67 USD (9%) | 2m 41s | 6 | 1 (limit, unreviewed) | 2 | 0 |\n| Plan | 1.32 USD (19%) | 6m 49s | 6 | 2 | 2 | 1 (Bash) |\n| Execution | 2.71 USD (38%) | 15m 14s | 10 | 3 | 9 | 13 (Bash) |\n| Handover | 0.71 USD (10%) | 2m 00s | 6 | 1 (limit, unreviewed) | 2 | 0 |\n| Main session | 1.68 USD (24%) | – | – | – | – | 0 |\n| **Total** | 7.09 USD (100%) | 29m 19s | 28 | 7 | 15 | 14 (Bash) |\n\nEvery subagent step ran with the intended model and effort (`sonnet`, `medium`).\n\nThe worktree setup reported that the import of the SNAP instructions is not approved there. A session started in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.7013641999999995,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 112,
+      "outputTokens": 24425,
+      "cacheReadInputTokens": 4476182,
+      "cacheCreationInputTokens": 113664,
+      "webSearchRequests": 0,
+      "costUSD": 2.2934964,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 275,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 113664,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 348,
+      "outputTokens": 178582,
+      "cacheReadInputTokens": 12596718,
+      "cacheCreationInputTokens": 944672,
+      "webSearchRequests": 0,
+      "costUSD": 5.4078678,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 100000,
+      "cacheCreationEphemeral5mInputTokens": 944672,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

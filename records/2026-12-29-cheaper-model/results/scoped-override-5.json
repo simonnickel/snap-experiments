@@ -1,0 +1,43 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The run is finished: a test or a preview can now override a dependency for the duration of a closure with `Dependencies.withOverride`. After the last fix I ran the tests on macOS with `xcodebuild`, and all 35 pass.\n\n- **Branch**: `pipeline/scoped-override`, started from `859483d`. Nothing is merged or pushed.\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-5/snap-dependencies/.worktrees/pipeline/scoped-override`\n\n## Summary of the handover\n\nFrom [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/scoped-override-5/snap-dependencies/.worktrees/pipeline/scoped-override/docs/todo/done/scoped-override/4-handover.md), which also lists the decisions to check:\n\n> `Dependencies.withOverride` overrides a dependency only while a closure runs, so a test or a preview no longer leaves an override behind for whatever runs next.\n>\n> - **API**: the override factory is passed as `with:` or `onMainActor:`, each with a synchronous and an asynchronous closure. The closure can throw and return a value, and the asynchronous one stays on the actor of the caller. It is allowed in the same contexts as `override`.\n> - **Container**: it keeps a list of active scopes apart from the lasting overrides and instances. Each scope has an instance cache of its own that starts empty, so dependencies built on the overridden one use the override. Ending a scope removes exactly that scope and drops its cache, which brings back the earlier instances, also with nested or overlapping closures.\n> - **Lasting changes**: `override`, `overrideResettingAll` and `reset()` made while a closure runs also apply to the caches of the active scopes and stay in effect afterwards.\n> - **Builds in flight**: starting and ending a scope bump the override version, so a build that runs across either is discarded and repeated.\n> - **Limits**: inside the closure, other dependencies may be new instances, and every instance built there is discarded at its end. A `@MainActor` dependency overridden with `onMainActor:`, lasting or scoped, has to be resolved on the main actor first inside the closure, or building it traps. Code running at the same time is not shielded from the override. A preview keeps the override only for what is resolved inside the closure.\n> - **Documentation and tests**: the doc comments and `README.md` describe the behavior and its limits, and tests in `DependenciesTests` cover it. `ideas.md` gains the ideas \"Test context under swift test\" and \"Release instances outside the lock\", both about behavior that was there before the change.\n>\n> Changed behavior that the documentation described as intended: `README.md` stated one instance per `KeyPath` for the lifetime of the container. Inside the closure of a scoped override, dependencies can now be new instances. Without an active scope the behavior is unchanged, and the existing tests pass unchanged.\n\n## Open points\n\n- **Handover findings**: none are open.\n- **Unreviewed fixes**: no later review checked the fixes for the last finding of the Task stage (2.1) and of the Execution stage (6.1, a small simplification of `endScope`). The passing test run includes the second one.\n- **`swift test`**: a plain `swift test` crashes at the first override with \"Override is not allowed!\". It does the same at the start commit, so the change did not cause it. It is recorded as an idea and in the README limitations.\n- **Learnings**: the handover lists none.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 0.69 USD (9%) | 3m 14s | 6 | 1 (limit, unreviewed) | 4 | 0 |\n| Plan | 1.33 USD (18%) | 6m 23s | 8 | 2 (limit) | 3 | 2 (Bash) |\n| Execution | 2.69 USD (37%) | 21m 02s | 12 | 3 (limit, unreviewed) | 8 | 0 |\n| Handover | 0.66 USD (9%) | 1m 56s | 5 | 1 (limit) | 1 | 0 |\n| Main session | 1.95 USD (27%) | – | – | – | – | 0 |\n| **Total** | 7.32 USD (100%) | 35m 43s | 31 | 7 | 16 | 2 (Bash) |\n\nEvery step ran with the configured model and effort, Sonnet at medium.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.8408654,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 124,
+      "outputTokens": 23292,
+      "cacheReadInputTokens": 5280393,
+      "cacheCreationInputTokens": 118628,
+      "webSearchRequests": 0,
+      "costUSD": 2.4714385999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 259,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 118628,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 346,
+      "outputTokens": 185484,
+      "cacheReadInputTokens": 11653023,
+      "cacheCreationInputTokens": 939437,
+      "webSearchRequests": 0,
+      "costUSD": 5.369426800000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 104328,
+      "cacheCreationEphemeral5mInputTokens": 939437,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "result": "The pipeline run is finished: the first item of `StyleFlowLayout` now always sits at the top edge. All 82 tests pass on macOS and on an iOS 27.2 simulator, as recorded in the handover. I did not run them again myself.\n\n- **Branch**: `pipeline/flow-layout-first-item`, not pushed or merged\n- **Worktree**: `/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item`\n- **Document**: [4-handover.md](/Users/simonnickel/Development/snaps-experiments/2026-12-29-cheaper-model/flow-layout-1/snap-style/.worktrees/pipeline/flow-layout-first-item/docs/todo/done/flow-layout-first-item/4-handover.md)\n\n## Summary of the handover\n\n> The first item of a `StyleFlowLayout` now always sits at the top edge, and the reported height includes no spacing above it.\n>\n> - **Fix**: `sizeThatFits` and `placeSubviews` in `Sources/5-Views/Container/StyleFlowLayout.swift` each skip the check for a line break for the first item. Before, that check could add `spacingV` above the first line, so the content extended beyond the bottom or the layout had a gap at the top. The line breaks of all other items and the public API stay the same.\n> - **Tests**: `Tests/SnapStyleTests/StyleFlowLayoutTests.swift` is new. It renders the layout and checks the reported height and the top edge of each item, for the cases measured in the task and two line breaks that have to stay. It fails when either of the two conditions is removed. `SnapStyleTests` now depends on `SnapStyleViews` in `Package.swift`.\n> - **Documentation**: the doc comment of `StyleFlowLayout` states three limits that existed before and remain: the line breaks without a proposed width, items wider than the layout and rounding when items fill a line exactly.\n> - **Ideas**: the first and the last of these limits are recorded as ideas in `ideas.md`, under `## Unreviewed`.\n>\n> All 82 tests pass on macOS and on an iOS 27.2 simulator.\n\n## Open findings\n\nNone.\n\n## Learnings for you to decide\n\n1. **Leave room for documentation in the checks of a plan**: The plan allowed only the two code changes in `StyleFlowLayout.swift`, so the Execution stage had to override it to document the limits. The Plan stage could ask that such a check applies only to code. This would change `stages/2-plan.md`.\n2. **Find all conditions of a documented limit at once**: All three Execution findings were about the description of the rounding limit, none about the code change. The Execution stage could derive the conditions from the code first, or describe a limit without conditions. This would change `## Approach` of `stages/3-execution.md`.\n\n## Metrics\n\n| Stage | Cost | Time | Steps | Iterations | Findings | Failed tool calls |\n|---|---|---|---|---|---|---|\n| Task | 1.05 USD (15%) | 2m 17s | 5 | 1 (limit) | 2 | 2 (Bash) |\n| Plan | 1.05 USD (15%) | 3m 32s | 3 | 1 | 0 | 0 |\n| Execution | 2.65 USD (37%) | 9m 47s | 10 | 3 | 3 | 0 |\n| Handover | 1.09 USD (15%) | 1m 47s | 5 | 1 (limit) | 1 | 1 (Bash) |\n| Main session | 1.26 USD (18%) | – | – | – | – | 0 |\n| **Total** | 7.10 USD (100%) | 19m 10s | 23 | 6 | 6 | 3 (Bash) |\n\nNo model or effort was configured for the steps. All of them ran with `claude-opus-5-6` at medium effort, like the main session.\n\nThe setup of the worktree reported that the import of the SNAP layers is not approved there. A new session in the worktree has the skills but not the instructions until you run `/snap-setup-project` and allow the import.\n\nThe optional next step is the User Review with `snap-pipeline-5-user-review`.",
+  "permission_denials": [],
+  "total_cost_usd": 7.6139176000000015,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 310,
+      "outputTokens": 86229,
+      "cacheReadInputTokens": 9041423,
+      "cacheCreationInputTokens": 755542,
+      "webSearchRequests": 0,
+      "costUSD": 7.6139176000000015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16531,
+      "cacheCreationEphemeral5mInputTokens": 654841,
+      "cacheCreationEphemeral1hInputTokens": 100701,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
