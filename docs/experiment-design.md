@@ -47,7 +47,17 @@ The finished change is judged, not how good the documents of the stages are. Jud
 - **Checks** — Facts that hold for any design, taken from the idea, the source or the conventions. They are written before the experiment runs their input, so its results do not influence them. A check that only holds for one solution does not belong there.
 - **Preference** — Everything else, such as which API is nicer. It differs between runs of the same option as well, so it does not decide an experiment and the user is not asked to judge it.
 
-New problems a change introduces count as well, and so does the work a run leaves to the user in `## Checks for the user` of its handover. A problem that makes a check fail counts too, since the check does not show how many there are.
+New problems a change introduces count as well, as described in [Problems](#problems), and so does the work a run leaves to the user in `## Checks for the user` of its handover.
+
+### Problems
+
+- A problem counts when it is confirmed by a test or against the source, and the change introduces it or leaves it in what it claims to solve.
+- A problem that several solutions share counts once in each.
+- A problem that makes a check fail counts too, since the check does not show how many there are.
+- A wrong or missing statement in new documentation counts, also when the behavior it describes is older.
+- These do not count:
+  - A problem the start commit has as well, unless the idea asks to solve it.
+  - A limit that the solution tells its users, such as in the README or a doc comment. An idea in the TODO list does not tell them.
 
 ### Severity
 

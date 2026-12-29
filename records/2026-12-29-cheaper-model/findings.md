@@ -73,7 +73,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `docs/experiment-design.md`, `## Judging a result`
 - **Problem**: "A problem that makes a check fail counts too, since the check does not show how many there are." The definition in `notes.md` of `pipeline-or-plain`, which the last plans link to, says that it does not count. The sentence is the fix of 1.8 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md), and the later plans deviated from it. Both ways gave the same answer here, but +3.67 or +4.00 for `sonnet-all`.
 - **Suggestion**: Keep the decision and the sentence. Move the rest of the definition into `docs/experiment-design.md`, so the next plan links to it there instead of to a record.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested. The section "Problems" also covers new documentation of older behavior and limits that only the TODO list names.
 
 ### 1.9 The result of one option depends on two rare problems
 
