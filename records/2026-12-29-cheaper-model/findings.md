@@ -13,7 +13,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `snap/docs/todo/ideas.md`, idea "Pipeline levels", and `snap/agents/workflow/pipeline/step-values.json`
 - **Problem**: The idea leaves open which model each step of a level uses. With Sonnet in every step, the two larger inputs had 3.67 ± 1.35 more serious or medium problems per run for 33% less cost, and two of six runs failed a check. For the small fix, both runs had one medium problem, a gap in the tests, for 30% less.
 - **Suggestion**: Keep `step-values.json` as it is on `main`, and add the numbers to the idea: Sonnet in all steps is no choice for the level Thorough. For a light level, it is open.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the numbers to the idea. `step-values.json` stays as it is.
 
 ### 1.2 Sonnet for Task and Handover saves 12% and is not decided
 
@@ -22,7 +22,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: "Cheaper Handover" asks whether a cheaper model still finds useful learnings. With Sonnet in the Handover, 5 of 6 runs of `sonnet-task-handover` named learnings, but only 3 of 8 of `sonnet-all`, against 6 of 8 of `baseline`. The Handover cost 0.74 instead of 1.43 USD for the larger inputs. The finished changes had 1.33 ± 1.26 more serious or medium problems, with opposite directions for the two inputs. A Handover cannot cause a problem of the code, so a difference would come from the Task stage.
 - **Suggestion**: Add the numbers to "Cheaper Handover", and that a Handover with Sonnet alone is not tested. `docs/questions.md` names it as an experiment.
 - **Doubt**: The number of learnings says little about their use.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested.
 
 ### 1.3 A release outside the lock works only in a debug build
 
@@ -165,7 +165,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Repeats**: 1.11 of [2026-12-26](../2026-12-26-reviews-and-effort/findings.md)
 - **Problem**: The first Handover reviews of all 22 runs found nothing serious, 3 medium and 9 minor findings. The idea has 0, 2 and 10 for 12 runs. Two of the medium ones are checks for the user that do not work as described.
 - **Suggestion**: Add the numbers to the idea, together with those of 1.2.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested.
 
 ### 2.3 Trailing commas are found by a review in 8 of 22 runs
 
@@ -173,7 +173,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Location**: `snap/docs/todo/ideas.md`, idea "Formatting check"
 - **Problem**: Seven of nine runs of `scoped-override` and `flow-layout-3` left them out, although `formatting.md` was loaded. A tool finds them for almost no cost.
 - **Suggestion**: Add the numbers to the idea, which already proposes to start with the trailing commas.
-- **Resolution**: open
+- **Resolution**: Fixed as suggested.
 
 ### 2.4 Unquoted patterns still fail in zsh
 
