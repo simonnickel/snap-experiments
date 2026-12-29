@@ -49,7 +49,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: The plans of `flow-layout-3` and `-4`, both by Sonnet, say that tests cannot reach `sizeThatFits` and `placeSubviews`, and replace the test by reading the change. `flow-layout-1` and `-2` test them by rendering the layout. The criterion accepts it, since a part only counts as unverified when "neither by a check of `## Verification` nor when reading the change" anyone would notice. The later criterion "Untested part" did not lead to a finding either.
 - **Suggestion**: Reading the change counts only for a part that a test cannot cover, and the plan states what was tried.
 - **Doubt**: Seen only with Sonnet, in both runs of one input.
-- **Resolution**: open
+- **Resolution**: Rejected. Both plans considered rendering the layout and recorded why they decided against it, so they did not state it without trying. The criterion accepts reading the change on purpose, and `swift.md` asks for tests that fail when a part is removed.
 
 ### 1.6 A wrong statement of the task or the plan reaches the documentation
 
