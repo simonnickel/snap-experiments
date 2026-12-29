@@ -183,7 +183,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
 - **Problem**: 20 calls failed with "no matches found" in 11 of 22 runs, against 6 calls in 3 of 26 runs before. Many are paths such as `docs/*.md`, while the example of the rule is an option.
 - **Suggestion**: Add that a path with a pattern that may match nothing fails the same way.
 - **Doubt**: Each costs one call.
-- **Resolution**: open
+- **Resolution**: Rejected. Only 4 of the 20 calls are a case of the rule, a pattern meant for the command. The others tried a path that matched no file, which costs one call and which quoting does not solve.
 
 ### 2.5 Tests again pass when a condition lets everything through
 
