@@ -76,6 +76,7 @@ The skill `pipeline-experiment-plan` plans an experiment and writes its `options
 - Start only once the user has seen the comparison and wants no further runs, and the experiment's folder is committed.
 - Keep everything of a run the `bundle` command reports a problem for, and present the problem.
 - Delete without asking what the other runs left behind: their folders, their temporary folders and the worktrees of `snap/` their sessions started in.
+- Look for processes of the runs that are still running, and for files of tests in `~/Library/Preferences` that were created during the experiment, also by its evaluation. Ask before removing them, since their names do not prove where they come from.
 - Delete without asking the branch and the worktree of a change made for the experiment, once its bundle is verified.
 
 ## Phase 6: Resolve the findings
