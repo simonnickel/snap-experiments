@@ -49,6 +49,7 @@ When a new result disagrees with an earlier one:
 - **Experiment**: the pipeline against one whose subagents use a cheaper model for a part of the work, on `flow-layout` and `scoped-override`. Wait for a few recorded pipeline runs on real items, which show what inputs matter.
   - **In the reviews**: a small saving needs about ten runs per option. Fewer findings are no sign of a better result, since a cheaper model can miss problems.
   - **In all stages**: if the quality is the same, options for single stages are not needed.
+  - **In the main session**: Sonnet runs the main session, and Opus every step for which Sonnet is not shown to be enough. `step-values.json` has to name `opus` for these steps, since a step without a value uses the model of the session. The estimated saving is 8 to 10%. Check whether Sonnet follows the loop of each stage, and compare the final messages, since the main session can notice a problem that every step missed.
 - **Answer**: Not decided for the reviews, without a sign of a clear saving. Not decided for all stages: Haiku reaches the handover, but its only run failed 3 of 15 checks.
 - **Evidence**:
   - [2026-12-24](../records/2026-12-24-without-plan-and-sonnet-reviews/comparison.md), Opus 5.6 with Sonnet 5.6 in the reviews: the same checks passed. It cost 3% more for `flow-layout` and 19% less for `scoped-override`, with 3 runs each.

@@ -14,7 +14,7 @@ The findings of the experiment, from its single run. The kinds are those of Phas
 - **Problem**: The main session cost 2.59 of 3.31 USD, on Opus. All steps on Haiku together cost 0.72 USD. A cheaper model in the steps can save no more than their share, and the model of the main session cannot be set per step.
 - **Suggestion**: If a cheaper model proves good enough in the steps, test a cheaper model for the main session next.
 - **Doubt**: The main session found the missing support for previews, which no step on Haiku did.
-- **Resolution**: Fixed, by adding the number to the idea "Main session context" in `snap/docs/todo/ideas.md`. A cheaper model for the main session needs no entry of its own, since [questions.md](../../docs/questions.md#which-model-and-effort-give-the-best-result-for-their-cost) covers it.
+- **Resolution**: Fixed, by adding the number to the idea "Main session context" in `snap/docs/todo/ideas.md`, and a cheaper model for the main session to [questions.md](../../docs/questions.md#where-is-a-cheaper-model-enough).
 
 ### 1.2 Haiku commits the document of the Plan stage
 
