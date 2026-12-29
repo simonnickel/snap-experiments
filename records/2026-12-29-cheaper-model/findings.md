@@ -119,7 +119,7 @@ The findings of the experiment, from the learnings of its runs, their comparison
   - `snap-settings-service`: `name` and `scope` of `StorageKey` are not public, so a custom store outside the package cannot derive a key to store a value under (`setting-migration-5` and `-7`). A setting cannot change its type without losing the value (`-3` and `-5`). `Value` keeps showing a value that was set without a store (`-3`).
   - `snap-style`: an item wider than the flow layout does not wrap, and proposing the reported width arranges the items differently (`flow-layout-3` and `-4`).
 - **Suggestion**: Add them to the ideas of each package.
-- **Resolution**: open
+- **Resolution**: Fixed by adding the five ideas, each confirmed by a test.
 
 ### 1.14 The runs show the same designs and their costs again
 
