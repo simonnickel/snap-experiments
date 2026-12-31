@@ -71,7 +71,7 @@ The access of a run is limited, since nobody watches it and the records would ch
   the call are covered, a session started later by something else is not.
 - It reaches only `ALLOWED_DOMAINS`, without a login, and has no web tools and no connectors.
 - `run-xcodebuild.sh` runs outside of the sandbox, for the reason stated in it.
-- The local settings of `snap/` are left out, since they give a session access to every package.
+- The local settings of `snap/` are left out, since they give a session access to every package and to the records.
 
 The clone, `DerivedData/`, the `logs/` of xcodebuild and the copy of `run-xcodebuild.sh` lie in the folder of the run.
 The temporary folder is `/private/tmp/snap-run-<start of the session id>`, since Claude Code falls back to a folder
