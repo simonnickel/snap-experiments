@@ -15,7 +15,9 @@ The script uses the checkout of `snap/` that `snap-experiments/`, the repository
   `model` and the `effort` of the session, and optionally `instructions` appended to the system prompt of the run and a
   `commit` of `snap/` whose pipeline the run reads. The model is a full id, since an alias such as `opus` moves to a
   newer model. A `prompt` starts a plain session instead of the pipeline, with `{input}` in the place of the input. The
-  option labeled `baseline` is the one `evaluate.py` compares the others with. For example:
+  option labeled `baseline` is the one `evaluate.py` compares the others with. The steps of a pipeline run take their
+  model and effort from its level and not from the session, so an option with other ones needs a `commit` with a changed
+  level. For example:
 
       [
         {"label": "baseline", "model": "claude-opus-5-6", "effort": "medium"},

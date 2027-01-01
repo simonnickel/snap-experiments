@@ -16,11 +16,11 @@ What a run of the pipeline costs, where the cost goes and how many problems it l
 - Use the runs of an experiment that ran a level without a change to it, such as its baseline. Leave out interrupted runs.
 - Print the values with `benchmark.py` of `pipeline-experiment` while the transcripts of the runs exist, and take the problems from the record.
 - Add the row above the older ones of the same input, and the experiment to [Versions](#versions). An existing row stays unchanged.
-- Start runs only for the benchmark after a larger change to the pipeline or with a new model. Use `scoped-override` and `setting-migration` with three runs each, which cost about 77 USD on the level Thorough.
+- Start runs only for the benchmark after a larger change to the pipeline or with a new model. Use `scoped-override` and `setting-migration` with three runs each, which cost about 77 USD on the level `standard`.
 
-## Thorough
+## Standard
 
-All four stages, with at most one full review of Task and Handover, two of Plan and three of Execution. It is the pipeline as it was before it had levels.
+All four stages, with at most one full review of Task and Handover, two of Plan and three of Execution. The rows up to 2026-12-29 are from before the pipeline had levels, when the Handover ran on the model of the session.
 
 | Input | Experiment | Runs | Cost | Range | Time | Work | Reviews | Resolving | Main session | Start context | Problems |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
